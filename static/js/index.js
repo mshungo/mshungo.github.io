@@ -23,8 +23,15 @@ const whenVisible = (fn) =>
 // ---------- a cover image that fails to load is dropped (title and citation stay) ----------
 for (const img of $$('img[data-fallback]')) {
   const drop = () => img.closest('figure')?.remove();
-  img.addEventListener('error', drop, { once: true });
-  img.addEventListener('load', () => { if (img.naturalWidth < 20) drop(); }, { once: true });
+  const check = () => {
+    if (img.naturalWidth < 20) drop();
+    else img.style.maxWidth = `${img.naturalWidth}px`;   // a small publisher thumbnail stays sharp, not blown up
+  };
+  if (img.complete && img.src) check();                  // already loaded (or failed) before this ran
+  else {
+    img.addEventListener('error', drop, { once: true });
+    img.addEventListener('load', check, { once: true });
+  }
 }
 
 // ---------- preview ----------
