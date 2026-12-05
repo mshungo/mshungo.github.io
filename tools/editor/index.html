@@ -11,7 +11,7 @@
 
 <aside class="win list">
   <header class="bar"><span class="fn">blog</span></header>
-  <div class="tools"><button type="button" id="new">新しい記事…</button></div>
+  <div class="tools"><button type="button" id="new">新しい記事…</button><span class="sp"></span><button type="button" id="pub">公開…</button></div>
   <ul id="posts"></ul>
 </aside>
 
@@ -29,6 +29,7 @@
       <input id="file" type="file" accept="image/*,.heic" multiple hidden>
       <span class="sp"></span>
       <span id="state" class="state"></span>
+      <button type="button" id="hist">履歴…</button>
       <button type="submit" class="default">保存</button>
     </div>
     <textarea id="body" spellcheck="false" placeholder="ここに本文（Markdown）。写真はこの欄にドラッグ＆ドロップすると、落とした場所に入ります。"></textarea>
@@ -53,6 +54,30 @@
     <label class="row"><span>URL 名</span><input name="slug" type="text" pattern="[a-z0-9][a-z0-9_\-]*" required autocomplete="off"></label>
     <p class="note">URL 名は半角の英小文字・数字・ハイフンだけ（例：kyoto-2027-01）。/blog/<i>URL名</i>/ になります。</p>
     <p class="btns"><button value="cancel" formnovalidate>やめる</button><button value="ok" class="default">作る</button></p>
+  </form>
+</dialog>
+<dialog id="pubdlg">
+  <form method="dialog">
+    <p class="dh">サイトに公開</p>
+    <div id="pubbody"><p class="note">確かめています…</p></div>
+    <label class="row" id="pubmsgrow" hidden><span>メモ</span><input name="message" type="text" autocomplete="off"></label>
+    <p class="note" id="pubhow" hidden>公開すると、GitHub にプルリクエストを作ってマージし、1〜2分でサイトに出ます。content/blog/ の外の変更は含めません。</p>
+    <p class="btns"><button value="cancel" formnovalidate id="pubcancel">やめる</button><button value="ok" class="default" id="pubgo" disabled>公開する</button></p>
+  </form>
+</dialog>
+<dialog id="histdlg">
+  <form method="dialog">
+    <p class="dh">履歴（保存する前の版）</p>
+    <div class="hist">
+      <ul id="histlist" class="files"></ul>
+      <div class="histview">
+        <p class="note" id="histmeta">左から版を選ぶと、ここに中身が出ます。</p>
+        <textarea id="histbody" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div id="histphotos"></div>
+    <p class="note">保存のたびに、その前の版を _backup/editor/ に残しています（このパソコンと Dropbox だけ。公開はされません）。削除した写真もここから戻せます。</p>
+    <p class="btns"><button value="cancel" formnovalidate>閉じる</button><button value="ok" class="default" id="histuse" disabled>この版を編集欄に戻す</button></p>
   </form>
 </dialog>
 <script src="/editor.js" type="module"></script>
