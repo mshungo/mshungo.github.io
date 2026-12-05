@@ -8,7 +8,7 @@
 {{- $iso := $when }}{{ if eq $iso "" }}{{ $iso = replace (index (split ($it.period | default "") "–") 0) "." "-" }}{{ end }}
 {{- $upd := cond (ne $when "") ($when | partial "fmtdate.html") $it.period }}
 {{- $pp := partial "pagecount.html" $it.pages }}
-{{- $type := "情報" }}{{ $file := printf "%s の情報" $name }}
+{{- $type := "info" }}{{ $file := printf "%s Info" $name }}
 {{- if or $it.pdf $it.thumb }}{{ $type = "application/pdf" }}{{ $file = $name }}
 {{- else if or $it.cover $it.isbn }}{{ $type = "image/jpeg" }}{{ $file = $name }}{{ end }}
 {{- $d := printf "%s%s" (partial "preview.html" (dict "kind" $k "it" $it)) (partial "links.html" $it) }}

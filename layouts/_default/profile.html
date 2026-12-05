@@ -2,17 +2,17 @@
 {{- $p := site.Data.profile }}
 {{- $u := $p.updated | partial "fmtdate.html" }}
 {{- $rows := slice }}
-{{- $about := printf `<div class="txt prose"><p class="who">森田 俊吾 <span>Shungo MORITA</span></p>%s<p><span class="t">研究分野</span> %s</p></div>` .Content $p.interests }}
+{{- $about := printf `<div class="txt prose"><p class="who">Shungo MORITA <span lang="ja">森田 俊吾</span></p>%s<p><span class="t">interests</span> %s</p><p class="ja" lang="ja"><span class="t">研究分野</span> %s</p></div>` .Content $p.interests_en $p.interests }}
 {{- $rows = $rows | append (dict "kind" "file" "name" "about.txt" "id" "about" "update" $u "date" $p.updated "size" (partial "bytes.html" (len $about)) "sizeval" (len $about) "detail" ($about | safeHTML)) }}
 {{- range slice (slice "career" "職歴") (slice "education" "学歴") (slice "teaching" "担当授業") (slice "committees" "委員歴") }}
 {{- $k := index . 0 }}{{ $lab := index . 1 }}
-{{- $h := printf `<p class="txthead"># %s</p><ol class="txt">` $lab }}
-{{- range index $p $k }}{{ $h = printf `%s<li><span class="t">%s</span>%s</li>` $h .period (.name | htmlEscape) }}{{ end }}
+{{- $h := printf `<p class="txthead"># %s <span class="ja" lang="ja">%s</span></p><ol class="txt">` $k $lab }}
+{{- range index $p $k }}{{ $h = printf `%s<li><span class="t">%s</span><span class="v">%s<span class="ja" lang="ja">%s</span></span></li>` $h .period (.en | default .name | htmlEscape) (.name | htmlEscape) }}{{ end }}
 {{- $h = printf "%s</ol>" $h }}
 {{- $rows = $rows | append (dict "kind" "file" "name" (printf "%s.txt" $k) "id" $k "update" $u "date" $p.updated "size" (partial "bytes.html" (len $h)) "sizeval" (len $h) "detail" ($h | safeHTML)) }}
 {{- end }}
-{{- $l := `<p class="txthead"># リンク</p><ol class="txt">` }}
-{{- range $p.links }}{{ $l = printf `%s<li><span class="t">%s</span><a href="%s">%s</a></li>` $l .label .url (replaceRE `^https?://` "" .url) }}{{ end }}
+{{- $l := `<p class="txthead"># links</p><ol class="txt">` }}
+{{- range $p.links }}{{ $l = printf `%s<li><span class="t">%s</span><span class="v"><a href="%s">%s</a>%s</span></li>` $l .label .url (replaceRE `^https?://` "" .url) (cond (ne (.ja | default "") "") (printf `<span class="ja" lang="ja">%s</span>` (.ja | default "")) "") }}{{ end }}
 {{- $l = printf "%s</ol>" $l }}
 {{- $rows = $rows | append (dict "kind" "file" "name" "links.txt" "id" "links" "update" $u "date" $p.updated "size" (partial "bytes.html" (len $l)) "sizeval" (len $l) "detail" ($l | safeHTML)) }}
 {{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" "about") }}

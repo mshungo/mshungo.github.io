@@ -1,4 +1,4 @@
 ---
-title: "論文"
+title: "papers"
 pubkind: "papers"
 ---

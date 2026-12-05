@@ -1,12 +1,15 @@
 baseURL = "https://mshungo.github.io/"
-languageCode = "ja"
-defaultContentLanguage = "ja"
+languageCode = "en"
+defaultContentLanguage = "en"
 title = "choki"
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
 [params]
-  description = "森田俊吾（フランス文学・詩学）の研究サイト"
+  description = "Shungo MORITA — French literature and poetics / 森田俊吾（フランス文学・詩学）の研究サイト"
+
+[markup.goldmark.parser.attribute]
+  block = true   # {.ja lang="ja"} after a paragraph marks its Japanese version
 
 [markup.goldmark.renderer]
   unsafe = true

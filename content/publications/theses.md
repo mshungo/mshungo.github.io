@@ -1,4 +1,4 @@
 ---
-title: "学位論文"
+title: "theses"
 pubkind: "theses"
 ---

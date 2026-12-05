@@ -1,4 +1,4 @@
 ---
-title: "研究課題"
+title: "grants"
 pubkind: "grants"
 ---
