@@ -1,6 +1,6 @@
 # 業績データ
 # 典拠：researchmap エクスポート（2026-07-27）と「研究業績書_森田俊吾.xlsx」、researchmap API（2026-12-05）。
-# pdf はstatic/pdf/works/ に置いたファイルへのパス。links は外部リンク（DOI・リポジトリ・CiNii・KAKEN 等）。
+# thumb は公式公開PDFの1ページ目の画像（static/img/pdf/）。pdf はstatic/pdf/works/ に置いたファイルへのパス。links は外部リンク（DOI・リポジトリ・CiNii・KAKEN 等）。
 
 papers:
   - title: "1960年代フランスにおけるG・M・ホプキンズ受容——『レフェメール』誌を中心に"
@@ -10,6 +10,7 @@ papers:
     pages: "94-111"
     lang: ja
     refereed: true
+    thumb: "/img/pdf/gengotai21.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "DOI"
         url: "https://doi.org/10.15083/0002013513"
@@ -24,6 +25,7 @@ papers:
     pages: "31-41"
     lang: ja
     refereed: true
+    thumb: "/img/pdf/narawu-v21.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "リポジトリ"
         url: "https://nara-wu.repo.nii.ac.jp/records/2006236"
@@ -38,6 +40,7 @@ papers:
     pages: "39-48"
     lang: ja
     refereed: true
+    thumb: "/img/pdf/narawu-v20.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "リポジトリ"
         url: "https://nara-wu.repo.nii.ac.jp/records/2005697"
@@ -52,6 +55,7 @@ papers:
     pages: "3-17"
     lang: fr
     refereed: true
+    thumb: "/img/pdf/ellf120.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "DOI"
         url: "https://doi.org/10.20634/ellf.120.0_3"
@@ -87,6 +91,7 @@ papers:
     pages: "193-209"
     lang: ja
     refereed: true
+    thumb: "/img/pdf/lis13.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "DOI"
         url: "https://doi.org/10.15083/00016501"

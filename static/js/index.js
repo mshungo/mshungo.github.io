@@ -28,12 +28,21 @@ for (const img of $$('img[data-fallback]')) {
 }
 
 // ---------- preview ----------
+// With JS the sections are looked up by data-key and lose their ids, so the browser has no
+// #anchor to jump (and re-jump after layout) to: the preview is a sticky pane, not a page section.
+const details = new Map();
+for (const d of pane ? $$('.detail', pane) : []) {
+  d.dataset.key = d.id;
+  details.set(d.id, d);
+  d.removeAttribute('id');
+}
+
 function show(id, { scroll = false, animate = false } = {}) {
   if (!pane) return;
-  let d = id ? document.getElementById(id) : null;
-  if (!d?.classList.contains('detail')) {
+  let d = id ? details.get(id) : null;
+  if (!d) {
     d = $('.detail.default', pane);
-    id = d?.id ?? '';
+    id = d?.dataset.key ?? '';
   }
   const apply = () => {
     $$('.detail.active', pane).forEach((e) => e.classList.remove('active'));
@@ -127,7 +136,7 @@ function goParent() {
 
 document.addEventListener('keydown', (ev) => {
   if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.isComposing) return;
-  if (ev.target.closest('input, textarea, select, [contenteditable], iframe')) return;
+  if (ev.target.closest?.('input, textarea, select, [contenteditable], iframe')) return;
   const help = $('#keys');
   if (ev.key === '?') { help?.togglePopover(); ev.preventDefault(); return; }
   if (help?.matches(':popover-open')) return;   // Esc closes it natively
@@ -165,9 +174,8 @@ document.addEventListener('keydown', (ev) => {
 const q = location.search.match(/C=([NMS]);O=([AD])/);
 if (q) sortBy(q[1], q[2], { save: false });
 show(decodeURIComponent(location.hash.slice(1)));
-// undo the browser's native jump to #id (the preview is a sticky pane, not a page section)
-if (location.hash && !narrow.matches) {
-  history.scrollRestoration = 'manual';
+// undo a jump to #id that happened before this script ran
+if (location.hash && details.size && !narrow.matches) {
   requestAnimationFrame(() => {
     scrollTo(0, 0);
     if (pane) pane.scrollTop = 0;

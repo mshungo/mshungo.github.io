@@ -22,7 +22,8 @@
 {{- $cls := "" -}}
 {{- if $it.thumb -}}
   {{- $cls = "thumb" -}}
-  {{- $inner = printf `<img src="%s" alt="" loading="lazy" decoding="async">` ($it.thumb | relURL) -}}
+  {{- $inner = printf `<img src="%s" alt="%s 1ページ目" loading="lazy" decoding="async" width="600" height="849">` ($it.thumb | relURL) ($title | htmlEscape) -}}
+  {{- if ne $remote "" -}}{{- $inner = printf `%s<span class="stamp">PDF</span>` $inner -}}{{- end -}}
 {{- else if eq $k "books" -}}
   {{- $cls = "book" -}}
   {{- $inner = printf `<span class="cover"><span class="c-title">%s</span><span class="c-pub">%s</span></span>` ($it.title | htmlEscape) ($it.publisher | htmlEscape) -}}
