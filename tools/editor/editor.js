@@ -52,6 +52,21 @@ function setDirty(on) {
   dirty = on;
   el.state.textContent = on ? '未保存' : (cur ? '保存済み' : '');
   el.state.classList.toggle('dirty', on);
+  if (on) keepDraft();
+  else if (cur) localStorage.removeItem(draftKey(cur.slug));
+}
+
+// unsaved text is also kept in this browser, so a closed tab or a crash loses nothing
+const draftKey = (slug) => `choki-draft:${slug}`;
+let draftTimer = 0;
+function keepDraft() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => {
+    if (!dirty || !cur) return;
+    localStorage.setItem(draftKey(cur.slug), JSON.stringify({
+      title: el.title.value, date: el.date.value, body: el.body.value, at: Date.now(),
+    }));
+  }, 700);
 }
 
 async function openPost(slug) {
@@ -68,7 +83,18 @@ async function openPost(slug) {
   el.title.value = cur.title;
   el.date.value = toInput(cur.date);
   el.body.value = cur.body;
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(draftKey(slug)) || 'null'); } catch { /* broken: ignore */ }
   setDirty(false);
+  if (draft && (draft.body !== cur.body || draft.title !== cur.title || draft.date !== el.date.value)) {
+    const when = new Date(draft.at).toLocaleString('ja-JP');
+    if (confirm(`この記事には、保存していない下書きが残っています（${when}）。
+下書きを編集欄に戻しますか？
+（「キャンセル」で下書きを捨て、保存済みの版を開きます）`)) {
+      el.title.value = draft.title; el.date.value = draft.date; el.body.value = draft.body;
+      setDirty(true);
+    }
+  }
   renderPhotos();
   for (const li of el.posts.children) li.classList.toggle('on', li.dataset.slug === slug);
   const url = `http://localhost:${hugo}/blog/${slug}/`;
@@ -286,6 +312,83 @@ el.newdlg.addEventListener('close', async () => {
     await loadList();
     location.hash = p.slug;
   } catch (e) { alert(e.message); }
+});
+
+// ---------- history: the versions kept in _backup/editor/ (see editor.py) ----------
+const hist = {
+  dlg: $('#histdlg'), list: $('#histlist'), meta: $('#histmeta'), body: $('#histbody'),
+  use: $('#histuse'), photos: $('#histphotos'),
+};
+let histSel = null;
+
+$('#hist').addEventListener('click', async () => {
+  if (!cur) return;
+  let b;
+  try { b = await api(`/api/backups?slug=${encodeURIComponent(cur.slug)}`); } catch (e) { alert(e.message); return; }
+  histSel = null;
+  hist.use.disabled = true;
+  hist.body.value = '';
+  hist.meta.textContent = '左から版を選ぶと、ここに中身が出ます。';
+  hist.list.replaceChildren(...b.versions.map((v) => {
+    const li = document.createElement('li');
+    li.dataset.id = v.id;
+    li.dataset.when = v.when;
+    li.innerHTML = '<span class="w"></span><span class="t"></span>';
+    li.firstChild.textContent = `${v.when}　${v.chars} 字`;
+    li.lastChild.textContent = v.title || '（タイトルなし）';
+    return li;
+  }));
+  if (!b.versions.length) hist.list.innerHTML = '<li class="note">まだありません。保存すると、その前の版がここに入ります。</li>';
+  hist.photos.innerHTML = b.photos.length ? '<p class="note">削除した写真（「戻す」で記事のフォルダに戻ります）</p><ul></ul>' : '';
+  $('ul', hist.photos)?.replaceChildren(...b.photos.map((ph) => {
+    const li = document.createElement('li');
+    li.dataset.id = ph.id;
+    li.innerHTML = '<img alt=""><span class="nm"></span><span class="nm w"></span><button type="button">戻す</button>';
+    $('img', li).src = `/backup-photo/${encodeURIComponent(cur.slug)}/${encodeURIComponent(ph.id)}`;
+    $('.nm', li).textContent = ph.name;
+    $('.nm', li).title = ph.name;
+    $('.w', li).textContent = ph.when.slice(0, 16);
+    return li;
+  }));
+  hist.dlg.showModal();
+});
+
+hist.list.addEventListener('click', async (ev) => {
+  const li = ev.target.closest('li[data-id]');
+  if (!li) return;
+  try { histSel = await api(`/api/backup?slug=${encodeURIComponent(cur.slug)}&id=${encodeURIComponent(li.dataset.id)}`); }
+  catch (e) { alert(e.message); return; }
+  for (const x of hist.list.children) x.classList.toggle('on', x === li);
+  hist.meta.textContent = `${li.dataset.when} に保存する前の版 ／ ${histSel.title || '（タイトルなし）'} ／ 日付 ${(histSel.date || '').slice(0, 16).replace('T', ' ')}`;
+  hist.body.value = histSel.body;
+  hist.body.scrollTop = 0;
+  hist.use.disabled = false;
+});
+
+hist.photos.addEventListener('click', async (ev) => {
+  const btn = ev.target.closest('button');
+  if (!btn) return;
+  btn.disabled = true;
+  try {
+    const out = await api('/api/backup/photo', { json: { slug: cur.slug, id: btn.closest('li').dataset.id } });
+    cur.photos = out.post.photos;
+    cur.path = out.post.path;
+    el.fname.textContent = cur.path;
+    btn.textContent = `戻しました（${out.name}）`;
+    renderPhotos();
+    restartPreview();
+  } catch (e) { alert(e.message); btn.disabled = false; }
+});
+
+hist.dlg.addEventListener('close', () => {
+  if (hist.dlg.returnValue !== 'ok' || !histSel) return;
+  if (dirty && !confirm('保存していない今の編集内容を、この版で置き換えます。よいですか？')) return;
+  el.title.value = histSel.title;
+  el.date.value = toInput(histSel.date);
+  el.body.value = histSel.body;
+  setDirty(true);
+  markUsed();
+  el.state.textContent = '古い版を戻しました（未保存。よければ「保存」）';
 });
 
 // ---------- publish: content/blog/ -> pull request -> merge -> GitHub Actions (see editor.py) ----------

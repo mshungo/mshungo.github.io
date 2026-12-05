@@ -14,6 +14,10 @@ What it does
     also put {{< photo "file.jpg" "caption" >}} there
   * a post that is still a single file (ganzo.md) becomes a folder
     (ganzo/index.md) the first time a photo is added; its URL does not change
+  * backups: before a post is overwritten, the old text is copied to
+    _backup/editor/<slug>/; a deleted photo is moved there instead of erased.
+    "履歴…" lists them and puts an old version back. _backup/ is not in git
+    (it is only on this PC / Dropbox) and is never published.
 
   * "公開…" publishes what changed in content/blog/ to mshungo.github.io:
     it checks the changes (no mail address in the text, no place / camera data
@@ -68,6 +72,9 @@ SLUG = re.compile(r"^[a-z0-9][a-z0-9_-]{0,80}$")
 PHOTO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.(jpe?g|png|webp|gif)$", re.I)
 MAX_SIDE = 2000
 MAX_UPLOAD = 60 * 1024 * 1024
+BACKUP = ROOT / "_backup" / "editor"     # git-ignored: never published
+KEEP_VERSIONS = 300                       # text versions kept per post (photos are all kept)
+BACKUP_ID = re.compile(r"^\d{8}-\d{6}(?:-\d+)?--[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
 
 
 # ---------- posts ----------
@@ -154,7 +161,10 @@ def save_post(slug: str, title: str, date: str, body: str) -> dict:
     front = set_front(front, "title", f"title: {quote(title)}")
     front = set_front(front, "date", f"date: {date}")
     body = body.replace("\r\n", "\n").strip("\n")
-    p.write_text(f"---\n{front}\n---\n\n{body}\n", encoding="utf-8", newline="\n")
+    text = f"---\n{front}\n---\n\n{body}\n"
+    if text.encode("utf-8") != p.read_bytes():
+        backup(slug, p, "post.md")          # the version before this save
+    p.write_text(text, encoding="utf-8", newline="\n")
     return read_post(slug)
 
 
@@ -235,7 +245,73 @@ def delete_photo(slug: str, name: str) -> None:
     p = BLOG / slug / name
     if not p.is_file():
         raise ValueError("no such photo")
-    p.unlink()
+    backup(slug, p, name, move=True)        # kept in _backup/, not erased
+
+
+# ---------- backups: _backup/editor/<slug>/<YYYYmmdd-HHMMSS>--<name> ----------
+
+def backup(slug: str, src: Path, name: str, *, move: bool = False) -> None:
+    d = BACKUP / slug
+    d.mkdir(parents=True, exist_ok=True)
+    olds = sorted(d.glob(f"*--{name}"))
+    if not move and olds and olds[-1].read_bytes() == src.read_bytes():
+        return                               # the same version is already there
+    stamp = datetime.now(JST).strftime("%Y%m%d-%H%M%S")
+    dst, n = d / f"{stamp}--{name}", 1
+    while dst.exists():
+        dst, n = d / f"{stamp}-{n}--{name}", n + 1
+    if move:
+        shutil.move(src, dst)
+    else:
+        shutil.copy2(src, dst)
+    if name == "post.md":
+        for old in sorted(d.glob("*--post.md"))[:-KEEP_VERSIONS]:
+            old.unlink()
+
+
+def backup_file(slug: str, bid: str) -> Path:
+    p = BACKUP / slug / bid
+    if not SLUG.match(slug) or not BACKUP_ID.match(bid) or not p.is_file():
+        raise ValueError("no such backup")
+    return p
+
+
+def list_backups(slug: str) -> dict:
+    if not SLUG.match(slug):
+        raise ValueError("bad slug")
+    d = BACKUP / slug
+    versions, photos = [], []
+    for p in sorted(d.iterdir() if d.is_dir() else [], reverse=True):
+        if not BACKUP_ID.match(p.name):
+            continue
+        stamp, name = p.name.split("--", 1)
+        when = f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]} {stamp[9:11]}:{stamp[11:13]}:{stamp[13:15]}"
+        if name == "post.md":
+            front, body = split_front(p.read_text(encoding="utf-8"))
+            versions.append({"id": p.name, "when": when, "title": front_value(front, "title"),
+                             "chars": len(body.strip())})
+        elif PHOTO.match(name):
+            photos.append({"id": p.name, "when": when, "name": name,
+                           "back": (BLOG / slug / name).exists()})
+    return {"versions": versions, "photos": photos}
+
+
+def read_backup(slug: str, bid: str) -> dict:
+    front, body = split_front(backup_file(slug, bid).read_text(encoding="utf-8"))
+    return {"title": front_value(front, "title"), "date": front_value(front, "date"), "body": body.lstrip("\n")}
+
+
+def restore_photo(slug: str, bid: str) -> dict:
+    src = backup_file(slug, bid)
+    name = bid.split("--", 1)[1]
+    if not PHOTO.match(name):
+        raise ValueError("not a photo")
+    d = ensure_bundle(slug)
+    dst, stem, n = d / name, Path(name).stem, 2
+    while dst.exists():                      # never overwrite a photo that is there now
+        dst, n = d / f"{stem}-{n}{Path(name).suffix}", n + 1
+    shutil.copy2(src, dst)                   # the backup stays, too
+    return {"name": dst.name, "post": read_post(slug)}
 
 
 # ---------- publish: content/blog/ -> pull request -> merge -> GitHub Actions ----------
@@ -513,11 +589,19 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == "/api/post":
             post = read_post(q.get("slug", [""])[0])
             return self._json(post) if post else self._err("no such post", 404)
-        m = re.match(r"^/photo/([^/]+)/([^/]+)$", u.path)
+        try:
+            if u.path == "/api/backups":
+                return self._json(list_backups(q.get("slug", [""])[0]))
+            if u.path == "/api/backup":
+                return self._json(read_backup(q.get("slug", [""])[0], q.get("id", [""])[0]))
+        except ValueError as e:
+            return self._err(str(e), 404)
+        m = re.match(r"^/(photo|backup-photo)/([^/]+)/([^/]+)$", u.path)
         if m:
-            slug, name = unquote(m.group(1)), unquote(m.group(2))
-            p = BLOG / slug / name
-            if SLUG.match(slug) and PHOTO.match(name) and p.is_file():
+            kind, slug, name = m.group(1), unquote(m.group(2)), unquote(m.group(3))
+            p = BLOG / slug / name if kind == "photo" else BACKUP / slug / name
+            ok = PHOTO.match(name) if kind == "photo" else BACKUP_ID.match(name) and PHOTO.match(name.split("--", 1)[1])
+            if SLUG.match(slug) and ok and p.is_file():
                 ctype = mimetypes.guess_type(name)[0] or "application/octet-stream"
                 return self._send(200, p.read_bytes(), ctype)
             return self._err("not found", 404)
@@ -546,6 +630,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(save_post(data["slug"], data.get("title", ""), data["date"], data.get("body", "")))
             if u.path == "/api/new":
                 return self._json(new_post(data.get("slug", ""), data.get("title", "")))
+            if u.path == "/api/backup/photo":
+                return self._json(restore_photo(data["slug"], data["id"]))
             if u.path == "/api/photo/delete":
                 delete_photo(data["slug"], data["name"])
                 return self._json(read_post(data["slug"]))
