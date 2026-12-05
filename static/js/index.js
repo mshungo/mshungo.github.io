@@ -130,28 +130,6 @@ pane?.addEventListener('click', (ev) => {
   else { setHash(''); show('', { animate: true }); backToRow(); }
 });
 
-// ---------- contact.txt: the address is built only when asked for ----------
-// (stored reversed + base64, so it is never in the page or the repository as plain text)
-document.addEventListener('click', async (ev) => {
-  const btn = ev.target.closest?.('button.reveal, button.copy');
-  if (!btn) return;
-  const box = btn.closest('.mail');
-  if (btn.matches('.reveal')) {
-    const addr = [...atob(btn.dataset.m)].reverse().join('');
-    const a = Object.assign(document.createElement('a'), {
-      href: `mailto:${addr}?subject=${encodeURIComponent('[choki] ')}`,
-      textContent: addr,
-    });
-    const copy = Object.assign(document.createElement('button'), { type: 'button', className: 'copy', textContent: 'copy' });
-    copy.dataset.addr = addr;
-    box.replaceChildren(a, ' ', copy);
-    a.focus();
-  } else {
-    try { await navigator.clipboard.writeText(btn.dataset.addr); btn.textContent = 'copied'; }
-    catch { getSelection().selectAllChildren($('a', box)); }
-  }
-});
-
 // ---------- mailform.cgi: send through Web3Forms without leaving the page ----------
 // (without JS the form still posts normally and Web3Forms shows its own "sent" page)
 for (const form of $$('form.mailform')) {
@@ -176,7 +154,7 @@ for (const form of $$('form.mailform')) {
       form.reset();
       say('Sent. Thank you!', '送信しました。ありがとうございます。', 'ok');
     } catch (err) {
-      say(`Could not send (${err.message}). Please try mail.txt.`, '送れませんでした。mail.txt のアドレスからお送りください。', 'err');
+      say(`Could not send (${err.message}). Please try again a little later.`, '送れませんでした。少し時間をおいて、もう一度お試しください。', 'err');
     } finally {
       btn.disabled = false;
     }

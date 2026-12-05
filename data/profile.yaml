@@ -83,10 +83,6 @@ updated: "2026-12-05"
 interests: "文学理論・批評、詩学、アンリ・メショニック、韻律分析、自由詩、現代詩"
 interests_en: "Literary theory and criticism, poetics, Henri Meschonnic, metrics, free verse, contemporary poetry"
 
-# 連絡先のメールアドレス。収集ボット対策で、平文では置かない（逆順にして base64 にしたもの）。
-# サイトでは「show address」を押したときに JS で組み立てる。作り方：base64(アドレスを逆順にした文字列)
-contact: "cGouY2EudXctYXJhbi5jY0BvZ251aHNt"
-
 links:
   - label: "Atelier/Poétique"
     ja: "フランス現代詩研究会・読書会"
