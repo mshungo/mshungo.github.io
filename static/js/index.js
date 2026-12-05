@@ -128,6 +128,28 @@ pane?.addEventListener('click', (ev) => {
   else { setHash(''); show('', { animate: true }); backToRow(); }
 });
 
+// ---------- contact.txt: the address is built only when asked for ----------
+// (stored reversed + base64, so it is never in the page or the repository as plain text)
+document.addEventListener('click', async (ev) => {
+  const btn = ev.target.closest?.('button.reveal, button.copy');
+  if (!btn) return;
+  const box = btn.closest('.mail');
+  if (btn.matches('.reveal')) {
+    const addr = [...atob(btn.dataset.m)].reverse().join('');
+    const a = Object.assign(document.createElement('a'), {
+      href: `mailto:${addr}?subject=${encodeURIComponent('[choki] ')}`,
+      textContent: addr,
+    });
+    const copy = Object.assign(document.createElement('button'), { type: 'button', className: 'copy', textContent: 'copy' });
+    copy.dataset.addr = addr;
+    box.replaceChildren(a, ' ', copy);
+    a.focus();
+  } else {
+    try { await navigator.clipboard.writeText(btn.dataset.addr); btn.textContent = 'copied'; }
+    catch { getSelection().selectAllChildren($('a', box)); }
+  }
+});
+
 // ---------- Apache-style sorting: ?C=N|M|S;O=A|D ----------
 const collator = new Intl.Collator('ja', { numeric: true, sensitivity: 'base' });
 const sortKey = {
