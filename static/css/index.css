@@ -274,6 +274,15 @@ ol.txt li a { overflow-wrap: anywhere; }
 .txt.prose .who span { font-weight: var(--w); color: var(--mute); margin-left: 1ch; }
 .txt.prose .t { color: var(--mute); }
 
+/* bilingual: English first, the Japanese version right after it in grey */
+.ja { color: var(--mute); }
+.v .ja, h2 .ja { display: block; }
+.detail h2 .ja { font-size: 14px; font-weight: var(--w); margin-top: 4px; }
+.txthead .ja { margin-left: 1ch; }
+.detail p:has(+ .ja), .txt.prose p:has(+ .ja) { margin-bottom: 3px; }
+.detail .body ul:has(+ ul.ja) { margin-bottom: 0; }
+.detail .body ul.ja { margin-top: 3px; }
+
 details.src { margin-top: 14px; font-size: 13px; }
 details.src summary { cursor: pointer; color: var(--mute); list-style: none; }
 details.src summary::before { content: "+ "; }

@@ -3,7 +3,7 @@
 <details class="src"><summary>sources ({{ $n }})</summary>
 <ol class="txt">
 {{- with .pdf }}<li><span class="t">PDF</span><a href="{{ . | relURL }}">{{ . }}</a></li>{{ end -}}
-{{- with .link }}<li><span class="t">資料</span><a href="{{ . | relURL }}">{{ . }}</a></li>{{ end -}}
+{{- with .link }}<li><span class="t">file</span><a href="{{ . | relURL }}">{{ . }}</a></li>{{ end -}}
 {{- range .links }}<li><span class="t">{{ .label }}</span><a href="{{ .url | relURL }}">{{ replaceRE `^https?://` "" .url }}</a></li>{{ end -}}
 </ol>
 </details>

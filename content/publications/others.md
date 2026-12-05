@@ -1,4 +1,4 @@
 ---
-title: "その他"
+title: "others"
 pubkind: "others"
 ---

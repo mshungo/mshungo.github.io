@@ -1,6 +1,6 @@
 {{- /* detail body for one publication item: dict "kind" "it"
        picture (in this order): self-hosted PDF -> PDF first page (thumb) -> cover image (cover / isbn)
-       no picture: a classic Mac "情報を見る" (Get Info) panel */ -}}
+       no picture: a classic Mac "Get Info" panel */ -}}
 {{- $k := .kind -}}{{- $it := .it -}}
 {{- $title := $it.title | default $it.program -}}
 {{- $remote := "" -}}
@@ -22,7 +22,7 @@
 {{- $src := cond (ne ($it.thumb | default "") "") ($it.thumb | relURL) $cover -}}
 {{- $cls := cond (ne ($it.thumb | default "") "") "thumb" "cover" -}}
 <figure class="pv {{ $cls }}">
-{{- if ne $primary "" }}<a href="{{ $primary }}" target="_blank" rel="noopener" title="{{ cond (ne $remote "") "PDF を開く" "詳細を開く" }}">{{ else }}<span>{{ end -}}
+{{- if ne $primary "" }}<a href="{{ $primary }}" target="_blank" rel="noopener" title="{{ cond (ne $remote "") "Open PDF" "Open details" }}">{{ else }}<span>{{ end -}}
 <img src="{{ $src }}" alt="{{ $title }}" loading="lazy" decoding="async" referrerpolicy="no-referrer"{{ if eq $cls "cover" }} data-fallback{{ end }}>
 {{- if ne $primary "" }}</a>{{ else }}</span>{{ end -}}
 </figure>
@@ -30,9 +30,9 @@
 <p class="cite">{{ $cite }}</p>
 
 {{- else -}}
-{{- /* 漢字Talk 7 の「情報を見る」 */ -}}
-{{- $kind := index (dict "papers" "論文" "books" "書籍" "others" "その他の業績" "talks" "口頭発表" "grants" "研究課題" "theses" "学位論文") $k -}}
-{{- if and (eq $k "talks") $it.invited }}{{ $kind = "口頭発表（招待）" }}{{ end -}}
+{{- /* System 7 "Get Info" */ -}}
+{{- $kind := index (dict "papers" "Paper" "books" "Book" "others" "Other writing" "talks" "Talk" "grants" "Research grant" "theses" "Thesis") $k -}}
+{{- if and (eq $k "talks") $it.invited }}{{ $kind = "Talk (invited)" }}{{ end -}}
 {{- $where := "" -}}
 {{- if eq $k "talks" -}}{{- $where = $it.event -}}{{- with $it.place -}}{{- $where = printf "%s（%s）" $where . -}}{{- end -}}
 {{- else if eq $k "papers" -}}{{- $where = printf "『%s』%s" $it.journal ($it.issue | default "") -}}
@@ -44,14 +44,14 @@
 <div class="info">
 <div class="info-head"><span class="mac-doc" aria-hidden="true"></span><b>{{ $title }}</b></div>
 <dl>
-<dt>種類：</dt><dd>{{ $kind }}</dd>
-{{- with $where }}<dt>場所：</dt><dd>{{ . }}</dd>{{ end }}
-{{- with $it.pages }}<dt>頁：</dt><dd>pp. {{ . }}</dd>{{ end }}
-{{- with $it.number }}<dt>番号：</dt><dd>{{ . }}</dd>{{ end }}
-{{- with $it.role }}<dt>役割：</dt><dd>{{ . }}</dd>{{ end }}
-{{- with $when }}<dt>{{ cond (eq $k "grants") "期間：" "作成日：" }}</dt><dd>{{ . }}</dd>{{ end }}
+<dt>Kind:</dt><dd>{{ $kind }}</dd>
+{{- with $where }}<dt>Where:</dt><dd>{{ . }}</dd>{{ end }}
+{{- with $it.pages }}<dt>Pages:</dt><dd>pp. {{ . }}</dd>{{ end }}
+{{- with $it.number }}<dt>Number:</dt><dd>{{ . }}</dd>{{ end }}
+{{- with $it.role }}<dt>Role:</dt><dd>{{ . }}</dd>{{ end }}
+{{- with $when }}<dt>{{ cond (eq $k "grants") "Period:" "Created:" }}</dt><dd>{{ . }}</dd>{{ end }}
 </dl>
-<p class="info-label">コメント：</p>
-<div class="info-comment">{{ $cite }}{{ with $primary }}<br><a href="{{ . }}" target="_blank" rel="noopener">→ 開く</a>{{ end }}</div>
+<p class="info-label">Comments:</p>
+<div class="info-comment">{{ $cite }}{{ with $primary }}<br><a href="{{ . }}" target="_blank" rel="noopener">→ Open</a>{{ end }}</div>
 </div>
 {{- end -}}

@@ -121,7 +121,7 @@ tbody?.addEventListener('click', (ev) => {
   openFile(row.dataset.id);
 });
 
-// close box / 「一覧へ戻る」
+// close box / "Back to index"
 pane?.addEventListener('click', (ev) => {
   if (!ev.target.closest('button.close, button.up')) return;
   if (root.classList.contains('sheet')) closeSheet();

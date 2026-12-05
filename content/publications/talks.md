@@ -1,4 +1,4 @@
 ---
-title: "学会発表・講演"
+title: "talks"
 pubkind: "talks"
 ---
