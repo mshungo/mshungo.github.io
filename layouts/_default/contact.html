@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{- $p := site.Data.profile }}
+{{- $u := $p.updated | partial "fmtdate.html" }}
+{{- $rows := slice }}
+
+{{- /* mailform.cgi: a message form. It is sent to Web3Forms, which forwards it by mail,
+       so the address never appears in the page. The key goes in hugo.toml
+       ([params.contact] web3forms); until then the form is shown but switched off. */}}
+{{- $key := site.Params.contact.web3forms | default "" }}
+{{- $off := cond (eq $key "") " disabled" "" }}
+{{- $f := printf `<div class="txt prose">%s</div>
+<form class="mailform" action="https://api.web3forms.com/submit" method="post" accept-charset="UTF-8">
+<input type="hidden" name="access_key" value="%s">
+<input type="hidden" name="subject" value="[choki] message from mshungo.github.io">
+<input type="hidden" name="from_name" value="mshungo.github.io">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<fieldset%s>
+<label><span class="lb">Name <span class="ja" lang="ja">お名前</span></span><input type="text" name="name" required maxlength="200" autocomplete="name"></label>
+<label><span class="lb">Email <span class="ja" lang="ja">メール</span></span><input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+<label><span class="lb">Message <span class="ja" lang="ja">本文</span></span><textarea name="message" rows="9" required maxlength="8000"></textarea></label>
+<p class="act"><button type="submit">Send</button><span class="status" role="status" aria-live="polite"></span></p>
+</fieldset>
+%s
+</form>` .Content $key $off (cond (eq $key "") `<p class="note">The form is not switched on yet. Please use mail.txt for now.<span class="ja" lang="ja">フォームはまだ準備中です。いまは mail.txt のアドレスをお使いください。</span></p>` `<p class="note">Your message is sent to me by mail. I will reply to the address you give.<span class="ja" lang="ja">送った内容はメールで届きます。返信は書いていただいたアドレスにお送りします。</span></p>`) }}
+{{- $rows = $rows | append (dict "kind" "file" "name" "mailform.cgi" "id" "form" "type" "application/x-httpd-cgi" "update" $u "date" $p.updated "size" (partial "bytes.html" (len $f)) "sizeval" (len $f) "detail" ($f | safeHTML)) }}
+
+{{- /* mail.txt: the address is not in the page; JS builds it when "show address" is pressed */}}
+{{- with $p.contact }}
+{{- $c := printf `<p class="txthead"># mail <span class="ja" lang="ja">メール</span></p><ol class="txt">
+<li><span class="t">mail</span><span class="v"><span class="mail"><button type="button" class="reveal" data-m="%s">show address</button></span><span class="ja" lang="ja">ボタンを押すとアドレスが出ます</span><noscript>(JavaScript is off: please use researchmap.jp/mshungo)</noscript></span></li>
+<li><span class="t"></span><span class="v">If you prefer to write from your own mailer.<span class="ja" lang="ja">ふだんのメールソフトから送りたいときはこちら。</span></span></li>
+</ol>` . }}
+{{- $rows = $rows | append (dict "kind" "file" "name" "mail.txt" "id" "mail" "update" $u "date" $p.updated "size" (partial "bytes.html" (len $c)) "sizeval" (len $c) "detail" ($c | safeHTML)) }}
+{{- end }}
+
+{{- $l := `<p class="txthead"># links <span class="ja" lang="ja">リンク</span></p><ol class="txt">` }}
+{{- range $p.links }}{{ $l = printf `%s<li><span class="t">%s</span><span class="v"><a href="%s">%s</a>%s</span></li>` $l .label .url (replaceRE `^https?://` "" .url) (cond (ne (.ja | default "") "") (printf `<span class="ja" lang="ja">%s</span>` (.ja | default "")) "") }}{{ end }}
+{{- $l = printf "%s</ol>" $l }}
+{{- $rows = $rows | append (dict "kind" "file" "name" "links.txt" "id" "links" "update" $u "date" $p.updated "size" (partial "bytes.html" (len $l)) "sizeval" (len $l) "detail" ($l | safeHTML)) }}
+{{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" "form") }}
+{{ end }}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>choki editor</title>
+<link rel="stylesheet" href="/editor.css">
+</head>
+<body>
+<div class="app">
+
+<aside class="win list">
+  <header class="bar"><span class="fn">blog</span></header>
+  <div class="tools"><button type="button" id="new">新しい記事…</button></div>
+  <ul id="posts"></ul>
+</aside>
+
+<main class="win edit">
+  <header class="bar"><span class="fn" id="fname">—</span></header>
+  <div class="empty" id="empty">左から記事を選ぶか、「新しい記事…」を押してください。</div>
+  <form id="form" hidden>
+    <label class="row"><span>タイトル</span><input id="title" type="text" required></label>
+    <label class="row"><span>日付</span><input id="date" type="datetime-local" required></label>
+    <div class="toolbar">
+      <button type="button" data-ins="h">見出し</button>
+      <button type="button" data-ins="b">太字</button>
+      <button type="button" data-ins="a">リンク</button>
+      <button type="button" id="pick">写真を追加…</button>
+      <input id="file" type="file" accept="image/*,.heic" multiple hidden>
+      <span class="sp"></span>
+      <span id="state" class="state"></span>
+      <button type="submit" class="default">保存</button>
+    </div>
+    <textarea id="body" spellcheck="false" placeholder="ここに本文（Markdown）。写真はこの欄にドラッグ＆ドロップすると、落とした場所に入ります。"></textarea>
+    <div class="tray" id="tray">
+      <p class="hint">写真：ここか本文にドロップ／パソコンから選ぶときは「写真を追加…」。サムネイルを本文へドラッグするとその位置に入ります。本文に入れなかった写真は記事の下にまとめて並びます。</p>
+      <ul id="photos"></ul>
+    </div>
+  </form>
+</main>
+
+<section class="win pv">
+  <header class="bar"><span class="fn">preview</span></header>
+  <div class="tools"><a id="open" href="#" target="_blank" rel="noopener">サイトで開く</a><span class="sp"></span><button type="button" id="reload">再読込</button></div>
+  <iframe id="frame" title="preview"></iframe>
+</section>
+
+</div>
+<dialog id="newdlg">
+  <form method="dialog">
+    <p class="dh">新しい記事</p>
+    <label class="row"><span>タイトル</span><input name="title" type="text" autocomplete="off"></label>
+    <label class="row"><span>URL 名</span><input name="slug" type="text" pattern="[a-z0-9][a-z0-9_\-]*" required autocomplete="off"></label>
+    <p class="note">URL 名は半角の英小文字・数字・ハイフンだけ（例：kyoto-2027-01）。/blog/<i>URL名</i>/ になります。</p>
+    <p class="btns"><button value="cancel" formnovalidate>やめる</button><button value="ok" class="default">作る</button></p>
+  </form>
+</dialog>
+<script src="/editor.js" type="module"></script>
+</body>
+</html>

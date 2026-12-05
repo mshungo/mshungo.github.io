@@ -11,17 +11,6 @@
 {{- $h = printf "%s</ol>" $h }}
 {{- $rows = $rows | append (dict "kind" "file" "name" (printf "%s.txt" $k) "id" $k "update" $u "date" $p.updated "size" (partial "bytes.html" (len $h)) "sizeval" (len $h) "detail" ($h | safeHTML)) }}
 {{- end }}
-{{- /* contact.txt: the address is not in the page; JS builds it when "show address" is pressed */}}
-{{- with $p.contact }}
-{{- $c := printf `<p class="txthead"># contact <span class="ja" lang="ja">連絡先</span></p><ol class="txt">
-<li><span class="t">mail</span><span class="v"><span class="mail"><button type="button" class="reveal" data-m="%s">show address</button></span><span class="ja" lang="ja">ボタンを押すとアドレスが出ます</span><noscript>(JavaScript is off: please use researchmap.jp/mshungo)</noscript></span></li>
-<li><span class="t"></span><span class="v">For research, talks, or Atelier/Poétique.<span class="ja" lang="ja">研究・講演・読書会についてのご連絡はこちらへ。</span></span></li>
-</ol>` . }}
-{{- $rows = $rows | append (dict "kind" "file" "name" "contact.txt" "id" "contact" "update" $u "date" $p.updated "size" (partial "bytes.html" (len $c)) "sizeval" (len $c) "detail" ($c | safeHTML)) }}
-{{- end }}
-{{- $l := `<p class="txthead"># links</p><ol class="txt">` }}
-{{- range $p.links }}{{ $l = printf `%s<li><span class="t">%s</span><span class="v"><a href="%s">%s</a>%s</span></li>` $l .label .url (replaceRE `^https?://` "" .url) (cond (ne (.ja | default "") "") (printf `<span class="ja" lang="ja">%s</span>` (.ja | default "")) "") }}{{ end }}
-{{- $l = printf "%s</ol>" $l }}
-{{- $rows = $rows | append (dict "kind" "file" "name" "links.txt" "id" "links" "update" $u "date" $p.updated "size" (partial "bytes.html" (len $l)) "sizeval" (len $l) "detail" ($l | safeHTML)) }}
+{{- /* contact and links live in /contact/ */}}
 {{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" "about") }}
 {{ end }}

@@ -303,6 +303,49 @@ ol.txt li a { overflow-wrap: anywhere; }
 .mail button.copy { font-size: 12px; padding: 2px 8px; }
 .mail:has(a) + .ja { display: none; }   /* the "press the button" hint goes once the address is shown */
 
+/* mailform.cgi: System 7 text fields and a default (double-ringed) push button */
+.mailform { margin-top: 4px; }
+.mailform fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.mailform fieldset:disabled { opacity: .45; }
+.mailform label { display: block; margin-bottom: 12px; }
+.mailform .lb { display: block; margin-bottom: 4px; font-weight: var(--wb); }
+.mailform .lb .ja { display: inline; margin-left: 1ch; font-weight: var(--w); }
+.mailform input:not([type=hidden], .hp), .mailform textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 34em;
+    font: var(--w) 14px/1.5 var(--font);
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    box-shadow: inset 1px 1px 0 #ccc;
+    padding: 4px 6px;
+}
+.mailform textarea { resize: vertical; min-height: 9em; }
+.mailform input:focus, .mailform textarea:focus { outline: 1px dotted var(--ink); outline-offset: 2px; }
+.mailform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* honeypot for bots */
+.mailform .act { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 12px; }
+.mailform button[type=submit] {
+    font: var(--wb) 14px/1 var(--font);
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 7px;
+    padding: 6px 22px;
+    outline: 3px solid var(--ink);   /* the thick ring of the default button */
+    outline-offset: 2px;
+    margin: 5px;
+    cursor: pointer;
+}
+.mailform button[type=submit]:active { background: var(--ink); color: #fff; }
+.mailform button[type=submit]:disabled { cursor: default; color: var(--mute); }
+.mailform .status .ja { display: block; }
+.mailform .status.err { color: #a11; }
+.mailform .note { color: var(--mute); font-size: 13px; margin: 0; }
+.mailform .note .ja { display: block; }
+
 /* bilingual: English first, the Japanese version right after it in grey */
 .ja { color: var(--mute); }
 .v .ja, h2 .ja { display: block; }
