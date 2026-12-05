@@ -85,6 +85,7 @@ papers:
     pages: "43-47"
     lang: fr
     refereed: true
+    cover: "/img/cover/triages29.webp"   # 本人提供の書影（Triages n° 29）
   - title: "L'obscur travailleにおける〈晦冥〉と〈明解〉の流動——アンリ・メショニックのピエール・スーラージュ論を手がかりに"
     date: "2015"
     journal: "言語情報科学"
@@ -119,6 +120,7 @@ papers:
     pages: "97-117"
     lang: ja
     refereed: true
+    cover: "/img/cover/gengotai-genzai.webp"   # 本人提供の書影（七月堂）
 
 theses:
   - title: "Henri Meschonnic, lecteur : la poétique de l'écoute dans ses critiques littéraires de 1957 à 2009"
@@ -217,6 +219,7 @@ books:
     publisher: "Tarabuste（フランス）"
     pages: "81-91"
     lang: fr
+    cover: "/img/cover/tarabuste.webp"   # 本人提供の書影
     links:
       - label: "CiNii"
         url: "https://cir.nii.ac.jp/crid/1011975830665792256"
@@ -350,4 +353,5 @@ others:
   - title: "遭遇する詩学"
     date: "2014"
     venue: "言語態研究の現在"
+    cover: "/img/cover/gengotai-genzai.webp"   # 本人提供の書影（七月堂）
     pages: "pp. 72-73"
