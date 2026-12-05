@@ -1,0 +1,24 @@
+{
+  "base_url": "https://mshungo.github.io",
+  "title": "森田俊吾",
+  "title_latin": "MORITA Shungo",
+  "description": "森田俊吾（MORITA Shungo）の研究発表・資料",
+  "nav_external": [
+    {"label": "researchmap", "url": "https://researchmap.jp/mshungo"},
+    {"label": "GitHub", "url": "https://github.com/mshungo"}
+  ],
+  "posts": [
+    {
+      "slug": "guillevic",
+      "title": "フランス現代詩におけるソネと自由詩—ギュヴィックの短詩をめぐって",
+      "date": "2022-10-22",
+      "kind": "口頭発表",
+      "event": "日本フランス語フランス文学会 2022年度秋季大会",
+      "venue": "大阪大学 豊中キャンパス 全学教育B棟",
+      "files": [
+        {"label": "発表レジュメ（引用集）", "path": "/pdf/guillevic.pdf"},
+        {"label": "発表スライド資料", "path": "/pdf/slide.pdf"}
+      ]
+    }
+  ]
+}
