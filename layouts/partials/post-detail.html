@@ -1,11 +1,14 @@
-{{- /* one blog post. "edit" opens the post's Markdown in GitHub's editor (press e) */ -}}
+{{- /* one blog post. "edit" (press e) opens the post's Markdown in GitHub's editor;
+       on this PC (hugo server) it opens the local editor, tools/editor.cmd, instead */ -}}
 {{- $src := printf "content/%s" (replace .File.Path "\\" "/") -}}
 {{- $edit := printf "https://github.com/%s/edit/%s/%s" site.Params.repo site.Params.branch $src -}}
+{{- $where := "GitHub" -}}
+{{- if hugo.IsServer }}{{ $edit = printf "http://127.0.0.1:1414/#%s" .File.ContentBaseName }}{{ $where = "the local editor (tools/editor.cmd)" }}{{ end -}}
 {{- with findRESubmatch `\]\((/pdf/[^)\s]+\.pdf)\)` .RawContent 1 }}
 {{ partial "pdfview.html" (dict "pdf" (index (index . 0) 1) "title" $.Title) }}
 {{- end }}
 <h2 lang="ja">{{ .Title }}</h2>
-<p class="meta">{{ .Date.Format "02-Jan-2006" }} · <a href="{{ .RelPermalink }}">permalink</a> · <a class="edit" href="{{ $edit }}" target="_blank" rel="noopener" title="{{ $src }} を GitHub で編集">edit</a></p>
+<p class="meta">{{ .Date.Format "02-Jan-2006" }} · <a href="{{ .RelPermalink }}">permalink</a> · <a class="edit" href="{{ $edit }}" target="_blank" rel="noopener" title="edit {{ $src }} in {{ $where }}">edit</a></p>
 <div class="body" lang="ja">{{/* blog posts are written in Japanese only */}}{{ .Content }}</div>
 {{- /* photos: any image placed next to the post (content/blog/<slug>/*.jpg) and not already
        placed in the text with {{< photo >}} shows up here, turned upright, fitted into 1000px

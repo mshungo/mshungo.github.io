@@ -10,6 +10,12 @@ enableRobotsTXT = true
   branch = "master"
   description = "Shungo MORITA — French literature and poetics / 森田俊吾（フランス文学・詩学）の研究サイト"
 
+[params.contact]
+  # contact/mailform.cgi sends messages through Web3Forms (https://web3forms.com), which forwards them by mail.
+  # Put the Access Key here. The key is meant to be public; the mail address itself stays on their side.
+  # While this is empty the form is shown but switched off.
+  web3forms = ""
+
 [markup.goldmark.parser.attribute]
   block = true   # {.ja lang="ja"} after a paragraph marks its Japanese version
 

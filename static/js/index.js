@@ -150,6 +150,37 @@ document.addEventListener('click', async (ev) => {
   }
 });
 
+// ---------- mailform.cgi: send through Web3Forms without leaving the page ----------
+// (without JS the form still posts normally and Web3Forms shows its own "sent" page)
+for (const form of $$('form.mailform')) {
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const status = $('.status', form);
+    const btn = $('button[type=submit]', form);
+    const say = (en, ja, cls = '') => {
+      status.className = `status ${cls}`;
+      status.replaceChildren(en, Object.assign(document.createElement('span'), { className: 'ja', lang: 'ja', textContent: ja }));
+    };
+    btn.disabled = true;
+    say('Sending…', '送信中…');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.success === false) throw new Error(out.message || res.status);
+      form.reset();
+      say('Sent. Thank you!', '送信しました。ありがとうございます。', 'ok');
+    } catch (err) {
+      say(`Could not send (${err.message}). Please try mail.txt.`, '送れませんでした。mail.txt のアドレスからお送りください。', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
 // ---------- "new post": GitHub's new-file page, pre-filled with today's front matter ----------
 for (const a of $$('a.newpost')) {
   a.addEventListener('click', () => {
