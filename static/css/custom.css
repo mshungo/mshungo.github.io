@@ -288,7 +288,8 @@ hr {
 }
 
 .index-title {
-    font-weight: 400;
+    font-weight: 700;
+    font-size: 1.6rem;
     margin-bottom: 1.5rem;
 }
 
@@ -301,35 +302,75 @@ hr {
 .index-table th {
     font-weight: 400;
     text-decoration: underline;
-    padding: 0 0.75rem 0.6rem 0;
+    color: #1c1c9e;
+    padding: 0 1.5rem 0 0;
     white-space: nowrap;
 }
 
+.index-table hr {
+    margin: 0.4rem 0 0.6rem;
+    border-top: 1px solid #999;
+}
+
 .index-table td {
-    padding: 0.35rem 0.75rem 0.35rem 0;
+    padding: 0.25rem 1.5rem 0.25rem 0;
     vertical-align: top;
 }
 
-.index-table td.name a::before {
-    content: "";
+.index-table td.icon {
+    width: 1.6rem;
+    padding-right: 0.4rem;
+}
+
+.index-table td.name a {
+    color: #1c1c9e;
+}
+
+.file-icon {
     display: inline-block;
-    width: 0.8em;
-    height: 1em;
-    margin-right: 0.5em;
-    vertical-align: -0.12em;
-    border: 1px solid #333;
-    background: linear-gradient(#333, #333) 50% 35% / 50% 1px no-repeat,
-                linear-gradient(#333, #333) 50% 55% / 50% 1px no-repeat,
-                linear-gradient(#333, #333) 50% 75% / 50% 1px no-repeat;
+    width: 1.05rem;
+    height: 1.25rem;
+    vertical-align: -0.2rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 20'%3E%3Cpath d='M1.5 1.5h9l5 5v12h-14z' fill='%23fff' stroke='%23333'/%3E%3Cpath d='M10.5 1.5v5h5' fill='none' stroke='%23333'/%3E%3Cpath d='M4 9.5h9M4 12h9M4 14.5h9M4 17h6' stroke='%23777'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 .index-table td.date, .index-table td.size, .index-table th.size {
     white-space: nowrap;
 }
 
-.index-table .size {
-    text-align: right;
-    padding-right: 0;
+.index-footer {
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-top: 0.2rem;
+}
+
+/* Contents-style lists (Publications, Profile) */
+
+.content .markdown ul.contents {
+    list-style: none;
+    padding-left: 0;
+    font-family: "Times New Roman", Times, "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", serif;
+}
+
+.content .markdown ul.contents li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    column-gap: 1.25rem;
+    margin-top: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.content .markdown ul.contents .when {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+    .content .markdown ul.contents li {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Publications page */

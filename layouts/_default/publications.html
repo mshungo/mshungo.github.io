@@ -12,39 +12,39 @@
 </p>
 
 <h2 id="papers">論文</h2>
-<ul class="works">
+<ul class="works contents">
   {{ range $p.papers }}<li>{{ partial "paper.html" . }}</li>{{ end }}
 </ul>
 
 <h2 id="books">著書・訳書（分担執筆・共訳）</h2>
-<ul class="works">
+<ul class="works contents">
   {{ range $p.books }}
-  <li>{{ with .chapter }}{{ . }}，{{ end }}{{ if hasPrefix .title "ロラン・バルト" }}{{ .title }}{{ else }}『{{ .title }}』{{ end }}，{{ .publisher }}，{{ replace .date "-" "." }}{{ with .pages }}，pp. {{ . }}{{ end }}（{{ .role }}）{{ partial "links.html" . }}</li>
+  <li><span class="when">{{ replace .date "-" "." }}</span><span class="what">{{ with .chapter }}{{ . }}，{{ end }}{{ if hasPrefix .title "ロラン・バルト" }}{{ .title }}{{ else }}『{{ .title }}』{{ end }}，{{ .publisher }}{{ with .pages }}，pp. {{ . }}{{ end }}（{{ .role }}）{{ partial "links.html" . }}</span></li>
   {{ end }}
 </ul>
 
 <h2 id="others">その他（研究ノート・報告・エッセイ・訳詩等）</h2>
-<ul class="works">
+<ul class="works contents">
   {{ range $p.others }}
-  <li>{{ .title }}，{{ .venue }}{{ with .pages }}，{{ . }}{{ end }}，{{ replace .date "-" "." }}{{ partial "links.html" . }}</li>
+  <li><span class="when">{{ replace .date "-" "." }}</span><span class="what">{{ .title }}，{{ .venue }}{{ with .pages }}，{{ . }}{{ end }}{{ partial "links.html" . }}</span></li>
   {{ end }}
 </ul>
 
 <h2 id="talks">学会発表・講演</h2>
-<ul class="works">
+<ul class="works contents">
   {{ range site.Data.talks }}<li>{{ partial "talk.html" . }}</li>{{ end }}
 </ul>
 
 <h2 id="grants">研究課題</h2>
-<ul class="works">
+<ul class="works contents">
   {{ range site.Data.grants }}
-  <li>{{ .program }}{{ with .title }}「{{ . }}」{{ end }}（{{ .role }}，{{ .period }}{{ with .number }}，課題番号 {{ . }}{{ end }}）{{ partial "links.html" . }}</li>
+  <li><span class="when">{{ .period }}</span><span class="what">{{ .program }}{{ with .title }}「{{ . }}」{{ end }}（{{ .role }}{{ with .number }}，課題番号 {{ . }}{{ end }}）{{ partial "links.html" . }}</span></li>
   {{ end }}
 </ul>
 
 <h2 id="theses">学位論文</h2>
-<ul class="works">
-  {{ range $p.theses }}<li>{{ .title }}，{{ .institution }}，{{ replace .date "-" "." }}{{ partial "links.html" . }}</li>{{ end }}
+<ul class="works contents">
+  {{ range $p.theses }}<li><span class="when">{{ replace .date "-" "." }}</span><span class="what">{{ .title }}，{{ .institution }}{{ partial "links.html" . }}</span></li>{{ end }}
 </ul>
 </div>
             </div>

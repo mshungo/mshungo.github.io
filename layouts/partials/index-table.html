@@ -1,14 +1,18 @@
 <table class="index-table">
     <thead>
-        <tr><th>Name</th><th>Update</th><th class="size">Size</th></tr>
+        <tr><th></th><th>Name</th><th>Update</th><th class="size">Size</th></tr>
+        <tr><td colspan="4"><hr></td></tr>
     </thead>
     <tbody>
         {{ range . }}
         <tr>
+            <td class="icon"><span class="file-icon"></span></td>
             <td class="name"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
-            <td class="date">{{ .Date.Format "02-Jan-2006" }}</td>
+            <td class="date">{{ .Date.Format "02-Jan-2006 15:04" }}</td>
             <td class="size">{{ math.Max 1 (math.Round (div (float (len .RawContent)) 1024)) }} Ko</td>
         </tr>
         {{ end }}
+        <tr><td colspan="4"><hr></td></tr>
     </tbody>
 </table>
+<address class="index-footer">GitHub Pages at mshungo.github.io Port 443</address>

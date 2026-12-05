@@ -1,1 +1,1 @@
-{{ .title }}，『{{ .journal }}』{{ with .issue }}{{ . }}{{ end }}{{ with .pages }}，pp. {{ . }}{{ end }}，{{ replace .date "-" "." }}{{ if .refereed }}（査読あり）{{ end }}{{ partial "links.html" . }}
+<span class="when">{{ replace .date "-" "." }}</span><span class="what">{{ .title }}，『{{ .journal }}』{{ with .issue }}{{ . }}{{ end }}{{ with .pages }}，pp. {{ . }}{{ end }}{{ if .refereed }}（査読あり）{{ end }}{{ partial "links.html" . }}</span>
