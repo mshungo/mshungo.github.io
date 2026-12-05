@@ -1,42 +1,17 @@
 {{ define "main" }}
 {{ $p := site.Data.profile }}
-<div class="content">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-sm-12 col-lg-8">
-<h1 class="mx-0 mx-md-4">{{ .Title }}</h1>
-<div class="markdown">
-<p>森田俊吾（Shungo MORITA）</p>
-{{ .Content }}
-<p>研究分野：{{ $p.interests }}</p>
-
-<h2 id="career">職歴</h2>
-<ul class="works contents">
-  {{ range $p.career }}<li><span class="when">{{ .period }}</span><span class="what">{{ .name }}</span></li>{{ end }}
-</ul>
-
-<h2 id="education">学歴</h2>
-<ul class="works contents">
-  {{ range $p.education }}<li><span class="when">{{ .period }}</span><span class="what">{{ .name }}</span></li>{{ end }}
-</ul>
-
-<h2 id="teaching">担当授業</h2>
-<ul class="works contents">
-  {{ range $p.teaching }}<li><span class="when">{{ .period }}</span><span class="what">{{ .name }}</span></li>{{ end }}
-</ul>
-
-<h2 id="committees">委員歴</h2>
-<ul class="works contents">
-  {{ range $p.committees }}<li><span class="when">{{ .period }}</span><span class="what">{{ .name }}</span></li>{{ end }}
-</ul>
-
-<h2 id="links">リンク</h2>
-<ul class="works">
-  {{ range $p.links }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
-</ul>
-</div>
-            </div>
-        </div>
-    </div>
-</div>
+{{ $u := $p.updated | partial "fmtdate.html" }}
+{{ $about := printf "<h2>森田俊吾（Shungo MORITA）</h2>%s<p>研究分野：%s</p>" .Content $p.interests }}
+{{ $rows := slice (dict "kind" "file" "name" "about.txt" "id" "about" "update" $u "size" "-" "detail" ($about | safeHTML)) }}
+{{ range slice (slice "career" "職歴") (slice "education" "学歴") (slice "teaching" "担当授業") (slice "committees" "委員歴") }}
+{{ $k := index . 0 }}{{ $lab := index . 1 }}
+{{ $h := printf "<h2>%s</h2><table class=\"kv\">" $lab }}
+{{ range index $p $k }}{{ $h = printf "%s<tr><th>%s</th><td>%s</td></tr>" $h .period .name }}{{ end }}
+{{ $h = printf "%s</table>" $h }}
+{{ $rows = $rows | append (dict "kind" "file" "name" (printf "%s.txt" $k) "id" $k "update" $u "size" "-" "detail" ($h | safeHTML)) }}
+{{ end }}
+{{ $l := "<h2>リンク</h2><ul class=\"links\">" }}
+{{ range $p.links }}{{ $l = printf "%s<li><a href=\"%s\">%s</a></li>" $l .url .label }}{{ end }}
+{{ $rows = $rows | append (dict "kind" "file" "name" "links.txt" "id" "links" "update" $u "size" "-" "detail" (printf "%s</ul>" $l | safeHTML)) }}
+{{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" "about") }}
 {{ end }}

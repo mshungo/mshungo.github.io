@@ -1,1 +1,0 @@
-<span class="when">{{ replace .date "-" "." }}</span><span class="what">{{ .title }}，{{ .event }}{{ with .place }}，{{ . }}{{ end }}{{ if .invited }}（招待）{{ end }}{{ with .link }} <a href="{{ . | relURL }}">[資料]</a>{{ end }}{{ partial "links.html" . }}</span>

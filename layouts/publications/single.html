@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ $k := .Params.pubkind }}
+{{ $items := partial "pubitems.html" $k }}
+{{ $rows := slice }}
+{{ range $i, $it := $items }}
+{{ $name := $it.title | default $it.program }}
+{{ $when := $it.date | default "" }}
+{{ $upd := cond (ne $when "") ($when | partial "fmtdate.html") $it.period }}
+{{ $d := printf "<h2>%s</h2><p>%s</p>%s" (cond (eq $k "grants") $it.program $name) (partial "cite.html" (dict "kind" $k "it" $it)) (partial "links.html" $it) }}
+{{ $rows = $rows | append (dict "kind" "file" "name" $name "id" (printf "%s-%d" $k (add $i 1)) "update" $upd "size" (cond (or $it.links $it.pdf) (printf "%d links" (len (or $it.links slice) | add (cond (ne ($it.pdf | default "") "") 1 0))) "-") "detail" ($d | safeHTML)) }}
+{{ end }}
+{{ partial "dir.html" (dict "parent" .Parent.RelPermalink "rows" $rows "default" "") }}
+{{ end }}
