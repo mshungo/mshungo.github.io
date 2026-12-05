@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{ $p := site.Data.profile }}
+<div class="content">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-sm-12 col-lg-8">
+<h1 class="mx-0 mx-md-4">{{ .Title }}</h1>
+<div class="markdown">
+{{ .Content }}
+<p>森田俊吾（Shungo MORITA）。研究分野：{{ $p.interests }}</p>
+
+<h2 id="career">職歴</h2>
+<ul class="works">
+  {{ range $p.career }}<li>{{ .period }}　{{ .name }}</li>{{ end }}
+</ul>
+
+<h2 id="education">学歴</h2>
+<ul class="works">
+  {{ range $p.education }}<li>{{ .period }}　{{ .name }}</li>{{ end }}
+</ul>
+
+<h2 id="teaching">担当授業</h2>
+<ul class="works">
+  {{ range $p.teaching }}<li>{{ .period }}　{{ .name }}</li>{{ end }}
+</ul>
+
+<h2 id="committees">委員歴</h2>
+<ul class="works">
+  {{ range $p.committees }}<li>{{ .period }}　{{ .name }}</li>{{ end }}
+</ul>
+
+<h2 id="links">リンク</h2>
+<ul class="works">
+  {{ range $p.links }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}
+</ul>
+</div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ end }}

@@ -12,28 +12,28 @@
 </p>
 
 <h2 id="papers">論文</h2>
-<ol class="works" reversed>
+<ul class="works">
   {{ range $p.papers }}<li>{{ partial "paper.html" . }}</li>{{ end }}
-</ol>
+</ul>
 
 <h2 id="books">著書・訳書（分担執筆・共訳）</h2>
-<ol class="works" reversed>
+<ul class="works">
   {{ range $p.books }}
   <li>{{ with .chapter }}{{ . }}，{{ end }}{{ if hasPrefix .title "ロラン・バルト" }}{{ .title }}{{ else }}『{{ .title }}』{{ end }}，{{ .publisher }}，{{ replace .date "-" "." }}{{ with .pages }}，pp. {{ . }}{{ end }}（{{ .role }}）{{ partial "links.html" . }}</li>
   {{ end }}
-</ol>
+</ul>
 
 <h2 id="others">その他（研究ノート・報告・エッセイ・訳詩等）</h2>
-<ol class="works" reversed>
+<ul class="works">
   {{ range $p.others }}
   <li>{{ .title }}，{{ .venue }}{{ with .pages }}，{{ . }}{{ end }}，{{ replace .date "-" "." }}{{ partial "links.html" . }}</li>
   {{ end }}
-</ol>
+</ul>
 
 <h2 id="talks">学会発表・講演</h2>
-<ol class="works" reversed>
+<ul class="works">
   {{ range site.Data.talks }}<li>{{ partial "talk.html" . }}</li>{{ end }}
-</ol>
+</ul>
 
 <h2 id="grants">研究課題</h2>
 <ul class="works">
