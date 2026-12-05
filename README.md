@@ -10,3 +10,11 @@
      項目が0件のセクションは表示されない。
    - `pages`: PDF 資料ページ（例 `/blog/guillevic/`）。PDF は `pdf/` に置く。
 2. `python3 _build/build.py` を実行し、生成物をコミットする。
+
+
+
+## ローカルプレビュー
+
+```
+./_build/preview.sh   # ビルドして http://localhost:8000/ で配信（ポート変更: PORT=8080 ./_build/preview.sh）
+```
