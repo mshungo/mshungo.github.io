@@ -52,6 +52,22 @@ h1.site {
     view-transition-name: site;
 }
 h1.site a { color: var(--ink); text-decoration: none; }
+/* 猪牙舟 (chokibune): a small boat a little to the right of the name.
+   On the first page of a visit it glides out from the name and settles (class .sail, set in head.html). */
+h1.site .boat { height: 0.62em; width: auto; margin-left: 0.55em; vertical-align: -0.02em; }
+.sail h1.site .boat {
+    transform-origin: 60% 90%;
+    animation: choki-sail 2.8s cubic-bezier(.22,.61,.36,1) .25s both;
+}
+@keyframes choki-sail {
+    0%   { transform: translateX(-16px); opacity: 0; }
+    12%  { opacity: 1; }
+    30%  { transform: translateX(-10px) translateY(-1px) rotate(-2.5deg); }
+    52%  { transform: translateX(-5px) translateY(.6px) rotate(1.4deg); }
+    74%  { transform: translateX(-2px) translateY(-.4px) rotate(-.7deg); }
+    100% { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .sail h1.site .boat { animation: none; } }
 
 .crumbs {
     margin: 0 0 26px;

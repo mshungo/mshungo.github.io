@@ -1,7 +1,7 @@
 baseURL = "https://mshungo.github.io/"
 languageCode = "en"
 defaultContentLanguage = "en"
-title = "choki"
+title = "choki."
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
