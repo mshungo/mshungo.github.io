@@ -1,0 +1,13 @@
+{{- /* {{< photo "01-colloque.jpg" "キャプション" >}}
+       a photo from the post's own folder, placed where the shortcode is.
+       Turned upright, fitted into 1000px and re-encoded as webp (no EXIF / GPS).
+       Photos used here are left out of the gallery under the post. */ -}}
+{{- $name := .Get 0 -}}
+{{- $cap := .Get 1 | default "" -}}
+{{- with .Page.Resources.Get $name -}}
+{{- $s := (. | images.Filter images.AutoOrient).Process "fit 1000x1000 webp q78" -}}
+{{- $.Page.Store.Set (printf "photo:%s" $name) true -}}
+<figure class="photo"><a href="{{ $s.RelPermalink }}" target="_blank" rel="noopener"><img src="{{ $s.RelPermalink }}" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="{{ $cap | default $name }}" loading="lazy" decoding="async"></a>{{ with $cap }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- else -}}
+{{- errorf "photo %q: no such file next to %s" $name $.Page.File.Path -}}
+{{- end -}}
