@@ -1,7 +1,5 @@
 {{- with findRESubmatch `\]\((/pdf/[^)\s]+\.pdf)\)` .RawContent 1 }}
-<figure class="pv pdf">
-<iframe src="{{ index (index . 0) 1 | relURL }}#view=FitH&amp;toolbar=0&amp;navpanes=0" loading="lazy" title="PDF"></iframe>
-</figure>
+{{ partial "pdfview.html" (dict "pdf" (index (index . 0) 1) "title" $.Title) }}
 {{- end }}
 <h2>{{ .Title }}</h2>
 <p class="meta">{{ .Date.Format "02-Jan-2006" }} · <a href="{{ .RelPermalink }}">permalink</a></p>

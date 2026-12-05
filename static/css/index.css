@@ -202,7 +202,11 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
     border: 1px solid var(--ink);
     background: #fff;
     box-shadow: 0 0 0 2px #fff;
+    padding: 0;
+    cursor: pointer;
+    appearance: none;
 }
+.detail .bar .close:active { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, #fff 1px 3px); }
 .detail .bar .fn {
     min-width: 0;
     max-width: 100%;
@@ -361,29 +365,102 @@ details.src ol.txt { margin-top: 6px; }
     ::view-transition-group(*) { animation: none; }
 }
 
-/* ---------- narrow screens ---------- */
+/* ---------- narrow screens: the list fills the screen; a tapped file opens as a Mac window ---------- */
+
+/* PDFs can't be shown inline on phones/tablets: show the first page instead */
+.pv.pdf .pdf-page { display: none; }
+@media (hover: none) and (pointer: coarse) {
+    .pv.pdf:has(.pdf-page) iframe { display: none; }
+    .pv.pdf .pdf-page { display: inline-block; }
+    .pv.pdf .pdf-page img {
+        display: block;
+        width: min(300px, 80cqi);
+        height: auto;
+        border: 1px solid var(--ink);
+        box-shadow: 2px 2px 0 var(--ink);
+    }
+    address .kbd, #keys { display: none; }        /* keyboard help is for keyboards */
+}
 
 @media (max-width: 720px) {
-    body { font-size: 14px; padding: 18px 12px 28px; }
-    h1.site { font-size: 26px; }
-    .ftp { grid-template-columns: 1fr; row-gap: 24px; }
-    .preview { position: static; max-height: none; overflow: visible; }
-    .detail .strip .up {
-        display: inline-block;
-        font: 12px/1.4 var(--font);
-        padding: 0 6px;
-        box-shadow: 1px 1px 0 var(--ink);
-        color: var(--ink);
-        background: #fff;
-        border: 1px solid var(--ink);
-        cursor: pointer;
+    body {
+        font-size: 14px;
+        padding:
+            max(16px, env(safe-area-inset-top))
+            max(12px, env(safe-area-inset-right))
+            max(24px, env(safe-area-inset-bottom))
+            max(12px, env(safe-area-inset-left));
     }
+    h1.site { font-size: 26px; }
+    .crumbs { margin-bottom: 18px; overflow-wrap: anywhere; }
+    .ftp { grid-template-columns: 1fr; row-gap: 24px; }
+
+    /* listing: names wrap, Size column folds away, rows are comfortable to tap */
     table.listing { width: 100%; table-layout: fixed; }
     table.listing .ic { width: 30px; padding-right: 6px; }
     table.listing th:nth-child(3), table.listing td.date { width: 11ch; }
     table.listing th.size, table.listing td.size { width: 0; padding: 0; font-size: 0; overflow: hidden; }
+    table.listing th, table.listing td { padding-right: 10px; }
+    table.listing td { vertical-align: top; padding-top: 7px; padding-bottom: 7px; }
+    table.listing td.date { font-size: 12px; padding-top: 9px; color: #333; }
     table.listing td.name { white-space: normal; }
     table.listing td.name a { display: inline; max-width: none; }
-    table.listing td { vertical-align: top; }
-    table.listing th, table.listing td { padding-right: 10px; }
+    table.listing tbody tr { -webkit-tap-highlight-color: transparent; }
+    table.listing tbody tr:active td.name a { background: var(--sel); }
+
+    /* without JS the preview simply follows the list */
+    .preview { position: static; max-height: none; overflow: visible; }
+
+    /* with JS: the preview is closed until a file is tapped, then opens full screen
+       over a System 7 desktop pattern */
+    .js .preview {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        max-height: none;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding:
+            max(10px, env(safe-area-inset-top))
+            max(8px, env(safe-area-inset-right))
+            max(12px, env(safe-area-inset-bottom))
+            max(8px, env(safe-area-inset-left));
+        background: repeating-conic-gradient(#8a8a8a 0 25%, #c8c8c8 0 50%) 0 0 / 2px 2px;
+    }
+    .js.sheet .preview { display: block; }
+    .js.sheet, .js.sheet body { overflow: hidden; }
+    .js .preview .ph { display: none; }
+    .js .preview .detail.active {
+        max-width: none;
+        min-height: 100%;
+        transition: translate .18s ease-out, opacity .18s ease-out;
+        @starting-style { translate: 0 18px; opacity: 0; }
+    }
+    .js .detail .bar { position: sticky; top: 0; z-index: 1; height: 30px; }
+    .js .detail .bar .fn { font-size: 13px; }
+    .detail .bar .close { left: 10px; top: 8px; width: 13px; height: 13px; }
+    .detail .bar .close::after { content: ""; position: absolute; inset: -14px; }   /* 40px tap area */
+    .detail .strip .up {
+        display: inline-block;
+        font: 12px/1.6 var(--font);
+        padding: 0 8px;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--ink);
+        border-radius: 4px;                    /* System 7 push button */
+        box-shadow: 1px 1px 0 var(--ink);
+        cursor: pointer;
+    }
+    .detail .view { padding: 14px 14px 18px; }
+    .detail h2 { font-size: 16px; }
+    .pv.cover img { width: min(220px, 62cqi); }
+    .pv.thumb img { width: min(320px, 86cqi); }
+    .info dl { grid-template-columns: max-content minmax(0, 1fr); }
+
+    /* text files: the period/label goes above each line instead of in a column */
+    ol.txt { display: block; }
+    ol.txt li { display: block; position: relative; padding: 3px 0 4px 4.4ch; }
+    ol.txt li::before { position: absolute; left: 0; width: 3ch; }
+    ol.txt li .t { display: block; font-size: 12px; color: var(--mute); }
 }
