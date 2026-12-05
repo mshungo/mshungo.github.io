@@ -7,13 +7,16 @@
 <h2 lang="ja">{{ .Title }}</h2>
 <p class="meta">{{ .Date.Format "02-Jan-2006" }} · <a href="{{ .RelPermalink }}">permalink</a> · <a class="edit" href="{{ $edit }}" target="_blank" rel="noopener" title="{{ $src }} を GitHub で編集">edit</a></p>
 <div class="body" lang="ja">{{/* blog posts are written in Japanese only */}}{{ .Content }}</div>
-{{- /* photos: any image placed next to the post (content/blog/<slug>/*.jpg) shows up here,
-       turned upright, resized and re-encoded (which also drops EXIF / GPS) */ -}}
-{{- with .Resources.ByType "image" }}
+{{- /* photos: any image placed next to the post (content/blog/<slug>/*.jpg) and not already
+       placed in the text with {{< photo >}} shows up here, turned upright, fitted into 1000px
+       and re-encoded (which also drops EXIF / GPS) */ -}}
+{{- $rest := slice }}
+{{- range .Resources.ByType "image" }}{{ if not ($.Store.Get (printf "photo:%s" .Name)) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+{{- with $rest }}
 <div class="photos">
 {{- range . }}
 {{- $img := . | images.Filter images.AutoOrient }}
-{{- $s := $img.Process "resize 1000x webp q78" }}
+{{- $s := $img.Process "fit 1000x1000 webp q78" }}
 <figure><a href="{{ $s.RelPermalink }}" target="_blank" rel="noopener"><img src="{{ $s.RelPermalink }}" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="{{ .Title }}" loading="lazy" decoding="async"></a>{{ if ne .Title .Name }}<figcaption lang="ja">{{ .Title }}</figcaption>{{ end }}</figure>
 {{- end }}
 </div>
