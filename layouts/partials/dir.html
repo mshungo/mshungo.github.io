@@ -1,0 +1,28 @@
+<div class="dir">
+<table class="listing">
+<thead>
+<tr><th class="ic"></th><th>Name</th><th>Update</th><th class="size">Size</th></tr>
+<tr><td colspan="4"><hr></td></tr>
+</thead>
+<tbody>
+{{ with .parent }}
+<tr><td class="ic"><span class="i back"></span></td><td class="name"><a href="{{ . }}">Parent Directory</a></td><td></td><td class="size">-</td></tr>
+{{ end }}
+{{ range .rows }}
+<tr{{ if eq .kind "file" }} data-id="{{ .id }}"{{ end }}>
+<td class="ic"><span class="i {{ .kind }}"></span></td>
+<td class="name">{{ if eq .kind "dir" }}<a href="{{ .href }}">{{ .name }}/</a>{{ else }}<a href="#{{ .id }}" title="{{ .name }}">{{ .name }}</a>{{ end }}</td>
+<td class="date">{{ .update }}</td>
+<td class="size">{{ .size }}</td>
+</tr>
+{{ end }}
+</tbody>
+</table>
+<div class="preview">
+<div class="ph">Preview</div>
+{{ $def := .default }}
+{{ range .rows }}{{ if eq .kind "file" }}
+<section class="detail{{ if eq .id $def }} default{{ end }}" id="{{ .id }}">{{ .detail }}</section>
+{{ end }}{{ end }}
+</div>
+</div>

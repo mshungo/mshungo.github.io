@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ $rows := slice }}
+{{ range slice "papers" "books" "others" "talks" "grants" "theses" }}
+{{ $k := . }}
+{{ with site.GetPage (printf "/publications/%s" $k) }}
+{{ $items := partial "pubitems.html" $k }}
+{{ $latest := "" }}{{ with index $items 0 }}{{ $latest = .date | default "" }}{{ end }}
+{{ $rows = $rows | append (dict "kind" "dir" "name" .Title "href" .RelPermalink "update" (cond (ne $latest "") ($latest | partial "fmtdate.html") "") "size" "-") }}
+{{ end }}
+{{ end }}
+{{ $readme := "<h2>業績</h2><p>フォルダを開くと一覧が出ます。項目を押すと、ここに詳細とリンクが出ます。</p><p>最新の情報は <a href=\"https://researchmap.jp/mshungo\">researchmap</a> も参照。</p>" }}
+{{ $rows = $rows | append (dict "kind" "file" "name" "README.txt" "id" "readme" "update" (site.Data.profile.updated | partial "fmtdate.html") "size" "-" "detail" ($readme | safeHTML)) }}
+{{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" "readme") }}
+{{ end }}

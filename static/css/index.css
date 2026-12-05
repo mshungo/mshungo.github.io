@@ -1,0 +1,157 @@
+/* choki — directory-listing design (2026) */
+
+html { background: #fff; }
+
+body {
+    margin: 0;
+    padding: 24px 12px 32px;
+    color: #000;
+    background: #fff;
+    font-family: "Courier New", Courier, "Osaka-Mono", "MS Gothic", monospace;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+a { color: #1a1aa6; text-decoration: underline; }
+a:visited { color: #1a1aa6; }
+
+h1.site {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 0 0 30px;
+}
+h1.site a { color: #000; text-decoration: none; }
+
+hr {
+    border: 0;
+    border-top: 1px solid #999;
+    margin: 6px 0 10px;
+}
+
+address {
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* layout: listing on the left, preview on the right */
+
+.dir {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+}
+
+table.listing {
+    border-collapse: collapse;
+}
+
+table.listing th {
+    font-weight: 400;
+    text-align: left;
+    color: #1a1aa6;
+    text-decoration: underline;
+    padding: 0 28px 0 0;
+    white-space: nowrap;
+}
+
+table.listing td {
+    padding: 4px 28px 4px 0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+table.listing td[colspan] { padding: 0; }
+
+table.listing .ic { width: 28px; padding-right: 8px; }
+
+table.listing td.name a {
+    display: inline-block;
+    max-width: 34ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+}
+
+table.listing tr.sel td.name a { background: #e8e8f6; }
+
+/* icons */
+
+.i {
+    display: inline-block;
+    width: 24px;
+    height: 22px;
+    vertical-align: middle;
+    background: no-repeat center / contain;
+}
+
+.i.dir {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M1.5 4.5V17a1.5 1.5 0 0 0 1.5 1.5h18a1.5 1.5 0 0 0 1.5-1.5V6.5a1.5 1.5 0 0 0-1.5-1.5H11L9 2.5H3A1.5 1.5 0 0 0 1.5 4z' fill='%23f2c98a' stroke='%23333'/%3E%3Cpath d='M1.5 8h21' stroke='%23b08850'/%3E%3C/svg%3E");
+}
+
+.i.file {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M3.5 1.5h9l5 5v14h-14z' fill='%23fff' stroke='%23333'/%3E%3Cpath d='M12.5 1.5v5h5' fill='none' stroke='%23333'/%3E%3Cpath d='M6 10h9M6 12.5h9M6 15h9M6 17.5h6' stroke='%23666'/%3E%3C/svg%3E");
+}
+
+.i.back {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M10 3 2 9.5l8 6.5v-4c5 0 9 1 12 5-1-6-5-10-12-10.5z' fill='%23111'/%3E%3C/svg%3E");
+}
+
+/* preview pane */
+
+.preview { min-width: 0; }
+
+.preview .ph {
+    color: #1a1aa6;
+    text-decoration: underline;
+    margin-bottom: 23px;
+}
+
+.detail { display: none; max-width: 46em; }
+.detail.default { display: block; }
+.preview:has(.detail:target) .detail.default { display: none; }
+.detail:target { display: block; }
+
+.js .detail, .js .detail.default, .js .detail:target { display: none; }
+.js .detail.active { display: block; }
+
+.detail h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.detail p { margin: 0 0 12px; }
+.detail .meta { color: #555; }
+.detail .body ul { padding-left: 1.4em; }
+
+.detail ul.links {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+}
+.detail ul.links li::before { content: "→ "; }
+
+.detail table.kv { border-collapse: collapse; }
+.detail table.kv th {
+    font-weight: 400;
+    text-align: left;
+    white-space: nowrap;
+    vertical-align: top;
+    padding: 2px 20px 2px 0;
+}
+.detail table.kv td { padding: 2px 0; }
+
+@media (max-width: 860px) {
+    .dir { grid-template-columns: 1fr; row-gap: 24px; }
+    body { font-size: 14px; }
+    table.listing { width: 100%; table-layout: fixed; }
+    table.listing .ic { width: 30px; padding-right: 6px; }
+    table.listing th:nth-child(3), table.listing td.date { width: 11ch; }
+    table.listing th.size, table.listing td.size { width: 0; padding: 0; font-size: 0; overflow: hidden; }
+    table.listing td.name { white-space: normal; }
+    table.listing td.name a { display: inline; max-width: none; }
+    table.listing td { vertical-align: top; }
+    table.listing th, table.listing td { padding-right: 10px; }
+}
