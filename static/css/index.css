@@ -53,9 +53,13 @@ h1.site {
 }
 h1.site a { color: var(--ink); text-decoration: none; }
 /* 猪牙舟 (chokibune): a small boat at the right end of the footer line (address).
-   On the first page of a visit it rides a few waves: heaves, pitches, dips under a water line, then settles
-   (class .sail, set in head.html). */
-address .choki { margin-left: auto; position: relative; display: inline-block; line-height: 0; padding: 0 3px; }
+   It rides a few waves (heaves, pitches, dips under a water line, then settles) on the first page of a visit
+   (class .sail, set in head.html; not with reduced motion) and every time it is clicked (class .rock, set in
+   index.js; a click asks for the motion, so this plays with reduced motion too). */
+address .choki {
+    margin-left: auto; position: relative; display: inline-block; line-height: 0; padding: 0 3px;
+    font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+}
 address .boat { height: 10px; width: auto; position: relative; }
 /* the water: a thin wavy line under the boat, fading out at both ends */
 address .choki::after {
@@ -69,6 +73,7 @@ address .choki::after {
     pointer-events: none;
 }
 .sail address .choki::after { animation: choki-swell 3.6s cubic-bezier(.3,.6,.4,1) .2s both; }
+address .choki.rock::after { animation: choki-swell 3.6s cubic-bezier(.3,.6,.4,1) both !important; }
 @keyframes choki-swell {
     0%   { background-position-x: 0; transform: translateY(1px); opacity: 0; }
     10%  { opacity: 1; }
@@ -92,7 +97,8 @@ address .choki::after {
     84%  { transform: translate(-.3px, .6px) rotate(-.9deg); clip-path: inset(0 0 8% 0); }
     100% { transform: none; clip-path: inset(0); opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .sail address .boat, .sail address .choki::after { animation: none; } }
+address .choki.rock .boat { transform-origin: 50% 80%; animation: choki-wave 3.6s ease-in-out both !important; }
+@media (prefers-reduced-motion: reduce) { .sail address .choki:not(.rock) .boat, .sail address .choki:not(.rock)::after { animation: none; } }
 
 .crumbs {
     margin: 0 0 26px;
@@ -218,8 +224,10 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
 /* wide screens: the window always fits on the screen, title bar and bottom edge included;
    a long post or a big picture scrolls inside the window, like a Finder window */
 @media (min-width: 721px) {
-    /* 150px: the site title and "Index of" above the listing, so it fits before the page is scrolled too */
-    .preview { display: flex; flex-direction: column; overflow: visible; max-height: calc(100dvh - 150px); }
+    /* 200px: what sits above the window (body padding, site title, "Index of": about 124px) plus what sits
+       below it (rule and footer line: about 39px, body bottom padding: 32px), so the whole page fits the screen
+       without scrolling */
+    .preview { display: flex; flex-direction: column; overflow: visible; max-height: calc(100dvh - 200px); }
     .preview .ph { flex: none; }
     .detail { min-height: 0; }
     .detail .bar, .detail .strip { flex: none; }
