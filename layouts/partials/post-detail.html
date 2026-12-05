@@ -1,6 +1,6 @@
 {{- with findRESubmatch `\]\((/pdf/[^)\s]+\.pdf)\)` .RawContent 1 }}
 {{ partial "pdfview.html" (dict "pdf" (index (index . 0) 1) "title" $.Title) }}
 {{- end }}
-<h2>{{ .Title }}{{ with .Params.title_ja }}<span class="ja" lang="ja">{{ . }}</span>{{ end }}</h2>
+<h2 lang="ja">{{ .Title }}</h2>
 <p class="meta">{{ .Date.Format "02-Jan-2006" }} · <a href="{{ .RelPermalink }}">permalink</a></p>
-<div class="body">{{ .Content }}</div>
+<div class="body" lang="ja">{{/* blog posts are written in Japanese only */}}{{ .Content }}</div>
