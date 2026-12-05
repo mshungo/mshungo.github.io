@@ -1,9 +1,25 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ .Content }}
-<ul>
-  {{ range .Pages }}
-  <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>（{{ .Date.Format "2006.01.02" }}）</li>
-  {{ end }}
-</ul>
+<div class="content">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-sm-12 col-lg-8">
+                {{ with .Content }}
+                <div class="markdown">
+                    {{ . }}
+                </div>
+                {{ end }}
+                <div class="mx-0 mx-md-4 posts">
+                    <h1>{{ .Title }}</h1>
+                    <hr>
+                    <ul class="list-unstyled">
+                        {{ range .Pages.GroupByDate "2006" }}
+                        <li class="groupby">{{ .Key }}</li>
+                        {{ partial "post-list.html" .Pages }}
+                        {{ end }}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {{ end }}
