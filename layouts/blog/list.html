@@ -1,8 +1,6 @@
 {{ define "main" }}
-{{ $rows := slice }}
-{{ range .Pages }}
-{{ $rows = $rows | append (dict "kind" "file" "name" .Title "id" .File.ContentBaseName "update" (.Date.Format "02-Jan-2006") "size" (printf "%d Ko" (int (math.Ceil (div (float (len .RawContent)) 1024)))) "detail" (partial "post-detail.html" .)) }}
-{{ end }}
-{{ $def := "" }}{{ with index .Pages 0 }}{{ $def = .File.ContentBaseName }}{{ end }}
+{{- $rows := slice }}
+{{- range .Pages }}{{ $rows = $rows | append (partial "postrow.html" .) }}{{ end }}
+{{- $def := "" }}{{ with index .Pages 0 }}{{ $def = .File.ContentBaseName }}{{ end }}
 {{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" $def) }}
 {{ end }}

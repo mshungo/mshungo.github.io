@@ -1,0 +1,11 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{- /* Courier Prime is static (400/700); Noto Sans JP is variable (100-900).
+       The CSS asks for in-between weights (360 / 640): Courier snaps to 400 / 700,
+       Noto renders exactly 360 / 640, so Japanese and Latin strokes have the same density. */}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@100..900&display=swap">
+<link rel="stylesheet" href="{{ "css/index.css" | relURL }}">

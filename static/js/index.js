@@ -1,30 +1,194 @@
-(function () {
-  var pane = document.querySelector('.preview');
+// choki — directory index behaviour
+// selection + preview, keyboard navigation, Apache-style column sorting (?C=N;O=A),
+// "where you came from" highlight, same-document view transitions.
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+document.documentElement.classList.add('js');
+
+const pane = $('.preview');
+const tbody = $('table.listing tbody');
+const narrow = matchMedia('(max-width: 720px)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+const transition = (fn) =>
+  document.startViewTransition && !calm.matches ? document.startViewTransition(fn) : fn();
+
+const whenVisible = (fn) =>
+  document.prerendering
+    ? document.addEventListener('prerenderingchange', fn, { once: true })
+    : fn();
+
+// ---------- broken cover images fall back to the typeset cover ----------
+for (const img of $$('img[data-fallback]')) {
+  const drop = () => img.remove();
+  img.addEventListener('error', drop, { once: true });
+  img.addEventListener('load', () => { if (img.naturalWidth < 20) drop(); }, { once: true });
+}
+
+// ---------- preview ----------
+function show(id, { scroll = false, animate = false } = {}) {
   if (!pane) return;
-  document.documentElement.classList.add('js');
-  function show(id, scroll) {
-    var d = id && document.getElementById(id);
-    if (!d || !d.classList.contains('detail')) {
-      d = pane.querySelector('.detail.default');
-      id = d ? d.id : '';
-    }
-    pane.querySelectorAll('.detail.active').forEach(function (e) { e.classList.remove('active'); });
-    document.querySelectorAll('tr.sel').forEach(function (e) { e.classList.remove('sel'); });
+  let d = id ? document.getElementById(id) : null;
+  if (!d?.classList.contains('detail')) {
+    d = $('.detail.default', pane);
+    id = d?.id ?? '';
+  }
+  const apply = () => {
+    $$('.detail.active', pane).forEach((e) => e.classList.remove('active'));
+    $$('tr.sel', tbody).forEach((e) => e.classList.remove('sel'));
     if (!d) return;
     d.classList.add('active');
-    var row = document.querySelector('tr[data-id="' + id + '"]');
-    if (row) row.classList.add('sel');
-    if (scroll && window.matchMedia('(max-width: 860px)').matches) {
-      pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-  document.querySelectorAll('tr[data-id] td.name a').forEach(function (a) {
-    a.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      var id = a.getAttribute('href').slice(1);
-      history.replaceState(null, '', '#' + id);
-      show(id, true);
-    });
+    $(`tr[data-id="${CSS.escape(id)}"]`, tbody)?.classList.add('sel');
+    pane.scrollTop = 0;
+  };
+  animate ? transition(apply) : apply();
+  if (scroll && narrow.matches) d?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+const setHash = (id) =>
+  history.replaceState(history.state, '', `${location.pathname}${location.search}${id ? '#' + id : ''}`);
+
+function select(id, opts) {
+  setHash(id);
+  show(id, opts);
+}
+
+tbody?.addEventListener('click', (ev) => {
+  const row = ev.target.closest('tr[data-id]');
+  if (!row || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+  ev.preventDefault();
+  $('td.name a', row).focus({ preventScroll: true });
+  select(row.dataset.id, { scroll: true, animate: true });
+});
+
+// "↑ Index" button on narrow screens: back to the selected row
+pane?.addEventListener('click', (ev) => {
+  if (!ev.target.closest('button.up')) return;
+  const row = $('tr.sel', tbody) ?? $('tr', tbody);
+  row?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
+  $('td.name a', row)?.focus({ preventScroll: true });
+});
+
+// ---------- Apache-style sorting: ?C=N|M|S;O=A|D ----------
+const collator = new Intl.Collator('ja', { numeric: true, sensitivity: 'base' });
+const sortKey = {
+  N: (r) => r.dataset.name ?? '',
+  M: (r) => r.dataset.date ?? '',
+  S: (r) => Number(r.dataset.size) || 0,
+};
+
+function sortBy(c, o, { save = true } = {}) {
+  if (!tbody || !sortKey[c]) return;
+  const parent = $('tr.parent', tbody);
+  const rows = $$('tr:not(.parent)', tbody);
+  const key = sortKey[c];
+  rows.sort((a, b) => {
+    const dirFirst = (b.classList.contains('dir') ? 1 : 0) - (a.classList.contains('dir') ? 1 : 0);
+    if (dirFirst) return dirFirst;
+    const x = key(a), y = key(b);
+    const r = typeof x === 'number' ? x - y : collator.compare(x, y);
+    return o === 'D' ? -r : r;
   });
-  show(decodeURIComponent(location.hash.slice(1)), false);
-})();
+  transition(() => tbody.replaceChildren(...(parent ? [parent] : []), ...rows));
+  for (const th of $$('thead th[data-sort]')) {
+    const on = th.dataset.sort === c;
+    $('a', th).href = `?C=${th.dataset.sort};O=${on && o === 'A' ? 'D' : 'A'}`;
+    on ? th.setAttribute('aria-sort', o === 'A' ? 'ascending' : 'descending') : th.removeAttribute('aria-sort');
+  }
+  if (save) history.replaceState(history.state, '', `${location.pathname}?C=${c};O=${o}${location.hash}`);
+}
+
+for (const a of $$('thead th[data-sort] a')) {
+  a.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const m = a.getAttribute('href').match(/C=([NMS]);O=([AD])/);
+    if (m) sortBy(m[1], m[2]);
+  });
+}
+
+// ---------- keyboard ----------
+const rowsNow = () => $$('tr', tbody);
+const currentRow = () => document.activeElement?.closest?.('tbody tr') ?? null;
+
+function focusRow(row) {
+  if (!row) return;
+  const a = $('td.name a', row);
+  a.focus({ preventScroll: true });
+  row.scrollIntoView({ block: 'nearest' });
+  if (row.dataset.id) select(row.dataset.id, { animate: false });
+}
+
+function goParent() {
+  const up = $('tr.parent a', tbody);
+  if (up) location.href = up.href;
+}
+
+document.addEventListener('keydown', (ev) => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.isComposing) return;
+  if (ev.target.closest('input, textarea, select, [contenteditable], iframe')) return;
+  const help = $('#keys');
+  if (ev.key === '?') { help?.togglePopover(); ev.preventDefault(); return; }
+  if (help?.matches(':popover-open')) return;   // Esc closes it natively
+
+  const rows = rowsNow();
+  if (!rows.length) return;
+  const cur = currentRow();
+  const i = cur ? rows.indexOf(cur) : -1;
+
+  switch (ev.key) {
+    case 'ArrowDown': case 'j':   // nothing focused yet: start at the first entry under Parent Directory
+      focusRow(i < 0 ? $('tr:not(.parent)', tbody) : rows[Math.min(i + 1, rows.length - 1)]); break;
+    case 'ArrowUp': case 'k':
+      focusRow(i < 0 ? rows.at(-1) : rows[Math.max(i - 1, 0)]); break;
+    case 'Home': case 'g':
+      focusRow(rows[0]); break;
+    case 'End': case 'G':
+      focusRow(rows.at(-1)); break;
+    case 'ArrowRight': case 'l':
+      if (!cur) { focusRow(rows[0]); break; }
+      if (cur.dataset.id) show(cur.dataset.id, { scroll: true });
+      else location.href = $('td.name a', cur).href;
+      break;
+    case 'ArrowLeft': case 'h': case 'Backspace':
+      goParent(); break;
+    case 'Escape':
+      setHash(''); show('', { animate: true }); document.activeElement?.blur(); break;
+    default:
+      return;
+  }
+  ev.preventDefault();
+});
+
+// ---------- initial state ----------
+const q = location.search.match(/C=([NMS]);O=([AD])/);
+if (q) sortBy(q[1], q[2], { save: false });
+show(decodeURIComponent(location.hash.slice(1)));
+// undo the browser's native jump to #id (the preview is a sticky pane, not a page section)
+if (location.hash && !narrow.matches) {
+  history.scrollRestoration = 'manual';
+  requestAnimationFrame(() => {
+    scrollTo(0, 0);
+    if (pane) pane.scrollTop = 0;
+    $('tr.sel', tbody)?.scrollIntoView({ block: 'nearest' });
+  });
+}
+addEventListener('hashchange', () => show(decodeURIComponent(location.hash.slice(1)), { animate: true }));
+
+// coming back up from a sub-folder or a post: mark the row you came from
+whenVisible(() => {
+  if (location.hash || !document.referrer || !tbody) return;
+  let ref;
+  try { ref = new URL(document.referrer); } catch { return; }
+  if (ref.origin !== location.origin || ref.pathname === location.pathname) return;
+  if (!ref.pathname.startsWith(location.pathname) && !ref.pathname.startsWith('/blog/')) return;
+  const slug = ref.pathname.split('/').filter(Boolean).at(-1);
+  const row =
+    $$('tr.dir', tbody).find((r) => ref.pathname.startsWith(new URL($('a', r).href).pathname)) ??
+    $(`tr[data-id="${CSS.escape(slug ?? '')}"]`, tbody);
+  if (!row) return;
+  row.classList.add('came');
+  $('td.name a', row).focus({ preventScroll: true });
+  row.scrollIntoView({ block: 'nearest' });
+});

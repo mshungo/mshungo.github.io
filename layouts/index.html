@@ -1,11 +1,10 @@
 {{ define "main" }}
-{{ $posts := where site.RegularPages "Section" "blog" }}
-{{ $rows := slice }}
-{{ with site.GetPage "/profile" }}{{ $rows = $rows | append (dict "kind" "dir" "name" "profile" "href" .RelPermalink "update" (site.Data.profile.updated | partial "fmtdate.html") "size" "-") }}{{ end }}
-{{ with site.GetPage "/publications" }}{{ $rows = $rows | append (dict "kind" "dir" "name" "publications" "href" .RelPermalink "update" (site.Data.profile.updated | partial "fmtdate.html") "size" "-") }}{{ end }}
-{{ range $posts }}
-{{ $rows = $rows | append (dict "kind" "file" "name" .Title "id" .File.ContentBaseName "update" (.Date.Format "02-Jan-2006") "size" (printf "%d Ko" (int (math.Ceil (div (float (len .RawContent)) 1024)))) "detail" (partial "post-detail.html" .)) }}
-{{ end }}
-{{ $def := "" }}{{ with index $posts 0 }}{{ $def = .File.ContentBaseName }}{{ end }}
+{{- $posts := where site.RegularPages "Section" "blog" }}
+{{- $u := site.Data.profile.updated }}
+{{- $rows := slice }}
+{{- with site.GetPage "/profile" }}{{ $rows = $rows | append (dict "kind" "dir" "name" "profile" "href" .RelPermalink "update" ($u | partial "fmtdate.html") "date" $u "size" "-") }}{{ end }}
+{{- with site.GetPage "/publications" }}{{ $rows = $rows | append (dict "kind" "dir" "name" "publications" "href" .RelPermalink "update" ($u | partial "fmtdate.html") "date" $u "size" "-") }}{{ end }}
+{{- range $posts }}{{ $rows = $rows | append (partial "postrow.html" .) }}{{ end }}
+{{- $def := "" }}{{ with index $posts 0 }}{{ $def = .File.ContentBaseName }}{{ end }}
 {{ partial "dir.html" (dict "parent" "" "rows" $rows "default" $def) }}
 {{ end }}

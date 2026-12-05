@@ -1,14 +1,21 @@
 {{ define "main" }}
-{{ $rows := slice }}
-{{ range slice "papers" "books" "others" "talks" "grants" "theses" }}
-{{ $k := . }}
-{{ with site.GetPage (printf "/publications/%s" $k) }}
-{{ $items := partial "pubitems.html" $k }}
-{{ $latest := "" }}{{ with index $items 0 }}{{ $latest = .date | default "" }}{{ end }}
-{{ $rows = $rows | append (dict "kind" "dir" "name" .Title "href" .RelPermalink "update" (cond (ne $latest "") ($latest | partial "fmtdate.html") "") "size" "-") }}
-{{ end }}
-{{ end }}
-{{ $readme := "<h2>業績</h2><p>フォルダを開くと一覧が出ます。項目を押すと、ここに詳細とリンクが出ます。</p><p>最新の情報は <a href=\"https://researchmap.jp/mshungo\">researchmap</a> も参照。</p>" }}
-{{ $rows = $rows | append (dict "kind" "file" "name" "README.txt" "id" "readme" "update" (site.Data.profile.updated | partial "fmtdate.html") "size" "-" "detail" ($readme | safeHTML)) }}
+{{- $rows := slice }}
+{{- range slice "papers" "books" "others" "talks" "grants" "theses" }}
+{{- $k := . }}
+{{- with site.GetPage (printf "/publications/%s" $k) }}
+{{- $items := partial "pubitems.html" $k }}
+{{- $latest := "" }}{{ with index $items 0 }}{{ $latest = .date | default "" }}{{ end }}
+{{- $rows = $rows | append (dict "kind" "dir" "name" .Title "href" .RelPermalink "update" (cond (ne $latest "") ($latest | partial "fmtdate.html") "") "date" $latest "size" "-") }}
+{{- end }}
+{{- end }}
+{{- $readme := `<ol class="txt">
+<li><span class="t"></span>業績の一覧です。</li>
+<li><span class="t"></span>フォルダを開くと、項目がファイルとして並びます。</li>
+<li><span class="t"></span>項目を押すと、ここに PDF・書影・書誌が出ます。</li>
+<li><span class="t"></span></li>
+<li><span class="t">Size</span>本文のページ数（p）</li>
+<li><span class="t">see also</span><a href="https://researchmap.jp/mshungo">researchmap.jp/mshungo</a></li>
+</ol>` }}
+{{- $rows = $rows | append (dict "kind" "file" "name" "README.txt" "id" "readme" "update" (site.Data.profile.updated | partial "fmtdate.html") "date" site.Data.profile.updated "size" (partial "bytes.html" (len $readme)) "sizeval" (len $readme) "detail" ($readme | safeHTML)) }}
 {{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" "readme") }}
 {{ end }}
