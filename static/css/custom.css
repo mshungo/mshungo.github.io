@@ -258,7 +258,81 @@ hr {
         margin-right: 0;
     }
 }
-/* Publications page (added 2026; uses the theme's existing look) */
+/* 2026 additions: index-listing look (keeps the choki title/nav font) */
+
+.content {
+    font-family: "Courier New", Courier, "Osaka-Mono", "MS Gothic", monospace;
+}
+
+.content h1, .content .markdown h1 {
+    font-size: 1.5rem;
+}
+
+.content h2, .content .markdown h2 {
+    font-size: 1.15rem;
+    margin-top: 2rem;
+}
+
+.content .blog-post-title {
+    font-size: 1.5rem;
+    line-height: 2.1rem;
+}
+
+.content .markdown {
+    font-size: 1rem;
+    line-height: 1.8rem;
+}
+
+.content .meta {
+    font-size: 0.9rem;
+}
+
+.index-title {
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+}
+
+.index-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.index-table th {
+    font-weight: 400;
+    text-decoration: underline;
+    padding: 0 0.75rem 0.6rem 0;
+    white-space: nowrap;
+}
+
+.index-table td {
+    padding: 0.35rem 0.75rem 0.35rem 0;
+    vertical-align: top;
+}
+
+.index-table td.name a::before {
+    content: "";
+    display: inline-block;
+    width: 0.8em;
+    height: 1em;
+    margin-right: 0.5em;
+    vertical-align: -0.12em;
+    border: 1px solid #333;
+    background: linear-gradient(#333, #333) 50% 35% / 50% 1px no-repeat,
+                linear-gradient(#333, #333) 50% 55% / 50% 1px no-repeat,
+                linear-gradient(#333, #333) 50% 75% / 50% 1px no-repeat;
+}
+
+.index-table td.date, .index-table td.size, .index-table th.size {
+    white-space: nowrap;
+}
+
+.index-table .size {
+    text-align: right;
+    padding-right: 0;
+}
+
+/* Publications page */
 
 .content .works li {
     margin-top: 0.5rem;
