@@ -1,7 +1,7 @@
 ---
 title: "metrythme: a web app for the metre and rhythm of French verse"
 title_ja: "フランス語詩の韻律・リズム分析アプリ metrythme を公開しました"
-date: 2026-12-05
+date: 2026-12-05T12:00:00+09:00
 ---
 
 I have released **metrythme**, a web app that analyses the metre, rhythm and sound of French poetry in one place.
