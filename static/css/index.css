@@ -316,20 +316,6 @@ ol.txt li a { overflow-wrap: anywhere; }
 .txt.prose .who span { font-weight: var(--w); color: var(--mute); margin-left: 1ch; }
 .txt.prose .t { color: var(--mute); }
 
-/* contact.txt: System 7 push buttons */
-.mail button {
-    font: var(--w) 13px/1 var(--font);
-    color: var(--ink);
-    background: #fff;
-    border: 1px solid var(--ink);
-    border-radius: 5px;
-    padding: 4px 10px;
-    cursor: pointer;
-}
-.mail button:active { background: var(--ink); color: #fff; }
-.mail button.copy { font-size: 12px; padding: 2px 8px; }
-.mail:has(a) + .ja { display: none; }   /* the "press the button" hint goes once the address is shown */
-
 /* mailform.cgi: System 7 text fields and a default (double-ringed) push button */
 .mailform { margin-top: 4px; }
 .mailform fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
