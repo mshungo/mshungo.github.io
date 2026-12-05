@@ -288,6 +288,87 @@ el.newdlg.addEventListener('close', async () => {
   } catch (e) { alert(e.message); }
 });
 
+// ---------- publish: content/blog/ -> pull request -> merge -> GitHub Actions (see editor.py) ----------
+const pub = {
+  dlg: $('#pubdlg'), body: $('#pubbody'), go: $('#pubgo'), cancel: $('#pubcancel'),
+  msgRow: $('#pubmsgrow'), how: $('#pubhow'),
+};
+const SITE = 'https://mshungo.github.io/';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let publishing = false;
+
+function pubShow(html) { pub.body.innerHTML = html; }
+
+$('#pub').addEventListener('click', async () => {
+  if (dirty) await save();
+  const f = $('form', pub.dlg);
+  f.message.value = cur ? `ブログ：${cur.title}` : 'ブログを更新';
+  pub.go.disabled = true;
+  pub.go.hidden = false;
+  pub.cancel.textContent = 'やめる';
+  pub.msgRow.hidden = pub.how.hidden = true;
+  pubShow('<p class="note">変更を確かめています…</p>');
+  pub.dlg.showModal();
+  let info;
+  try { info = await api('/api/publish/check', { json: {} }); }
+  catch (e) { pubShow(`<p class="bad">${esc(e.message)}</p>`); return; }
+  const rows = info.changes.map((c) => `<li><span class="st">${esc(c.status)}</span>${esc(c.path.replace(/^content\/blog\//, ''))}</li>`).join('');
+  pubShow(
+    (rows ? `<p class="note">公開する変更（content/blog/）</p><ul class="files">${rows}</ul>` : '') +
+    info.blockers.map((b) => `<p class="bad">${esc(b)}</p>`).join('') +
+    info.notes.map((n) => `<p class="note">${esc(n)}</p>`).join('') +
+    (info.dry_run ? '<p class="note">（試運転モード：GitHub には何も送りません）</p>' : ''));
+  if (!info.blockers.length) {
+    pub.msgRow.hidden = pub.how.hidden = false;
+    pub.go.disabled = false;
+    f.message.select();
+  }
+});
+
+pub.dlg.addEventListener('cancel', (ev) => { if (publishing) ev.preventDefault(); });   // Esc does not stop it halfway
+pub.go.addEventListener('click', async (ev) => {
+  ev.preventDefault();          // keep the dialog open to show progress
+  if (publishing) return;
+  publishing = true;
+  pub.go.disabled = true;
+  pub.cancel.disabled = true;
+  pub.msgRow.hidden = pub.how.hidden = true;
+  pubShow('<p class="note">確かめて、サイトを作り、GitHub に送っています…（数十秒）</p>');
+  try {
+    const out = await api('/api/publish', { json: { message: $('form', pub.dlg).message.value } });
+    if (out.dry_run) {
+      pubShow(`<p class="ok">試運転：ここまで問題ありません。GitHub には送っていません。</p><pre class="stat">${esc(out.stat)}</pre>`);
+    } else {
+      const note = out.note ? `<p class="note">${esc(out.note)}</p>` : '';
+      pubShow(`<p class="note">プルリクエストをマージしました（<a href="${esc(out.pr)}" target="_blank" rel="noopener">${esc(out.pr.split('/').slice(-2).join(' #'))}</a>）。サイトに反映しています…</p>${note}`);
+      let st = {};
+      for (let i = 0; i < 60; i++) {            // up to ~5 minutes
+        await sleep(5000);
+        try { st = await api('/api/publish/status', { json: { sha: out.merge } }); } catch { continue; }
+        if (st.status === 'completed') break;
+      }
+      const link = `<a href="${SITE}${cur ? '#' + cur.slug : ''}" target="_blank" rel="noopener">${SITE}</a>`;
+      if (st.conclusion === 'success') pubShow(`<p class="ok">公開しました。${link}</p>${note}`);
+      else if (st.status === 'completed') pubShow(`<p class="bad">サイトへの反映に失敗しました（${esc(st.conclusion)}）。<a href="${esc(st.url)}" target="_blank" rel="noopener">GitHub Actions を見る</a></p>${note}`);
+      else pubShow(`<p class="note">マージは済みました。反映にまだ時間がかかっています。${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener">進み具合</a>` : ''}</p>${note}`);
+    }
+  } catch (e) {
+    pubShow(`<p class="bad">公開できませんでした：${esc(e.message)}</p>`);
+  } finally {
+    publishing = false;
+    pub.cancel.disabled = false;
+    pub.cancel.textContent = '閉じる';
+    pub.go.hidden = true;
+    await loadList();
+    if (cur) {                                   // the folder may have been synced with GitHub
+      try { cur = await api(`/api/post?slug=${encodeURIComponent(cur.slug)}`); } catch { /* removed */ }
+      if (!dirty && cur) { el.title.value = cur.title; el.date.value = toInput(cur.date); el.body.value = cur.body; renderPhotos(); }
+    }
+    reloadPreview(800);
+  }
+});
+
 // ---------- start ----------
 await loadList();
 if (location.hash.length > 1) openPost(decodeURIComponent(location.hash.slice(1)));

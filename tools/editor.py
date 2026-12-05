@@ -15,9 +15,17 @@ What it does
   * a post that is still a single file (ganzo.md) becomes a folder
     (ganzo/index.md) the first time a photo is added; its URL does not change
 
+  * "公開…" publishes what changed in content/blog/ to mshungo.github.io:
+    it checks the changes (no mail address in the text, no place / camera data
+    in the photos, the site builds), makes a pull request on GitHub, merges it,
+    and GitHub Actions puts the site online. Nothing is pushed to master
+    directly, and changes outside content/blog/ are never included.
+
 Only this PC can reach it (127.0.0.1), and it touches nothing outside
-content/blog/. It does not commit or push: do that with git as usual.
+content/blog/. Publishing needs git and the GitHub CLI (gh, logged in).
 Standard library + Pillow (+ pillow-heif for iPhone HEIC photos, if installed).
+
+    python tools/editor.py --dry-run     publish stops before anything is sent
 """
 
 from __future__ import annotations
@@ -25,7 +33,9 @@ from __future__ import annotations
 import io
 import json
 import mimetypes
+import os
 import re
+import tempfile
 import shutil
 import socket
 import subprocess
@@ -51,8 +61,8 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "content" / "blog"
 UI = Path(__file__).resolve().parent / "editor"
-PORT = 1414
-HUGO_PORT = 1315   # its own preview server, apart from any `hugo server` on 1313
+PORT = int(os.environ.get("CHOKI_EDITOR_PORT", 1414))
+HUGO_PORT = int(os.environ.get("CHOKI_HUGO_PORT", 1315))   # its own preview server, apart from any `hugo server` on 1313
 JST = timezone(timedelta(hours=9))
 SLUG = re.compile(r"^[a-z0-9][a-z0-9_-]{0,80}$")
 PHOTO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.(jpe?g|png|webp|gif)$", re.I)
@@ -228,6 +238,236 @@ def delete_photo(slug: str, name: str) -> None:
     p.unlink()
 
 
+# ---------- publish: content/blog/ -> pull request -> merge -> GitHub Actions ----------
+#
+# The commit is built on top of GitHub's master with a separate index, so the files
+# here are never touched while publishing, and only content/blog/ goes in.
+# CLAUDE.md: nothing is pushed to master directly; it always goes through a PR.
+
+DRY_RUN = "--dry-run" in sys.argv
+PUBLISH_LOCK = threading.Lock()
+MAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff"}
+TEXT_EXT = {".md", ".markdown", ".txt", ".html", ".yaml", ".yml", ".toml", ".json"}
+
+
+class PublishError(Exception):
+    pass
+
+
+def run(cmd: list[str], *, env=None, check=True, data: bytes | None = None) -> str:
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, env=env, input=data)
+    out = r.stdout.decode("utf-8", "replace")
+    if check and r.returncode:
+        err = (r.stderr.decode("utf-8", "replace") or out).strip().splitlines()
+        raise PublishError(f"{' '.join(cmd[:2])}: {err[-1] if err else r.returncode}")
+    return out
+
+
+def git(*args, **kw) -> str:
+    return run(["git", *args], **kw)
+
+
+def gh(*args, **kw) -> str:
+    exe = shutil.which("gh")
+    if not exe:
+        raise PublishError("GitHub CLI (gh) が見つかりません")
+    return run([exe, *args], **kw)
+
+
+def blog_changes() -> list[dict]:
+    """what changed in content/blog/ here, compared with the last commit (HEAD)"""
+    raw = git("status", "--porcelain=v1", "-z", "-uall", "--", "content/blog")
+    items = raw.split("\0")
+    out, i = [], 0
+    while i < len(items):
+        e = items[i]
+        i += 1
+        if len(e) < 4:
+            continue
+        xy, path = e[:2], e[3:]
+        paths = [path]
+        if "R" in xy or "C" in xy:  # renames carry the old path next
+            paths.append(items[i])
+            i += 1
+        for p in paths:
+            exists = (ROOT / p).exists()
+            st = "新規" if xy == "??" or "A" in xy else ("削除" if not exists else "変更")
+            out.append({"path": p, "status": st, "exists": exists})
+    seen, uniq = set(), []
+    for c in out:
+        if c["path"] not in seen:
+            seen.add(c["path"])
+            uniq.append(c)
+    return sorted(uniq, key=lambda c: c["path"])
+
+
+def other_changes() -> list[str]:
+    """changed files outside content/blog/ (never published from here)"""
+    raw = git("status", "--porcelain=v1", "-uall")
+    paths = [ln[3:] for ln in raw.splitlines() if len(ln) > 3]
+    return [p for p in paths if not p.startswith("content/blog/")]
+
+
+def photo_has_meta(p: Path) -> bool:
+    try:
+        with Image.open(p) as im:
+            return bool(im.getexif()) or any(k in im.info for k in ("exif", "xmp", "XML:com.adobe.xmp", "photoshop"))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def strip_photo(p: Path) -> None:
+    """re-save a photo without EXIF / GPS / XMP (turned upright first)"""
+    with Image.open(p) as src:
+        im = ImageOps.exif_transpose(src)
+        im.load()  # read it all before the file is written over
+    for k in ("exif", "xmp", "XML:com.adobe.xmp", "comment", "photoshop"):
+        im.info.pop(k, None)
+    if p.suffix.lower() == ".png":
+        im.save(p, "PNG", optimize=True)
+    elif p.suffix.lower() == ".webp":
+        im.save(p, "WEBP", quality=90)
+    else:
+        im.convert("RGB").save(p, "JPEG", quality=90, optimize=True, progressive=True)
+
+
+def check_publish() -> dict:
+    """everything the dialog shows before publishing; nothing is changed"""
+    blockers, notes = [], []
+    if not shutil.which("gh"):
+        blockers.append("GitHub CLI（gh）が見つかりません。")
+    elif subprocess.run([shutil.which("gh"), "auth", "status"], capture_output=True).returncode:
+        blockers.append("GitHub CLI（gh）にログインしていません（gh auth login）。")
+    git("fetch", "-q", "origin", "master")
+    changes = blog_changes()
+    if not changes:
+        blockers.append("公開する変更がありません（content/blog/ に変更なし）。")
+    # the same file changed on GitHub since this copy was last synced: publishing would undo that edit
+    behind = git("diff", "--name-only", "HEAD", "origin/master", "--", "content/blog").split()
+    clash = sorted({c["path"] for c in changes} & set(behind))
+    if clash:
+        blockers.append("GitHub 側でも変更されているファイルがあります。先に同期してください：" + "、".join(clash))
+    photos = []
+    for c in changes:
+        p = ROOT / c["path"]
+        if not c["exists"]:
+            continue
+        ext = p.suffix.lower()
+        if ext in TEXT_EXT:
+            text = p.read_text(encoding="utf-8", errors="replace")
+            for n, line in enumerate(text.splitlines(), 1):
+                if MAIL.search(line):
+                    blockers.append(f"メールアドレスらしい文字列があります：{c['path']} の {n} 行目。消してから公開してください。")
+        elif ext in IMAGE_EXT and photo_has_meta(p):
+            photos.append(c["path"])
+    if photos:
+        notes.append("位置情報などの撮影データが残っている写真は、公開の前に消します：" + "、".join(photos))
+    others = other_changes()
+    if others:
+        notes.append(f"content/blog/ の外の変更（{len(others)} 件）は公開しません。")
+    return {"changes": changes, "blockers": blockers, "notes": notes, "dry_run": DRY_RUN}
+
+
+def hugo_builds() -> None:
+    exe = shutil.which("hugo")
+    if not exe:
+        raise PublishError("hugo が見つからないので、サイトが作れるか確かめられません")
+    out = tempfile.mkdtemp(prefix="choki-build-")
+    try:
+        r = subprocess.run([exe, "--gc", "--minify", "--quiet", "-d", out], cwd=ROOT, capture_output=True)
+        if r.returncode:
+            msg = (r.stderr or r.stdout).decode("utf-8", "replace").strip().splitlines()
+            raise PublishError("サイトが作れません：" + (msg[-1] if msg else "hugo error"))
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
+
+
+def sync_local(published: set[str], old_head: str) -> str:
+    """bring this copy up to GitHub's master without touching what is being edited"""
+    branch = git("symbolic-ref", "--short", "-q", "HEAD", check=False).strip()
+    if branch != "master":
+        return f"このフォルダは {branch or '（ブランチなし）'} にいるので、master への同期はしませんでした。"
+    git("fetch", "-q", "origin", "master")
+    new = git("rev-parse", "origin/master").strip()
+    if subprocess.run(["git", "merge-base", "--is-ancestor", old_head, new], cwd=ROOT).returncode:
+        return "手元の master が GitHub と分かれているので、同期はしませんでした。"
+    remote_changed = set(git("diff", "--name-only", old_head, new).split())
+    dirty = {ln[3:] for ln in git("status", "--porcelain=v1", "-uall").splitlines() if len(ln) > 3}
+    clash = (remote_changed & dirty) - published
+    if clash:
+        return "手元とGitHubの両方で変わったファイルがあるので、同期はしませんでした：" + "、".join(sorted(clash))
+    git("reset", "-q", "--mixed", new)          # branch + index move; the files here stay as they are
+    for p in sorted(remote_changed - published - dirty):
+        if git("ls-files", "--", p).strip():
+            git("checkout", "-q", "--", p)      # take GitHub's version of files edited elsewhere
+        elif (ROOT / p).exists():
+            (ROOT / p).unlink()                 # removed on GitHub
+    return ""
+
+
+def publish(message: str) -> dict:
+    if not PUBLISH_LOCK.acquire(blocking=False):
+        raise PublishError("公開の処理がすでに動いています")
+    try:
+        info = check_publish()
+        if info["blockers"]:
+            raise PublishError(" / ".join(info["blockers"]))
+        changes = info["changes"]
+        for c in changes:  # photos: drop place / camera data in the files themselves (the repository is public)
+            p = ROOT / c["path"]
+            if c["exists"] and p.suffix.lower() in IMAGE_EXT and photo_has_meta(p):
+                strip_photo(p)
+        hugo_builds()
+        message = (message or "").strip() or "ブログを更新"
+        base = git("rev-parse", "origin/master").strip()
+        old_head = git("rev-parse", "HEAD").strip()
+        fd, index = tempfile.mkstemp(prefix="choki-index-")
+        os.close(fd)
+        env = {**os.environ, "GIT_INDEX_FILE": index}
+        try:
+            git("read-tree", base, env=env)
+            for c in changes:
+                if c["exists"]:
+                    sha = git("hash-object", "-w", "--", c["path"]).strip()
+                    git("update-index", "--add", "--cacheinfo", f"100644,{sha},{c['path']}", env=env)
+                else:
+                    git("update-index", "--force-remove", "--", c["path"], env=env)
+            tree = git("write-tree", env=env).strip()
+        finally:
+            os.unlink(index)
+        if tree == git("rev-parse", f"{base}^{{tree}}").strip():
+            raise PublishError("GitHub の内容と同じなので、公開するものがありません")
+        commit = git("commit-tree", tree, "-p", base, "-m", message).strip()
+        files = "\n".join(f"- {c['status']}：{c['path']}" for c in changes)
+        if DRY_RUN:
+            stat = git("show", "--stat", "--format=%s", commit)
+            return {"dry_run": True, "commit": commit, "stat": stat}
+        branch = f"blog/{datetime.now(JST):%Y%m%d-%H%M%S}"
+        git("push", "-q", "origin", f"{commit}:refs/heads/{branch}")
+        body = f"ローカル編集アプリ（tools/editor）から公開。\n\n{files}\n"
+        url = gh("pr", "create", "--base", "master", "--head", branch, "--title", message, "--body", body).strip().splitlines()[-1]
+        gh("pr", "merge", url, "--merge")
+        merged = gh("pr", "view", url, "--json", "mergeCommit", "--jq", ".mergeCommit.oid").strip()
+        git("push", "-q", "origin", "--delete", branch, check=False)
+        note = sync_local({c["path"] for c in changes}, old_head)
+        return {"pr": url, "merge": merged, "note": note}
+    finally:
+        PUBLISH_LOCK.release()
+
+
+def deploy_status(sha: str) -> dict:
+    """the GitHub Actions run that puts this merge online"""
+    if not re.fullmatch(r"[0-9a-f]{40}", sha or ""):
+        raise ValueError("bad sha")
+    runs = json.loads(gh("run", "list", "--branch", "master", "--limit", "10",
+                         "--json", "headSha,status,conclusion,url"))
+    for r in runs:
+        if r["headSha"] == sha:
+            return {"status": r["status"], "conclusion": r.get("conclusion") or "", "url": r["url"]}
+    return {"status": "waiting", "conclusion": "", "url": ""}
+
+
 # ---------- http ----------
 
 class Handler(BaseHTTPRequestHandler):
@@ -309,6 +549,16 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/api/photo/delete":
                 delete_photo(data["slug"], data["name"])
                 return self._json(read_post(data["slug"]))
+            if u.path == "/api/publish/check":
+                return self._json(check_publish())
+            if u.path == "/api/publish":
+                out = publish(data.get("message", ""))
+                HUGO.restart()  # the folder may have changed while syncing
+                return self._json(out)
+            if u.path == "/api/publish/status":
+                return self._json(deploy_status(data.get("sha", "")))
+        except PublishError as e:
+            return self._err(str(e), 409)
         except (ValueError, KeyError) as e:
             return self._err(str(e))
         return self._err("not found", 404)

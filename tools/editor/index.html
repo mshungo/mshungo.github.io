@@ -11,7 +11,7 @@
 
 <aside class="win list">
   <header class="bar"><span class="fn">blog</span></header>
-  <div class="tools"><button type="button" id="new">新しい記事…</button></div>
+  <div class="tools"><button type="button" id="new">新しい記事…</button><span class="sp"></span><button type="button" id="pub">公開…</button></div>
   <ul id="posts"></ul>
 </aside>
 
@@ -53,6 +53,15 @@
     <label class="row"><span>URL 名</span><input name="slug" type="text" pattern="[a-z0-9][a-z0-9_\-]*" required autocomplete="off"></label>
     <p class="note">URL 名は半角の英小文字・数字・ハイフンだけ（例：kyoto-2027-01）。/blog/<i>URL名</i>/ になります。</p>
     <p class="btns"><button value="cancel" formnovalidate>やめる</button><button value="ok" class="default">作る</button></p>
+  </form>
+</dialog>
+<dialog id="pubdlg">
+  <form method="dialog">
+    <p class="dh">サイトに公開</p>
+    <div id="pubbody"><p class="note">確かめています…</p></div>
+    <label class="row" id="pubmsgrow" hidden><span>メモ</span><input name="message" type="text" autocomplete="off"></label>
+    <p class="note" id="pubhow" hidden>公開すると、GitHub にプルリクエストを作ってマージし、1〜2分でサイトに出ます。content/blog/ の外の変更は含めません。</p>
+    <p class="btns"><button value="cancel" formnovalidate id="pubcancel">やめる</button><button value="ok" class="default" id="pubgo" disabled>公開する</button></p>
   </form>
 </dialog>
 <script src="/editor.js" type="module"></script>

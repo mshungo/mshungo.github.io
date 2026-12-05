@@ -38,6 +38,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .sp { flex: 1; }
 
 button {
+  white-space: nowrap;
   background: #fff;
   border: 1px solid var(--ink);
   border-radius: 5px;
@@ -99,6 +100,12 @@ dialog .dh { margin: 0 0 10px; font-weight: 700; }
 dialog .row { margin-bottom: 8px; }
 dialog .note { color: var(--mute); font-size: 12px; margin: 4px 0 12px; }
 dialog .btns { display: flex; justify-content: flex-end; gap: 8px; margin: 0; }
+#pubdlg { width: min(560px, 94vw); }
+#pubdlg .files { list-style: none; margin: 0 0 10px; padding: 6px 8px; max-height: 40vh; overflow: auto; border: 1px solid var(--ink); box-shadow: inset 1px 1px 0 #ccc; font-size: 13px; }
+#pubdlg .files .st { display: inline-block; width: 3.5em; color: var(--mute); }
+#pubdlg .bad { color: #a11; margin: 6px 0; }
+#pubdlg .ok { font-weight: 700; margin: 6px 0; }
+#pubdlg .stat { font-size: 12px; white-space: pre-wrap; max-height: 30vh; overflow: auto; background: #f6f6f6; padding: 6px; }
 
 @media (max-width: 1000px) {
   .app { grid-template-columns: 200px 1fr; }
