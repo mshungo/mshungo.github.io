@@ -10,7 +10,7 @@
 {{- $pp := partial "pagecount.html" $it.pages }}
 {{- $type := "info" }}{{ $file := printf "%s Info" $name }}
 {{- if or $it.pdf $it.thumb }}{{ $type = "application/pdf" }}{{ $file = $name }}
-{{- else if or $it.cover $it.isbn }}{{ $type = "image/jpeg" }}{{ $file = $name }}{{ end }}
+{{- else if or $it.cover $it.isbn }}{{ $type = cond (strings.HasSuffix ($it.cover | default "") ".webp") "image/webp" (cond (strings.HasSuffix ($it.cover | default "") ".png") "image/png" "image/jpeg") }}{{ $file = $name }}{{ end }}
 {{- $d := printf "%s%s" (partial "preview.html" (dict "kind" $k "it" $it)) (partial "links.html" $it) }}
 {{- $rows = $rows | append (dict "kind" "file" "name" $name "id" (printf "%s-%d" $k (add $i 1)) "update" $upd "date" $iso "size" (cond (gt $pp 0) (printf "%dp" $pp) "-") "sizeval" $pp "file" $file "type" $type "detail" ($d | safeHTML)) }}
 {{- end }}
