@@ -14,7 +14,7 @@ enableRobotsTXT = true
   # contact/mailform.cgi sends messages through Web3Forms (https://web3forms.com), which forwards them by mail.
   # Put the Access Key here. The key is meant to be public; the mail address itself stays on their side.
   # While this is empty the form is shown but switched off.
-  web3forms = ""
+  web3forms = "f5b7552d-b58e-4322-9a00-d727c9eb9936"
 
 [markup.goldmark.parser.attribute]
   block = true   # {.ja lang="ja"} after a paragraph marks its Japanese version
