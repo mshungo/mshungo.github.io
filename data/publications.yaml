@@ -123,6 +123,7 @@ theses:
   - title: "Henri Meschonnic, lecteur : la poétique de l'écoute dans ses critiques littéraires de 1957 à 2009"
     date: "2020-12"
     institution: "Université Sorbonne Nouvelle - Paris 3（博士論文）"
+    thumb: "https://thumb.ccsd.cnrs.fr/8910905/large"   # HAL 公式のサムネイル（1ページ目）
     links:
       - label: "本文（HAL）"
         url: "https://tel.archives-ouvertes.fr/tel-03425450/document"
@@ -232,6 +233,7 @@ others:
     date: "2024-03"
     venue: "言語態研究会会報"
     pages: "2号, pp. 5-6"
+    thumb: "/img/pdf/gengotai-kaiho2.webp"   # 会報 第2号（UTokyo Repository 公開PDF）の表紙
     links:
       - label: "本文（UTokyo Repository）"
         url: "https://repository.dl.itc.u-tokyo.ac.jp/records/2008436"

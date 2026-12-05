@@ -20,9 +20,9 @@ const whenVisible = (fn) =>
     ? document.addEventListener('prerenderingchange', fn, { once: true })
     : fn();
 
-// ---------- broken cover images fall back to the typeset cover ----------
+// ---------- a cover image that fails to load is dropped (title and citation stay) ----------
 for (const img of $$('img[data-fallback]')) {
-  const drop = () => img.remove();
+  const drop = () => img.closest('figure')?.remove();
   img.addEventListener('error', drop, { once: true });
   img.addEventListener('load', () => { if (img.naturalWidth < 20) drop(); }, { once: true });
 }

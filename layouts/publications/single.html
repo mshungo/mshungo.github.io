@@ -8,12 +8,11 @@
 {{- $iso := $when }}{{ if eq $iso "" }}{{ $iso = replace (index (split ($it.period | default "") "–") 0) "." "-" }}{{ end }}
 {{- $upd := cond (ne $when "") ($when | partial "fmtdate.html") $it.period }}
 {{- $pp := partial "pagecount.html" $it.pages }}
-{{- $haspdf := ne ($it.pdf | default "") "" }}
-{{- range $it.links }}{{ if strings.Contains .label "PDF" }}{{ $haspdf = true }}{{ end }}{{ end }}
-{{- $type := "text/plain" }}
-{{- if $haspdf }}{{ $type = "application/pdf" }}{{ else if $it.isbn }}{{ $type = "image/jpeg" }}{{ end }}
-{{- $d := printf "%s<h2>%s</h2><p class=\"cite\">%s</p>%s" (partial "preview.html" (dict "kind" $k "it" $it)) ($name | htmlEscape) (partial "cite.html" (dict "kind" $k "it" $it)) (partial "links.html" $it) }}
-{{- $rows = $rows | append (dict "kind" "file" "name" $name "id" (printf "%s-%d" $k (add $i 1)) "update" $upd "date" $iso "size" (cond (gt $pp 0) (printf "%dp" $pp) "-") "sizeval" $pp "type" $type "detail" ($d | safeHTML)) }}
+{{- $type := "情報" }}{{ $file := printf "%s の情報" $name }}
+{{- if or $it.pdf $it.thumb }}{{ $type = "application/pdf" }}{{ $file = $name }}
+{{- else if or $it.cover $it.isbn }}{{ $type = "image/jpeg" }}{{ $file = $name }}{{ end }}
+{{- $d := printf "%s%s" (partial "preview.html" (dict "kind" $k "it" $it)) (partial "links.html" $it) }}
+{{- $rows = $rows | append (dict "kind" "file" "name" $name "id" (printf "%s-%d" $k (add $i 1)) "update" $upd "date" $iso "size" (cond (gt $pp 0) (printf "%dp" $pp) "-") "sizeval" $pp "file" $file "type" $type "detail" ($d | safeHTML)) }}
 {{- end }}
 {{ partial "dir.html" (dict "parent" .Parent.RelPermalink "rows" $rows "default" "") }}
 {{ end }}
