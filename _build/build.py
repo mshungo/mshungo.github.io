@@ -24,8 +24,7 @@ def human_size(n):
 
 
 def header(current):
-    items = [(HOME["fr"], "Français"), (HOME["en"], "English")]
-    items += [(x["url"], x["label"]) for x in S["links"]]
+    items = [(x["url"], x["label"]) for x in S.get("links", [])]
     lis = []
     for href, label in items:
         cur = ' aria-current="page"' if href == current else ""
@@ -33,7 +32,13 @@ def header(current):
                     <a class="nav-link" href="{escape(href)}"{cur}>{escape(label)}</a>
                 </li>''')
     nav = "\n".join(lis)
-    return f'''<div class="mt-xl header">
+    nav_row = f'''
+        <div class="row justify-content-center">
+            <ul class="nav nav-primary">
+{nav}
+            </ul>
+        </div>''' if lis else ""
+    return f'''<div class="mt-xl header{"" if lis else " no-nav"}">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-auto">
@@ -41,12 +46,7 @@ def header(current):
                     <h1 class="name">{escape(S["site_name"])}</h1>
                 </a>
             </div>
-        </div>
-        <div class="row justify-content-center">
-            <ul class="nav nav-primary">
-{nav}
-            </ul>
-        </div>
+        </div>{nav_row}
     </div>
 </div>'''
 

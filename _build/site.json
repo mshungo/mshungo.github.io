@@ -1,41 +1,58 @@
 {
   "base_url": "https://mshungo.github.io",
   "site_name": "choki",
-  "name": {"fr": "MORITA Shungo", "en": "MORITA Shungo", "ja": "森田俊吾"},
-  "profile": {"fr": "", "en": "", "ja": ""},
-  "links": [
-    {"label": "researchmap", "url": "https://researchmap.jp/mshungo"},
-    {"label": "GitHub", "url": "https://github.com/mshungo"}
-  ],
+  "name": {
+    "fr": "MORITA Shungo",
+    "en": "MORITA Shungo",
+    "ja": "森田俊吾"
+  },
+  "profile": {
+    "fr": "",
+    "en": "",
+    "ja": ""
+  },
+  "links": [],
   "sections": [
     {
       "id": "positions",
-      "fr": "Postes", "en": "Positions", "ja": "職歴",
+      "fr": "Postes",
+      "en": "Positions",
+      "ja": "職歴",
       "items": []
     },
     {
       "id": "education",
-      "fr": "Formation", "en": "Education", "ja": "学歴",
+      "fr": "Formation",
+      "en": "Education",
+      "ja": "学歴",
       "items": []
     },
     {
       "id": "books",
-      "fr": "Ouvrages", "en": "Books", "ja": "著書",
+      "fr": "Ouvrages",
+      "en": "Books",
+      "ja": "著書",
       "items": []
     },
     {
       "id": "articles",
-      "fr": "Articles", "en": "Articles", "ja": "論文",
+      "fr": "Articles",
+      "en": "Articles",
+      "ja": "論文",
       "items": []
     },
     {
       "id": "translations",
-      "fr": "Traductions", "en": "Translations", "ja": "翻訳",
+      "fr": "Traductions",
+      "en": "Translations",
+      "ja": "翻訳",
       "items": []
     },
     {
       "id": "communications",
-      "fr": "Communications", "en": "Presentations", "ja": "口頭発表",
+      "fr": "Communications",
+      "en": "Presentations",
+      "ja": "口頭発表",
       "items": [
         {
           "year": "2022",
@@ -48,7 +65,9 @@
     },
     {
       "id": "grants",
-      "fr": "Financements", "en": "Grants", "ja": "研究費",
+      "fr": "Financements",
+      "en": "Grants",
+      "ja": "研究費",
       "items": []
     }
   ],
@@ -58,8 +77,18 @@
       "title": "フランス現代詩におけるソネと自由詩—ギュヴィックの短詩をめぐって",
       "meta": "22/10/2022 · Société japonaise de langue et littérature françaises · 日本フランス語フランス文学会 2022年度秋季大会",
       "files": [
-        {"fr": "Polycopié", "en": "Handout", "ja": "レジュメ", "href": "/pdf/guillevic.pdf"},
-        {"fr": "Diaporama", "en": "Slides", "ja": "スライド", "href": "/pdf/slide.pdf"}
+        {
+          "fr": "Polycopié",
+          "en": "Handout",
+          "ja": "レジュメ",
+          "href": "/pdf/guillevic.pdf"
+        },
+        {
+          "fr": "Diaporama",
+          "en": "Slides",
+          "ja": "スライド",
+          "href": "/pdf/slide.pdf"
+        }
       ]
     }
   ]

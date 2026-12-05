@@ -293,3 +293,7 @@ hr {
 .header .nav-link[aria-current="page"] {
     text-decoration: underline;
 }
+
+.header.no-nav {
+    margin-bottom: 5rem;
+}
