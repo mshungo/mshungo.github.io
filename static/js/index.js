@@ -150,6 +150,16 @@ document.addEventListener('click', async (ev) => {
   }
 });
 
+// ---------- "new post": GitHub's new-file page, pre-filled with today's front matter ----------
+for (const a of $$('a.newpost')) {
+  a.addEventListener('click', () => {
+    const day = new Date().toLocaleDateString('sv-SE');   // YYYY-MM-DD, local time
+    const value = `---\ntitle: ""\ndate: ${day}\n---\n\n`;
+    a.href = `https://github.com/${a.dataset.repo}/new/${a.dataset.branch}/content/blog?` +
+      new URLSearchParams({ filename: `${day}.md`, value });
+  });
+}
+
 // ---------- Apache-style sorting: ?C=N|M|S;O=A|D ----------
 const collator = new Intl.Collator('ja', { numeric: true, sensitivity: 'base' });
 const sortKey = {
@@ -210,6 +220,12 @@ document.addEventListener('keydown', (ev) => {
   const help = $('#keys');
   if (ev.key === '?') { help?.togglePopover(); ev.preventDefault(); return; }
   if (help?.matches(':popover-open')) return;   // Esc closes it natively
+  if (ev.key === 'e') {                          // edit the open post on GitHub
+    const a = (pane && $('.detail.active a.edit', pane)) ?? $('a.edit');
+    if (a) { open(a.href, '_blank', 'noopener'); ev.preventDefault(); }
+    return;
+  }
+  if (ev.key === 'n') { $('a.newpost')?.click(); ev.preventDefault(); return; }
   if (root.classList.contains('sheet')) {        // a full-screen window is open
     if (ev.key === 'Escape' || ev.key === 'ArrowLeft' || ev.key === 'Backspace') { closeSheet(); ev.preventDefault(); }
     return;

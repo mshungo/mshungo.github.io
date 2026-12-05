@@ -6,6 +6,8 @@ disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
 [params]
+  repo = "mshungo/mshungo.github.io"   # "edit" / "new post" links open GitHub's editor
+  branch = "master"
   description = "Shungo MORITA — French literature and poetics / 森田俊吾（フランス文学・詩学）の研究サイト"
 
 [markup.goldmark.parser.attribute]

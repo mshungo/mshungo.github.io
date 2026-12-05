@@ -1,6 +1,20 @@
+{{- /* one blog post. "edit" opens the post's Markdown in GitHub's editor (press e) */ -}}
+{{- $src := printf "content/%s" (replace .File.Path "\\" "/") -}}
+{{- $edit := printf "https://github.com/%s/edit/%s/%s" site.Params.repo site.Params.branch $src -}}
 {{- with findRESubmatch `\]\((/pdf/[^)\s]+\.pdf)\)` .RawContent 1 }}
 {{ partial "pdfview.html" (dict "pdf" (index (index . 0) 1) "title" $.Title) }}
 {{- end }}
 <h2 lang="ja">{{ .Title }}</h2>
-<p class="meta">{{ .Date.Format "02-Jan-2006" }} · <a href="{{ .RelPermalink }}">permalink</a></p>
+<p class="meta">{{ .Date.Format "02-Jan-2006" }} · <a href="{{ .RelPermalink }}">permalink</a> · <a class="edit" href="{{ $edit }}" target="_blank" rel="noopener" title="{{ $src }} を GitHub で編集">edit</a></p>
 <div class="body" lang="ja">{{/* blog posts are written in Japanese only */}}{{ .Content }}</div>
+{{- /* photos: any image placed next to the post (content/blog/<slug>/*.jpg) shows up here,
+       turned upright, resized and re-encoded (which also drops EXIF / GPS) */ -}}
+{{- with .Resources.ByType "image" }}
+<div class="photos">
+{{- range . }}
+{{- $img := . | images.Filter images.AutoOrient }}
+{{- $s := $img.Process "resize 1000x webp q78" }}
+<figure><a href="{{ $s.RelPermalink }}" target="_blank" rel="noopener"><img src="{{ $s.RelPermalink }}" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="{{ .Title }}" loading="lazy" decoding="async"></a>{{ if ne .Title .Name }}<figcaption lang="ja">{{ .Title }}</figcaption>{{ end }}</figure>
+{{- end }}
+</div>
+{{- end }}
