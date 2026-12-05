@@ -1,4 +1,6 @@
-{{- /* visual preview for one publication item: dict "kind" "it" */ -}}
+{{- /* detail body for one publication item: dict "kind" "it"
+       picture (in this order): self-hosted PDF -> PDF first page (thumb) -> cover image (cover / isbn)
+       no picture: a classic Mac "情報を見る" (Get Info) panel */ -}}
 {{- $k := .kind -}}{{- $it := .it -}}
 {{- $title := $it.title | default $it.program -}}
 {{- $remote := "" -}}
@@ -7,51 +9,52 @@
 {{- if eq $primary "" -}}
   {{- with $it.links -}}{{- $primary = (index . 0).url -}}{{- else -}}{{- with $it.link -}}{{- $primary = . | relURL -}}{{- end -}}{{- end -}}
 {{- end -}}
-{{- $jp := findRE `[ぁ-んァ-ヶ一-龠]` $title -}}
-{{- $au := cond (gt (len $jp) 0) "森田 俊吾" "Shungo MORITA" -}}
-{{- $pp := partial "pagecount.html" $it.pages -}}
+{{- $cover := "" -}}
+{{- with $it.cover -}}{{- $cover = . | relURL -}}{{- else -}}{{- with $it.isbn -}}{{- $cover = printf "https://books.google.com/books/content?vid=ISBN%s&printsec=frontcover&img=1&zoom=1" . -}}{{- end -}}{{- end -}}
+{{- $cite := partial "cite.html" (dict "kind" $k "it" $it) -}}
 
 {{- if $it.pdf -}}
 <figure class="pv pdf">
 <iframe src="{{ $it.pdf | relURL }}#view=FitH&amp;toolbar=0&amp;navpanes=0" loading="lazy" title="{{ $title }}"></iframe>
 <figcaption><a href="{{ $it.pdf | relURL }}" target="_blank" rel="noopener">PDF を別窓で開く</a></figcaption>
 </figure>
+<h2>{{ $title }}</h2>
+<p class="cite">{{ $cite }}</p>
+
+{{- else if or $it.thumb (ne $cover "") -}}
+{{- $src := cond (ne ($it.thumb | default "") "") ($it.thumb | relURL) $cover -}}
+{{- $cls := cond (ne ($it.thumb | default "") "") "thumb" "cover" -}}
+<figure class="pv {{ $cls }}">
+{{- if ne $primary "" }}<a href="{{ $primary }}" target="_blank" rel="noopener" title="{{ cond (ne $remote "") "PDF を開く" "詳細を開く" }}">{{ else }}<span>{{ end -}}
+<img src="{{ $src }}" alt="{{ $title }}" loading="lazy" decoding="async" referrerpolicy="no-referrer"{{ if eq $cls "cover" }} data-fallback{{ end }}>
+{{- if ne $primary "" }}</a>{{ else }}</span>{{ end -}}
+</figure>
+<h2>{{ $title }}</h2>
+<p class="cite">{{ $cite }}</p>
 
 {{- else -}}
-{{- $inner := "" -}}
-{{- $cls := "" -}}
-{{- if $it.thumb -}}
-  {{- $cls = "thumb" -}}
-  {{- $inner = printf `<img src="%s" alt="%s 1ページ目" loading="lazy" decoding="async" width="600" height="849">` ($it.thumb | relURL) ($title | htmlEscape) -}}
-  {{- if ne $remote "" -}}{{- $inner = printf `%s<span class="stamp">PDF</span>` $inner -}}{{- end -}}
-{{- else if eq $k "books" -}}
-  {{- $cls = "book" -}}
-  {{- $inner = printf `<span class="cover"><span class="c-title">%s</span><span class="c-pub">%s</span></span>` ($it.title | htmlEscape) ($it.publisher | htmlEscape) -}}
-  {{- with $it.isbn -}}
-    {{- $inner = printf `%s<img src="https://books.google.com/books/content?vid=ISBN%s&amp;printsec=frontcover&amp;img=1&amp;zoom=1" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback>` $inner . -}}
-  {{- end -}}
-{{- else if in (slice "talks" "grants") $k -}}
-  {{- $cls = "card" -}}
-  {{- $no := cond (eq $k "talks") ($it.date | default "") ($it.period | default "") -}}
-  {{- $lab := cond (eq $k "talks") "TALK" "GRANT" -}}
-  {{- $sub := "" -}}
-  {{- if eq $k "talks" -}}{{- $sub = $it.event -}}{{- with $it.place -}}{{- $sub = printf "%s / %s" $sub . -}}{{- end -}}
-  {{- else -}}{{- $sub = $it.program -}}{{- with $it.number -}}{{- $sub = printf "%s / No. %s" $sub . -}}{{- end -}}{{- end -}}
-  {{- $inner = printf `<span class="k-head"><span>%s</span><span>%s</span></span><span class="k-title">%s</span><span class="k-sub">%s</span>` $lab $no (($it.title | default $it.program) | htmlEscape) ($sub | htmlEscape) -}}
-  {{- if $it.invited -}}{{- $inner = printf `%s<span class="stamp">招待</span>` $inner -}}{{- end -}}
-{{- else -}}
-  {{- $cls = "doc" -}}
-  {{- $head := "" -}}
-  {{- if eq $k "papers" -}}{{- $head = printf "%s %s" $it.journal ($it.issue | default "") -}}
-  {{- else if eq $k "theses" -}}{{- $head = $it.institution -}}
-  {{- else -}}{{- $head = $it.venue -}}{{- end -}}
-  {{- $foot := cond (gt $pp 0) (printf "pp. %s" $it.pages) (replace ($it.date | default "") "-" ".") -}}
-  {{- $inner = printf `<span class="s-head">%s</span><span class="s-title">%s</span><span class="s-au">%s</span><span class="s-lines"></span><span class="s-foot">%s</span>` ($head | htmlEscape) ($title | htmlEscape) $au ($foot | htmlEscape) -}}
-  {{- if ne $remote "" -}}{{- $inner = printf `%s<span class="stamp">PDF</span>` $inner -}}{{- end -}}
-{{- end -}}
-{{- if ne $primary "" -}}
-<figure class="pv {{ $cls }}"><a href="{{ $primary }}" target="_blank" rel="noopener" title="{{ cond (ne $remote "") "PDF を開く" "詳細を開く" }}">{{ $inner | safeHTML }}</a></figure>
-{{- else -}}
-<figure class="pv {{ $cls }}"><span>{{ $inner | safeHTML }}</span></figure>
-{{- end -}}
+{{- /* 漢字Talk 7 の「情報を見る」 */ -}}
+{{- $kind := index (dict "papers" "論文" "books" "書籍" "others" "その他の業績" "talks" "口頭発表" "grants" "研究課題" "theses" "学位論文") $k -}}
+{{- if and (eq $k "talks") $it.invited }}{{ $kind = "口頭発表（招待）" }}{{ end -}}
+{{- $where := "" -}}
+{{- if eq $k "talks" -}}{{- $where = $it.event -}}{{- with $it.place -}}{{- $where = printf "%s（%s）" $where . -}}{{- end -}}
+{{- else if eq $k "papers" -}}{{- $where = printf "『%s』%s" $it.journal ($it.issue | default "") -}}
+{{- else if eq $k "books" -}}{{- $where = $it.publisher -}}
+{{- else if eq $k "grants" -}}{{- $where = $it.program -}}
+{{- else if eq $k "theses" -}}{{- $where = $it.institution -}}
+{{- else -}}{{- $where = $it.venue -}}{{- end -}}
+{{- $when := replace ($it.date | default ($it.period | default "")) "-" "." -}}
+<div class="info">
+<div class="info-head"><span class="mac-doc" aria-hidden="true"></span><b>{{ $title }}</b></div>
+<dl>
+<dt>種類：</dt><dd>{{ $kind }}</dd>
+{{- with $where }}<dt>場所：</dt><dd>{{ . }}</dd>{{ end }}
+{{- with $it.pages }}<dt>頁：</dt><dd>pp. {{ . }}</dd>{{ end }}
+{{- with $it.number }}<dt>番号：</dt><dd>{{ . }}</dd>{{ end }}
+{{- with $it.role }}<dt>役割：</dt><dd>{{ . }}</dd>{{ end }}
+{{- with $when }}<dt>{{ cond (eq $k "grants") "期間：" "作成日：" }}</dt><dd>{{ . }}</dd>{{ end }}
+</dl>
+<p class="info-label">コメント：</p>
+<div class="info-comment">{{ $cite }}{{ with $primary }}<br><a href="{{ . }}" target="_blank" rel="noopener">→ 開く</a>{{ end }}</div>
+</div>
 {{- end -}}

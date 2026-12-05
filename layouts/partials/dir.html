@@ -30,7 +30,8 @@
 {{- $def := .default }}
 {{- range .rows }}{{ if eq .kind "file" }}
 <section class="detail{{ if eq .id $def }} default{{ end }}" id="{{ .id }}">
-<header class="bar"><span class="fn">{{ .file | default .name }}</span><span class="ty">{{ .type | default "text/plain" }}</span><button class="up" type="button" aria-label="一覧へ戻る">↑ Index</button></header>
+<header class="bar"><span class="close" aria-hidden="true"></span><span class="fn">{{ .file | default .name }}</span></header>
+<div class="strip"><span class="ty">{{ .type | default "text/plain" }}</span><span class="sz">{{ with .size }}{{ if ne . "-" }}{{ . }}{{ end }}{{ end }}</span><button class="up" type="button" aria-label="一覧へ戻る">↑ Index</button></div>
 <div class="view">{{ .detail }}</div>
 </section>
 {{- end }}{{ end }}
