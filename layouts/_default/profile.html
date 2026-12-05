@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- $p := site.Data.profile }}
+{{- $u := $p.updated | partial "fmtdate.html" }}
+{{- $rows := slice }}
+{{- $about := printf `<div class="txt prose"><p class="who">Shungo MORITA <span lang="ja">森田 俊吾</span></p>%s<p><span class="t">interests</span> %s</p><p class="ja" lang="ja"><span class="t">研究分野</span> %s</p></div>` .Content $p.interests_en $p.interests }}
+{{- $rows = $rows | append (dict "kind" "file" "name" "about.txt" "id" "about" "update" $u "date" $p.updated "size" (partial "bytes.html" (len $about)) "sizeval" (len $about) "detail" ($about | safeHTML)) }}
+{{- range slice (slice "career" "職歴") (slice "education" "学歴") (slice "teaching" "担当授業") (slice "committees" "委員歴") }}
+{{- $k := index . 0 }}{{ $lab := index . 1 }}
+{{- $h := printf `<p class="txthead"># %s <span class="ja" lang="ja">%s</span></p><ol class="txt">` $k $lab }}
+{{- range index $p $k }}{{ $h = printf `%s<li><span class="t">%s</span><span class="v">%s<span class="ja" lang="ja">%s</span></span></li>` $h .period (.en | default .name | htmlEscape) (.name | htmlEscape) }}{{ end }}
+{{- $h = printf "%s</ol>" $h }}
+{{- $rows = $rows | append (dict "kind" "file" "name" (printf "%s.txt" $k) "id" $k "update" $u "date" $p.updated "size" (partial "bytes.html" (len $h)) "sizeval" (len $h) "detail" ($h | safeHTML)) }}
+{{- end }}
+{{- /* contact and links live in /contact/ */}}
+{{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" "about") }}
+{{ end }}

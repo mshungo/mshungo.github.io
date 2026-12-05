@@ -1,0 +1,4 @@
+{{- $d := . -}}
+{{- if eq (len $d) 10 -}}{{ (time.AsTime $d).Format "02-Jan-2006" }}
+{{- else if eq (len $d) 7 -}}{{ (time.AsTime (printf "%s-01" $d)).Format "Jan-2006" }}
+{{- else -}}{{ $d }}{{- end -}}

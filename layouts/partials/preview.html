@@ -1,0 +1,57 @@
+{{- /* detail body for one publication item: dict "kind" "it"
+       picture (in this order): self-hosted PDF -> PDF first page (thumb) -> cover image (cover / isbn)
+       no picture: a classic Mac "Get Info" panel */ -}}
+{{- $k := .kind -}}{{- $it := .it -}}
+{{- $title := $it.title | default $it.program -}}
+{{- $remote := "" -}}
+{{- range $it.links -}}{{- if and (eq $remote "") (strings.Contains .label "PDF") -}}{{- $remote = .url -}}{{- end -}}{{- end -}}
+{{- $primary := $remote -}}
+{{- if eq $primary "" -}}
+  {{- with $it.links -}}{{- $primary = (index . 0).url -}}{{- else -}}{{- with $it.link -}}{{- $primary = . | relURL -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- $cover := "" -}}
+{{- with $it.cover -}}{{- $cover = . | relURL -}}{{- else -}}{{- with $it.isbn -}}{{- $cover = printf "https://books.google.com/books/content?vid=ISBN%s&printsec=frontcover&img=1&zoom=1" . -}}{{- end -}}{{- end -}}
+{{- $cite := partial "cite.html" (dict "kind" $k "it" $it) -}}
+
+{{- if $it.pdf -}}
+{{ partial "pdfview.html" (dict "pdf" $it.pdf "title" $title) }}
+<h2>{{ $title }}</h2>
+<p class="cite">{{ $cite }}</p>
+
+{{- else if or $it.thumb (ne $cover "") -}}
+{{- $src := cond (ne ($it.thumb | default "") "") ($it.thumb | relURL) $cover -}}
+{{- $cls := cond (ne ($it.thumb | default "") "") "thumb" "cover" -}}
+<figure class="pv {{ $cls }}">
+{{- if ne $primary "" }}<a href="{{ $primary }}" target="_blank" rel="noopener" title="{{ cond (ne $remote "") "Open PDF" "Open details" }}">{{ else }}<span>{{ end -}}
+<img src="{{ $src }}" alt="{{ $title }}" loading="lazy" decoding="async" referrerpolicy="no-referrer"{{ if eq $cls "cover" }} data-fallback{{ end }}>
+{{- if ne $primary "" }}</a>{{ else }}</span>{{ end -}}
+</figure>
+<h2>{{ $title }}</h2>
+<p class="cite">{{ $cite }}</p>
+
+{{- else -}}
+{{- /* System 7 "Get Info" */ -}}
+{{- $kind := index (dict "papers" "Paper" "books" "Book" "others" "Other writing" "talks" "Talk" "grants" "Research grant" "theses" "Thesis") $k -}}
+{{- if and (eq $k "talks") $it.invited }}{{ $kind = "Talk (invited)" }}{{ end -}}
+{{- $where := "" -}}
+{{- if eq $k "talks" -}}{{- $where = $it.event -}}{{- with $it.place -}}{{- $where = printf "%s（%s）" $where . -}}{{- end -}}
+{{- else if eq $k "papers" -}}{{- $where = printf "『%s』%s" $it.journal ($it.issue | default "") -}}
+{{- else if eq $k "books" -}}{{- $where = $it.publisher -}}
+{{- else if eq $k "grants" -}}{{- $where = $it.program -}}
+{{- else if eq $k "theses" -}}{{- $where = $it.institution -}}
+{{- else -}}{{- $where = $it.venue -}}{{- end -}}
+{{- $when := replace ($it.date | default ($it.period | default "")) "-" "." -}}
+<div class="info">
+<div class="info-head"><span class="mac-doc" aria-hidden="true"></span><b>{{ $title }}</b></div>
+<dl>
+<dt>Kind:</dt><dd>{{ $kind }}</dd>
+{{- with $where }}<dt>Where:</dt><dd>{{ . }}</dd>{{ end }}
+{{- with $it.pages }}<dt>Pages:</dt><dd>pp. {{ . }}</dd>{{ end }}
+{{- with $it.number }}<dt>Number:</dt><dd>{{ . }}</dd>{{ end }}
+{{- with $it.role }}<dt>Role:</dt><dd>{{ . }}</dd>{{ end }}
+{{- with $when }}<dt>{{ cond (eq $k "grants") "Period:" "Created:" }}</dt><dd>{{ . }}</dd>{{ end }}
+</dl>
+<p class="info-label">Comments:</p>
+<div class="info-comment">{{ $cite }}{{ with $primary }}<br><a href="{{ . }}" target="_blank" rel="noopener">→ Open</a>{{ end }}</div>
+</div>
+{{- end -}}

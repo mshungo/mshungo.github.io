@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{- $rows := slice }}
+{{- range .Pages }}{{ $rows = $rows | append (partial "postrow.html" .) }}{{ end }}
+{{- $def := "" }}{{ with index .Pages 0 }}{{ $def = .File.ContentBaseName }}{{ end }}
+{{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" $def) }}
+{{ end }}

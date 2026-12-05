@@ -1,0 +1,4 @@
+---
+title: "theses"
+pubkind: "theses"
+---

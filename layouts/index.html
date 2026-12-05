@@ -1,18 +1,11 @@
 {{ define "main" }}
-<div class="content">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-sm-12 col-lg-8">
-                {{ with .Content }}
-                <div class="markdown">
-                    {{ . }}
-                </div>
-                {{ end }}
-                <div class="mx-0 mx-md-4 posts">
-                    {{ partial "post-list.html" (where site.RegularPages "Section" "blog") }}
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+{{- $posts := where site.RegularPages "Section" "blog" }}
+{{- $u := site.Data.profile.updated }}
+{{- $rows := slice }}
+{{- with site.GetPage "/profile" }}{{ $rows = $rows | append (dict "kind" "dir" "name" "profile" "href" .RelPermalink "update" ($u | partial "fmtdate.html") "date" $u "size" "-") }}{{ end }}
+{{- with site.GetPage "/publications" }}{{ $rows = $rows | append (dict "kind" "dir" "name" "publications" "href" .RelPermalink "update" ($u | partial "fmtdate.html") "date" $u "size" "-") }}{{ end }}
+{{- with site.GetPage "/contact" }}{{ $rows = $rows | append (dict "kind" "dir" "name" "contact" "href" .RelPermalink "update" ($u | partial "fmtdate.html") "date" $u "size" "-") }}{{ end }}
+{{- range $posts }}{{ $rows = $rows | append (partial "postrow.html" .) }}{{ end }}
+{{- $def := "" }}{{ with index $posts 0 }}{{ $def = .File.ContentBaseName }}{{ end }}
+{{ partial "dir.html" (dict "parent" "" "rows" $rows "default" $def) }}
 {{ end }}

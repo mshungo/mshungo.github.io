@@ -1,38 +1,40 @@
 <!doctype html>
-<html lang="ja">
-
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>{{ if .IsHome }} {{ site.Title }} {{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
-    <meta name="HandheldFriendly" content="True">
-    <meta name="MobileOptimized" content="320">
-    <meta name="referrer" content="no-referrer">
-    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
-    <meta property="og:site_name" content="{{ site.Title }}" />
-    <meta property="og:locale" content="ja_JP" />
-    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
-    <meta property="og:url" content="{{ .Permalink }}" />
-    <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}" />
-    <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}" />
-    <link rel="canonical" href="{{ .Permalink }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha512-MoRNloxbStBcD8z3M/2BmnT+rg4IsMxPkXaGh2zD6LGNNFE80W3onsAhRcMAMrSoyWL9xD7Ert0men7vR8LUZg==" crossorigin="anonymous" />
-    <link rel="stylesheet" href="{{ "css/custom.css" | relURL }}" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/styles/github-gist.min.css" integrity="sha512-od7JLoOTxM8w/HSKGzP9Kexc20K9p/M2zxSWsd7H1e4Ctf+8SQFtCWEZnW5u6ul5ehSECa5QmOk9ju2nQMmlVA==" crossorigin="anonymous" />
-    {{ with .OutputFormats.Get "rss" }}<link href="{{ .RelPermalink }}" rel="alternate" type="application/rss+xml" title="{{ site.Title }}" />{{ end }}
+{{- $path := .RelPermalink }}
+{{ partial "head.html" . }}
+<title>Index of {{ $path }}</title>
+<meta name="description" content="{{ site.Params.description }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="Index of {{ $path }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"thead a, [download], [target=_blank]"}}]},"eagerness":"moderate"}]}
+</script>
+<script src="{{ "js/index.js" | relURL }}" type="module"></script>
 </head>
-
 <body>
-    {{ if ne .Kind "404" }}{{ partial "header.html" . }}{{ end }}
-    {{ block "main" . }}{{ end }}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.2.0/highlight.min.js" integrity="sha512-TDKKr+IvoqZnPzc3l35hdjpHD0m+b2EC2SrLEgKDRWpxf2rFCxemkgvJ5kfU48ip+Y+m2XVKyOCD85ybtlZDmw==" crossorigin="anonymous"></script>
-    <script>
-        window.addEventListener('load', function() {
-            hljs.initHighlighting();
-        }, true);
-    </script>
+<h1 class="site"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></h1>
+<p class="crumbs">Index of <a href="{{ "/" | relURL }}">/</a>
+{{- $segs := split (strings.Trim $path "/") "/" }}{{ $acc := "/" }}
+{{- range $i, $s := $segs }}{{ if $s }}{{ $acc = printf "%s%s/" $acc $s }}
+{{- if eq (add $i 1) (len $segs) }}<span aria-current="page">{{ $s }}/</span>{{ else }}<a href="{{ $acc | relURL }}">{{ $s }}/</a>{{ end }}
+{{- end }}{{ end }}</p>
+{{ block "main" . }}{{ end }}
+<hr>
+<address>GitHub Pages at mshungo.github.io Port 443 <button type="button" class="kbd" popovertarget="keys" title="Keyboard shortcuts">?</button></address>
+<div id="keys" popover>
+<p class="txthead"># keyboard</p>
+<ol class="txt">
+<li><span class="t">↑ ↓ / j k</span>select</li>
+<li><span class="t">→ / Enter</span>open</li>
+<li><span class="t">← / BS</span>up to Parent Directory</li>
+<li><span class="t">Esc</span>deselect</li>
+<li><span class="t">e</span>edit the open post</li>
+<li><span class="t">n</span><a class="newpost" href="https://github.com/{{ site.Params.repo }}/new/{{ site.Params.branch }}/content/blog" data-repo="{{ site.Params.repo }}" data-branch="{{ site.Params.branch }}" target="_blank" rel="noopener">new post</a></li>
+<li><span class="t">?</span>this help</li>
+</ol>
+</div>
 </body>
-
 </html>

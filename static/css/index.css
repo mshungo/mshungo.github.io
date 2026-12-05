@@ -1,0 +1,550 @@
+/* choki — Apache-style directory index (2026)
+   Latin: Courier Prime (static 400/700). Japanese: Noto Sans JP (variable gothic).
+   --w / --wb are in-between weights: Courier snaps to 400/700, Noto renders them exactly,
+   which evens out the stroke density of 欧文 and 和文. */
+
+@view-transition { navigation: auto; }
+
+:root {
+    --ink: #111;
+    --mute: #6b6b6b;
+    --link: #1a1aa6;
+    --rule: #9a9a9a;
+    --sel: #e4e4f4;
+    --paper: #fff;
+    --w: 360;
+    --wb: 640;
+    --font: "Courier Prime", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", monospace;
+
+    color-scheme: light;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 24px 16px 32px;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.55;
+    font-weight: var(--w);
+    font-synthesis: none;
+    font-kerning: normal;
+    text-autospace: ideograph-alpha ideograph-numeric;   /* 和欧間のアキ（対応ブラウザのみ） */
+    -webkit-font-smoothing: antialiased;
+}
+
+b, strong, th { font-weight: var(--wb); }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a:visited { color: var(--link); }
+a:focus-visible, button:focus-visible { outline: 1px dotted var(--ink); outline-offset: 2px; }
+
+h1.site {
+    font-size: 30px;
+    font-weight: var(--wb);
+    letter-spacing: 0.02em;
+    margin: 0 0 4px;
+    view-transition-name: site;
+}
+h1.site a { color: var(--ink); text-decoration: none; }
+
+.crumbs {
+    margin: 0 0 26px;
+    view-transition-name: crumbs;
+}
+.crumbs a { margin: 0 1px; }
+.crumbs span { margin-left: 1px; }
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 6px 0 10px;
+}
+
+address {
+    font-style: italic;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button.kbd {
+    font: var(--wb) 12px/1 var(--font);
+    font-style: normal;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    color: var(--ink);
+    background: #f2f2f2;
+    border: 1px solid var(--ink);
+    box-shadow: 1px 1px 0 var(--ink);
+    cursor: pointer;
+}
+button.kbd:active { translate: 1px 1px; box-shadow: none; }
+
+/* ---------- layout: listing on the left, preview on the right ---------- */
+
+.ftp {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    column-gap: 44px;
+    align-items: start;
+}
+
+table.listing { border-collapse: collapse; view-transition-name: listing; }
+
+table.listing th {
+    font-weight: var(--w);
+    text-align: left;
+    padding: 0 28px 0 0;
+    white-space: nowrap;
+}
+table.listing th[aria-sort] a::after { content: " ▴"; text-decoration: none; display: inline-block; }
+table.listing th[aria-sort="descending"] a::after { content: " ▾"; }
+
+table.listing td {
+    padding: 4px 28px 4px 0;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+table.listing tr.rule td { padding: 0; }
+table.listing .ic { width: 28px; padding-right: 8px; }
+table.listing td.date, table.listing td.size { font-variant-numeric: tabular-nums; }
+table.listing td.size { text-align: right; }
+table.listing th.size { text-align: right; }
+
+table.listing td.name a {
+    display: inline-block;
+    max-width: 34ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+}
+
+table.listing tbody tr[data-id] { cursor: default; }
+table.listing tbody tr:hover td.name a { background: #f3f3f3; }
+table.listing tr.sel td.name a { background: var(--sel); }
+table.listing tr.came td { animation: came 1.6s ease-out; }
+@keyframes came { from { background: #fff3a8; } to { background: transparent; } }
+
+/* ---------- icons (1990s Apache style, drawn as SVG) ---------- */
+
+.i {
+    display: inline-block;
+    width: 24px;
+    height: 22px;
+    vertical-align: middle;
+    background: no-repeat center / contain;
+}
+.i.dir {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M1.5 4.5V17a1.5 1.5 0 0 0 1.5 1.5h18a1.5 1.5 0 0 0 1.5-1.5V6.5a1.5 1.5 0 0 0-1.5-1.5H11L9 2.5H3A1.5 1.5 0 0 0 1.5 4z' fill='%23f2c98a' stroke='%23333'/%3E%3Cpath d='M1.5 8h21' stroke='%23b08850'/%3E%3C/svg%3E");
+}
+.i.file {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M3.5 1.5h9l5 5v14h-14z' fill='%23fff' stroke='%23333'/%3E%3Cpath d='M12.5 1.5v5h5' fill='none' stroke='%23333'/%3E%3Cpath d='M6 10h9M6 12.5h9M6 15h9M6 17.5h6' stroke='%23666'/%3E%3C/svg%3E");
+}
+.i.back {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M10 3 2 9.5l8 6.5v-4c5 0 9 1 12 5-1-6-5-10-12-10.5z' fill='%23111'/%3E%3C/svg%3E");
+}
+
+/* ---------- preview pane ---------- */
+
+.preview {
+    min-width: 0;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    container: preview / inline-size;
+    view-transition-name: preview;
+}
+
+.preview .ph { margin-bottom: 10px; }
+
+.detail { display: none; max-width: 46em; }
+.detail.default { display: block; }
+.preview:has(.detail:target) .detail.default { display: none; }
+.detail:target { display: block; }
+.js .detail, .js .detail.default, .js .detail:target { display: none; }
+.js .detail.active { display: block; }
+
+/* classic Mac (System 7 / 漢字Talk 7) window */
+.detail {
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    background: #fff;
+}
+.detail .bar {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 22px;
+    margin: 0;
+    padding: 0 30px;
+    border-bottom: 1px solid var(--ink);
+    background:
+        repeating-linear-gradient(to bottom, var(--ink) 0 1px, #fff 1px 2px) 0 5px / 100% 11px no-repeat,
+        #fff;
+}
+.detail .bar .close {
+    position: absolute;
+    left: 9px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--ink);
+    background: #fff;
+    box-shadow: 0 0 0 2px #fff;
+    padding: 0;
+    cursor: pointer;
+    appearance: none;
+}
+.detail .bar .close:active { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, #fff 1px 3px); }
+.detail .bar .fn {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0 8px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: var(--wb);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.detail .strip {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 1px 10px 2px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--ink);
+    box-shadow: 0 1px 0 var(--ink);   /* Finder's double rule */
+    margin-bottom: 2px;
+}
+.detail .strip .ty { flex: 1; }
+.detail .strip .up { display: none; }
+.detail .view { padding: 16px 18px 16px; }
+
+.detail h2 {
+    font-size: 17px;
+    font-weight: var(--wb);
+    line-height: 1.45;
+    margin: 0 0 10px;
+    text-wrap: pretty;
+}
+.detail p { margin: 0 0 12px; text-wrap: pretty; }
+.detail .meta { color: var(--mute); }
+.detail .meta a.edit { color: inherit; }
+
+/* photos next to a post (content/blog/<slug>/*.jpg) */
+.photos { display: grid; gap: 16px; margin-top: 18px; }
+.photos figure, figure.photo { margin: 0; text-align: center; }
+figure.photo { margin: 16px 0 18px; }
+.photos img, figure.photo img {
+    max-width: 100%;
+    max-height: min(560px, 70dvh);   /* portrait shots stay inside the window */
+    width: auto;
+    height: auto;
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+.photos figcaption, figure.photo figcaption { font-size: 12px; color: var(--mute); margin-top: 6px; }
+.detail .cite { color: #333; }
+.detail .body ul { padding-left: 1.4em; }
+
+/* text files: `cat -n` look */
+.txthead { color: var(--mute); margin: 0 0 6px; }
+ol.txt {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: ln;
+    display: grid;
+    grid-template-columns: 3ch max-content minmax(0, 1fr);
+    column-gap: 1.6ch;
+}
+ol.txt li {
+    counter-increment: ln;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;   /* every line shares the same columns */
+    padding: 1px 0;
+}
+ol.txt li::before {
+    content: counter(ln);
+    color: #aaa;
+    text-align: right;
+}
+ol.txt li .t { color: #444; white-space: nowrap; }
+ol.txt li a { overflow-wrap: anywhere; }
+.txt.prose p { margin: 0 0 12px; }
+.txt.prose .who { font-weight: var(--wb); }
+.txt.prose .who span { font-weight: var(--w); color: var(--mute); margin-left: 1ch; }
+.txt.prose .t { color: var(--mute); }
+
+/* contact.txt: System 7 push buttons */
+.mail button {
+    font: var(--w) 13px/1 var(--font);
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 5px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+.mail button:active { background: var(--ink); color: #fff; }
+.mail button.copy { font-size: 12px; padding: 2px 8px; }
+.mail:has(a) + .ja { display: none; }   /* the "press the button" hint goes once the address is shown */
+
+/* mailform.cgi: System 7 text fields and a default (double-ringed) push button */
+.mailform { margin-top: 4px; }
+.mailform fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.mailform fieldset:disabled { opacity: .45; }
+.mailform label { display: block; margin-bottom: 12px; }
+.mailform .lb { display: block; margin-bottom: 4px; font-weight: var(--wb); }
+.mailform .lb .ja { display: inline; margin-left: 1ch; font-weight: var(--w); }
+.mailform input:not([type=hidden], .hp), .mailform textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 34em;
+    font: var(--w) 14px/1.5 var(--font);
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    box-shadow: inset 1px 1px 0 #ccc;
+    padding: 4px 6px;
+}
+.mailform textarea { resize: vertical; min-height: 9em; }
+.mailform input:focus, .mailform textarea:focus { outline: 1px dotted var(--ink); outline-offset: 2px; }
+.mailform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* honeypot for bots */
+.mailform .act { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 4px 0 12px; }
+.mailform button[type=submit] {
+    font: var(--wb) 14px/1 var(--font);
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 7px;
+    padding: 6px 22px;
+    outline: 3px solid var(--ink);   /* the thick ring of the default button */
+    outline-offset: 2px;
+    margin: 5px;
+    cursor: pointer;
+}
+.mailform button[type=submit]:active { background: var(--ink); color: #fff; }
+.mailform button[type=submit]:disabled { cursor: default; color: var(--mute); }
+.mailform .status .ja { display: block; }
+.mailform .status.err { color: #a11; }
+.mailform .note { color: var(--mute); font-size: 13px; margin: 0; }
+.mailform .note .ja { display: block; }
+
+/* bilingual: English first, the Japanese version right after it in grey */
+.ja { color: var(--mute); }
+.v .ja, h2 .ja { display: block; }
+.detail h2 .ja { font-size: 14px; font-weight: var(--w); margin-top: 4px; }
+.txthead .ja { margin-left: 1ch; }
+.detail p:has(+ .ja), .txt.prose p:has(+ .ja) { margin-bottom: 3px; }
+.detail .body ul:has(+ ul.ja) { margin-bottom: 0; }
+.detail .body ul.ja { margin-top: 3px; }
+
+details.src { margin-top: 14px; font-size: 13px; }
+details.src summary { cursor: pointer; color: var(--mute); list-style: none; }
+details.src summary::before { content: "+ "; }
+details.src[open] summary::before { content: "− "; }
+details.src summary::-webkit-details-marker { display: none; }
+details.src ol.txt { margin-top: 6px; }
+
+/* ---------- previews: PDF / first page / cover / Get Info ---------- */
+
+.pv { margin: 0 0 18px; }
+.pv > a, .pv > span { display: inline-block; color: inherit; text-decoration: none; }
+.pv > a:active img { translate: 1px 1px; box-shadow: 1px 1px 0 var(--ink); }
+
+/* self-hosted PDF, readable in place */
+.pv.pdf iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.414;
+    max-height: 72dvh;
+    border: 1px solid var(--ink);
+    background: #fff;
+}
+.pv.pdf figcaption { font-size: 13px; margin-top: 4px; }
+
+/* PDF first page / book or journal cover: plain picture, hard 1-bit shadow */
+.pv.thumb img, .pv.cover img {
+    display: block;
+    height: auto;
+    background: #fff;
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+/* pictures sit in the middle of the window */
+.pv.thumb, .pv.cover { text-align: center; }
+.pv.thumb img { width: min(300px, 70cqi); }
+.pv.cover img { width: min(200px, 55cqi); }
+
+/* no picture: 漢字Talk 7 の「情報を見る」 */
+.info { font-size: 13px; line-height: 1.6; }
+.info-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+}
+.info-head b { line-height: 1.45; text-wrap: pretty; }
+.mac-doc {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath d='M6 2h14l7 7v21H6z' fill='%23fff'/%3E%3Cpath d='M6 2h14v1H6zM5 2h1v29H5zM6 30h21v1H6zM27 9h1v22h-1zM20 2h1v1h-1zM21 3h1v1h-1zM22 4h1v1h-1zM23 5h1v1h-1zM24 6h1v1h-1zM25 7h1v1h-1zM26 8h1v1h-1zM20 3h1v6h-1zM20 8h7v1h-7z' fill='%23000'/%3E%3Cpath d='M9 13h15v1H9zM9 16h15v1H9zM9 19h15v1H9zM9 22h15v1H9zM9 25h10v1H9z' fill='%23000'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.info dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 2px;
+    margin: 0 0 12px;
+}
+.info dt { text-align: right; font-weight: var(--wb); }
+.info dd { margin: 0; overflow-wrap: anywhere; }
+.info-label { margin: 0 0 4px; font-weight: var(--wb); }
+.info-comment {
+    padding: 6px 8px;
+    border: 1px solid var(--ink);
+    box-shadow: inset 1px 1px 0 #999;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+/* keyboard help (popover) */
+#keys {
+    margin: auto;
+    padding: 14px 18px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+#keys::backdrop { background: rgb(0 0 0 / .06); }
+
+/* view transitions: quick, paper-like */
+::view-transition-group(*) { animation-duration: .16s; }
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    ::view-transition-group(*) { animation: none; }
+}
+
+/* ---------- narrow screens: the list fills the screen; a tapped file opens as a Mac window ---------- */
+
+/* PDFs can't be shown inline on phones/tablets: show the first page instead */
+.pv.pdf .pdf-page { display: none; }
+@media (hover: none) and (pointer: coarse) {
+    .pv.pdf:has(.pdf-page) iframe { display: none; }
+    .pv.pdf:has(.pdf-page) { text-align: center; }
+    .pv.pdf .pdf-page { display: inline-block; }
+    .pv.pdf .pdf-page img {
+        display: block;
+        width: min(300px, 80cqi);
+        height: auto;
+        border: 1px solid var(--ink);
+        box-shadow: 2px 2px 0 var(--ink);
+    }
+    address .kbd, #keys { display: none; }        /* keyboard help is for keyboards */
+}
+
+@media (max-width: 720px) {
+    body {
+        font-size: 14px;
+        padding:
+            max(16px, env(safe-area-inset-top))
+            max(12px, env(safe-area-inset-right))
+            max(24px, env(safe-area-inset-bottom))
+            max(12px, env(safe-area-inset-left));
+    }
+    h1.site { font-size: 26px; }
+    .crumbs { margin-bottom: 18px; overflow-wrap: anywhere; }
+    .ftp { grid-template-columns: 1fr; row-gap: 24px; }
+
+    /* listing: names wrap, Size column folds away, rows are comfortable to tap */
+    table.listing { width: 100%; table-layout: fixed; }
+    table.listing .ic { width: 30px; padding-right: 6px; }
+    table.listing th:nth-child(3), table.listing td.date { width: 11ch; }
+    table.listing th.size, table.listing td.size { width: 0; padding: 0; font-size: 0; overflow: hidden; }
+    table.listing th, table.listing td { padding-right: 10px; }
+    table.listing td { vertical-align: top; padding-top: 7px; padding-bottom: 7px; }
+    table.listing td.date { font-size: 12px; padding-top: 9px; color: #333; }
+    table.listing td.name { white-space: normal; }
+    table.listing td.name a { display: inline; max-width: none; }
+    table.listing tbody tr { -webkit-tap-highlight-color: transparent; }
+    table.listing tbody tr:active td.name a { background: var(--sel); }
+
+    /* without JS the preview simply follows the list */
+    .preview { position: static; max-height: none; overflow: visible; }
+
+    /* with JS: the preview is closed until a file is tapped, then opens full screen
+       over a System 7 desktop pattern */
+    .js .preview {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        max-height: none;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding:
+            max(10px, env(safe-area-inset-top))
+            max(8px, env(safe-area-inset-right))
+            max(12px, env(safe-area-inset-bottom))
+            max(8px, env(safe-area-inset-left));
+        background: repeating-conic-gradient(#8a8a8a 0 25%, #c8c8c8 0 50%) 0 0 / 2px 2px;
+    }
+    .js.sheet .preview { display: block; }
+    .js.sheet, .js.sheet body { overflow: hidden; }
+    .js .preview .ph { display: none; }
+    .js .preview .detail.active {
+        max-width: none;
+        min-height: 100%;
+        transition: translate .18s ease-out, opacity .18s ease-out;
+        @starting-style { translate: 0 18px; opacity: 0; }
+    }
+    .js .detail .bar { position: sticky; top: 0; z-index: 1; height: 30px; }
+    .js .detail .bar .fn { font-size: 13px; }
+    .detail .bar .close { left: 10px; top: 8px; width: 13px; height: 13px; }
+    .detail .bar .close::after { content: ""; position: absolute; inset: -14px; }   /* 40px tap area */
+    .detail .strip .up {
+        display: inline-block;
+        font: 12px/1.6 var(--font);
+        padding: 0 8px;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid var(--ink);
+        border-radius: 4px;                    /* System 7 push button */
+        box-shadow: 1px 1px 0 var(--ink);
+        cursor: pointer;
+    }
+    .detail .view { padding: 14px 14px 18px; }
+    .detail h2 { font-size: 16px; }
+    .pv.cover img { width: min(220px, 62cqi); }
+    .pv.thumb img { width: min(320px, 86cqi); }
+    .info dl { grid-template-columns: max-content minmax(0, 1fr); }
+
+    /* text files: the period/label goes above each line instead of in a column */
+    ol.txt { display: block; }
+    ol.txt li { display: block; position: relative; padding: 3px 0 4px 4.4ch; }
+    ol.txt li::before { position: absolute; left: 0; width: 3ch; }
+    ol.txt li .t { display: block; font-size: 12px; color: var(--mute); }
+}

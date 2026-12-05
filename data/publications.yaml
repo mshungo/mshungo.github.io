@@ -1,6 +1,6 @@
 # 業績データ
 # 典拠：researchmap エクスポート（2026-07-27）と「研究業績書_森田俊吾.xlsx」、researchmap API（2026-12-05）。
-# pdf はstatic/pdf/works/ に置いたファイルへのパス。links は外部リンク（DOI・リポジトリ・CiNii・KAKEN 等）。
+# thumb は公式公開PDFの1ページ目の画像（static/img/pdf/）。pdf はstatic/pdf/works/ に置いたファイルへのパス。cover は版元などの書影URL、isbn は Google Books の書影（cover がないとき）。links は外部リンク（DOI・リポジトリ・CiNii・KAKEN 等）。
 
 papers:
   - title: "1960年代フランスにおけるG・M・ホプキンズ受容——『レフェメール』誌を中心に"
@@ -10,6 +10,7 @@ papers:
     pages: "94-111"
     lang: ja
     refereed: true
+    thumb: "/img/pdf/gengotai21.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "DOI"
         url: "https://doi.org/10.15083/0002013513"
@@ -24,6 +25,7 @@ papers:
     pages: "31-41"
     lang: ja
     refereed: true
+    thumb: "/img/pdf/narawu-v21.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "リポジトリ"
         url: "https://nara-wu.repo.nii.ac.jp/records/2006236"
@@ -38,6 +40,7 @@ papers:
     pages: "39-48"
     lang: ja
     refereed: true
+    thumb: "/img/pdf/narawu-v20.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "リポジトリ"
         url: "https://nara-wu.repo.nii.ac.jp/records/2005697"
@@ -52,6 +55,7 @@ papers:
     pages: "3-17"
     lang: fr
     refereed: true
+    thumb: "/img/pdf/ellf120.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "DOI"
         url: "https://doi.org/10.20634/ellf.120.0_3"
@@ -64,6 +68,7 @@ papers:
   - title: "La voix et le recommencement : Paul Éluard et Serge Ritman"
     date: "2019-10"
     journal: "Résonance générale : Cahiers pour la poétique"
+    cover: "https://www.latelierdugrandtetras.fr/couvs/56bb589baaf08b12033345f5ea767f33.jpg"   # 版元（L'Atelier du Grand Tétras）の書影
     issue: "n° 10"
     pages: "55-62"
     lang: fr
@@ -87,6 +92,7 @@ papers:
     pages: "193-209"
     lang: ja
     refereed: true
+    thumb: "/img/pdf/lis13.webp"   # 公式公開PDFの1ページ目（PDF本体は置かない）
     links:
       - label: "DOI"
         url: "https://doi.org/10.15083/00016501"
@@ -118,6 +124,7 @@ theses:
   - title: "Henri Meschonnic, lecteur : la poétique de l'écoute dans ses critiques littéraires de 1957 à 2009"
     date: "2020-12"
     institution: "Université Sorbonne Nouvelle - Paris 3（博士論文）"
+    thumb: "https://thumb.ccsd.cnrs.fr/8910905/large"   # HAL 公式のサムネイル（1ページ目）
     links:
       - label: "本文（HAL）"
         url: "https://tel.archives-ouvertes.fr/tel-03425450/document"
@@ -131,9 +138,11 @@ books:
     role: "分担執筆"
     date: "2025-11"
     publisher: "Mercado de Letras（ブラジル）"
+    cover: "https://mercado-de-letras.com.br/wp-content/uploads/2026/01/capa-ritmo-voz-discurso-enunciacao.jpg"   # 版元の書影
     pages: "57-74"
     lang: fr
   - title: "詩人の場所、星々の時間：関西マラルメ研究会二十周年記念論文集"
+    isbn: "9784801008854"
     chapter: "親密な語りは沈黙の彼方に——マラルメのオラリテをめぐって"
     role: "分担執筆"
     date: "2025-09"
@@ -146,6 +155,7 @@ books:
       - label: "CiNii"
         url: "https://cir.nii.ac.jp/crid/1971431580125321999"
   - title: "抒情の変容：フランス近現代詩の展望"
+    isbn: "9784864882989"
     chapter: "フランス現代詩における抒情詩と叙事詩の交叉点——ジャン・フォランの詩をめぐって"
     role: "分担執筆"
     date: "2024-06"
@@ -160,6 +170,7 @@ books:
       - label: "KAKEN"
         url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-21K19977/"
   - title: "戦後フランスの前衛たち"
+    isbn: "9784801007550"
     chapter: ""
     role: "共訳"
     date: "2023-11"
@@ -170,6 +181,7 @@ books:
       - label: "CiNii Books"
         url: "https://ci.nii.ac.jp/ncid/BD05158008"
   - title: "ロラン・バルト『バルザックの「サラジーヌ」について：セミナーのための未刊のノート』"
+    isbn: "9784801004900"
     chapter: ""
     role: "共訳"
     date: "2023-01"
@@ -188,7 +200,12 @@ books:
     publisher: "Universitätsverlag Hildesheim（ドイツ）"
     pages: "233-245"
     lang: fr
+    thumb: "/img/pdf/hildesheim.webp"   # オープンアクセス版PDF（CC BY-SA）の1ページ目
     links:
+      - label: "PDF（hilpub, OA）"
+        url: "https://hilpub.uni-hildesheim.de/server/api/core/bitstreams/0ac9381f-1fde-4063-bede-b73339b1e324/content"
+      - label: "DOI"
+        url: "https://doi.org/10.18442/197"
       - label: "CiNii"
         url: "https://cir.nii.ac.jp/crid/1011975830665792384"
       - label: "KAKEN"
@@ -210,6 +227,7 @@ others:
   - title: "Bernard Grasset « Douze haïkus »（訳詩）"
     date: "2025"
     venue: "Poésie/première"
+    cover: "https://www.poesiepremiere.fr/wp-content/uploads/2025/11/Couv.93-1ere.jpg"   # 版元の書影（n° 93）
     pages: "vol. 93, pp. 81-84"
   - title: "講演会「第157回フランス・アラカルト「フランス詩に泳ぐ魚たち」」に参加して（報告）"
     date: "2025"
@@ -223,6 +241,7 @@ others:
     date: "2024-03"
     venue: "言語態研究会会報"
     pages: "2号, pp. 5-6"
+    thumb: "/img/pdf/gengotai-kaiho2.webp"   # 会報 第2号（UTokyo Repository 公開PDF）の表紙
     links:
       - label: "本文（UTokyo Repository）"
         url: "https://repository.dl.itc.u-tokyo.ac.jp/records/2008436"
@@ -240,18 +259,22 @@ others:
   - title: "日めくりカレンダーのように愉しむ詩（お気に入りのフランス語の本）"
     date: "2022-02"
     venue: "ふらんす"
+    cover: "https://www.hakusuisha.co.jp/images/book/599817.jpg"   # 白水社の書影（2022年2月号）
     pages: "p. 71"
   - title: "Le langage sert à v'ivre : la démarche vacillante dans la poésie de Serge Ritman"
     date: "2020-10"
     venue: "Revue Nu(e)"
+    cover: "https://www.fabula.org/actualites/documents/98106.jpeg"   # Fabula 掲載の書影（n° 72）
     pages: "n° 72, pp. 285-291"
   - title: "ヒルデスハイムの薔薇を枯らさないよう"
     date: "2020-01"
     venue: "ユリイカ"
+    cover: "https://www.seidosha.co.jp/up/images/book-cover/9784791703807.jpg"   # 青土社の書影
     pages: ""
   - title: "Quand le papillon s'envole d'une carafe — l'enjeu de l'atelier de lecture de poésie française au Japon"
     date: "2020"
     venue: "Revue A"
+    cover: "https://revue-a.fr/revuea/numeros/vignettes/n9.jpg"   # 版元の書影（n° 9）
     pages: "n° 9, pp. 90-93"
     links:
       - label: "Revue A"

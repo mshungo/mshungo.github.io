@@ -1,29 +1,23 @@
 baseURL = "https://mshungo.github.io/"
-languageCode = "ja"
-defaultContentLanguage = "ja"
+languageCode = "en"
+defaultContentLanguage = "en"
 title = "choki"
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
 
 [params]
-  description = "森田俊吾（フランス文学・詩学）の研究サイト"
+  repo = "mshungo/mshungo.github.io"   # "edit" / "new post" links open GitHub's editor
+  branch = "master"
+  description = "Shungo MORITA — French literature and poetics / 森田俊吾（フランス文学・詩学）の研究サイト"
+
+[params.contact]
+  # contact/mailform.cgi sends messages through Web3Forms (https://web3forms.com), which forwards them by mail.
+  # Put the Access Key here. The key is meant to be public; the mail address itself stays on their side.
+  # While this is empty the form is shown but switched off.
+  web3forms = "f5b7552d-b58e-4322-9a00-d727c9eb9936"
+
+[markup.goldmark.parser.attribute]
+  block = true   # {.ja lang="ja"} after a paragraph marks its Japanese version
 
 [markup.goldmark.renderer]
   unsafe = true
-
-[[menus.main]]
-  name = "Home"
-  pageRef = "/"
-  weight = 1
-[[menus.main]]
-  name = "Publications"
-  pageRef = "/publications"
-  weight = 2
-[[menus.main]]
-  name = "Profile"
-  url = "https://researchmap.jp/mshungo"
-  weight = 3
-[[menus.main]]
-  name = "GitHub"
-  url = "https://github.com/mshungo"
-  weight = 4
