@@ -52,53 +52,77 @@ h1.site {
     view-transition-name: site;
 }
 h1.site a { color: var(--ink); text-decoration: none; }
-/* 猪牙舟 (chokibune): a small boat at the right end of the footer line (address).
-   It rides a few waves (heaves, pitches, dips under a water line, then settles) on the first page of a visit
+/* 猪牙舟 (chokibune): a small boat at the right end of the footer line (address), riding between two waves.
+   The far wave (grey) runs behind the hull, the near wave (black line, white water below it) in front, so the
+   hull sits in the water and sinks into it as the boat pitches. The scene moves on the first page of a visit
    (class .sail, set in head.html; not with reduced motion) and every time it is clicked (class .rock, set in
    index.js; a click asks for the motion, so this plays with reduced motion too). */
 address .choki {
-    margin-left: auto; position: relative; display: inline-block; line-height: 0; padding: 0 3px;
+    flex: none; margin-left: auto; position: relative; display: inline-block; width: 56px; height: 16px; padding: 0;
     font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
 }
-address .boat { height: 10px; width: auto; position: relative; }
-/* the water: a thin wavy line under the boat, fading out at both ends */
-address .choki::after {
-    content: "";
-    position: absolute;
-    left: -10px; right: -10px; bottom: 0;
-    height: 4px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4'%3E%3Cpath d='M0 2.2 Q2 .4 4 2.2 T8 2.2' fill='none' stroke='%23111' stroke-width='.8'/%3E%3C/svg%3E") repeat-x 0 0 / 8px 4px;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
-    pointer-events: none;
+address .choki > * { position: absolute; pointer-events: none; }
+address .boat { left: 8px; bottom: 3px; height: 10px; width: auto; transform-origin: 55% 85%; }
+address .sea {
+    left: -6px; right: -6px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
 }
-.sail address .choki::after { animation: choki-swell 3.6s cubic-bezier(.3,.6,.4,1) .2s both; }
-address .choki.rock::after { animation: choki-swell 3.6s cubic-bezier(.3,.6,.4,1) both !important; }
-@keyframes choki-swell {
+address .sea.far  { bottom: 5px; height: 5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 5'%3E%3Cpath d='M0 3Q5 .8 10 3T20 3' fill='none' stroke='%23999' stroke-width='.6'/%3E%3C/svg%3E") repeat-x 0 0 / 20px 5px; }
+address .sea.near { bottom: -4px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 3C2 3 3 1.2 5.5 1.2S8 3 10 3s3-.8 5-.8 3-1.4 5.5-1.4S23 3 24 3V10H0z' fill='%23fff'/%3E%3Cpath d='M0 3C2 3 3 1.2 5.5 1.2S8 3 10 3s3-.8 5-.8 3-1.4 5.5-1.4S23 3 24 3' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M0 3C2 3 3 1.2 5.5 1.2S8 3 10 3s3-.8 5-.8 3-1.4 5.5-1.4S23 3 24 3' fill='none' stroke='%23111' stroke-width='.75'/%3E%3C/svg%3E") repeat-x 0 0 / 24px 10px; }
+address .spray { left: 42px; bottom: 7px; width: 10px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cg fill='%23111'%3E%3Ccircle cx='2' cy='6' r='.7'/%3E%3Ccircle cx='4.6' cy='2.6' r='.8'/%3E%3Ccircle cx='7.6' cy='4.4' r='.6'/%3E%3Ccircle cx='9' cy='1.4' r='.45'/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 0 / 10px 8px; opacity: 0; }
+
+.sail address .boat       { animation: choki-ride 3.6s ease-in-out .2s both; }
+.sail address .sea.near   { animation: choki-near 3.6s cubic-bezier(.3,.55,.45,1) .2s both; }
+.sail address .sea.far    { animation: choki-far 3.6s cubic-bezier(.3,.55,.45,1) .2s both; }
+.sail address .spray      { animation: choki-spray 3.6s ease-out .2s both; }
+address .choki.rock .boat     { animation: choki-ride 3.6s ease-in-out both !important; }
+address .choki.rock .sea.near { animation: choki-near 3.6s cubic-bezier(.3,.55,.45,1) both !important; }
+address .choki.rock .sea.far  { animation: choki-far 3.6s cubic-bezier(.3,.55,.45,1) both !important; }
+address .choki.rock .spray    { animation: choki-spray 3.6s ease-out both !important; }
+
+/* the boat: slides in, pitches bow-up into a swell, sinks to its gunwale, comes up, smaller each time */
+@keyframes choki-ride {
+    0%   { transform: translate(-7px, 1px) rotate(0); opacity: 0; }
+    8%   { opacity: 1; }
+    20%  { transform: translate(-5px, 2.4px) rotate(-7deg); }
+    36%  { transform: translate(-3.5px, -1.6px) rotate(6deg); }
+    52%  { transform: translate(-2px, 1.8px) rotate(-4.5deg); }
+    68%  { transform: translate(-1px, -.8px) rotate(2.5deg); }
+    84%  { transform: translate(-.3px, .8px) rotate(-1deg); }
+    100% { transform: none; opacity: 1; }
+}
+/* the near wave runs left and swells up over the hull when the boat goes down */
+@keyframes choki-near {
     0%   { background-position-x: 0; transform: translateY(1px); opacity: 0; }
     10%  { opacity: 1; }
-    20%  { transform: translateY(-1px); }
-    36%  { transform: translateY(.8px); }
-    52%  { transform: translateY(-.6px); }
-    68%  { transform: translateY(.3px); }
-    100% { background-position-x: -32px; transform: none; opacity: 1; }
+    20%  { transform: translateY(-1.2px); }
+    36%  { transform: translateY(1px); }
+    52%  { transform: translateY(-1.1px); }
+    68%  { transform: translateY(.5px); }
+    84%  { transform: translateY(-.3px); }
+    100% { background-position-x: -72px; transform: none; opacity: 1; }
 }
-.sail address .boat {
-    transform-origin: 50% 80%;
-    animation: choki-wave 3.6s ease-in-out .2s both;
+/* the far wave runs the other way, out of step with the near one */
+@keyframes choki-far {
+    0%   { background-position-x: 0; transform: translateY(-1px); opacity: 0; }
+    12%  { opacity: 1; }
+    28%  { transform: translateY(1px); }
+    44%  { transform: translateY(-1px); }
+    60%  { transform: translateY(.6px); }
+    80%  { transform: translateY(-.3px); }
+    100% { background-position-x: 40px; transform: none; opacity: 1; }
 }
-@keyframes choki-wave {
-    0%   { transform: translate(-6px, 1px) rotate(0); clip-path: inset(0 0 30% 0); opacity: 0; }
-    8%   { opacity: 1; }
-    20%  { transform: translate(-4.5px, 2.5px) rotate(-7deg); clip-path: inset(0 0 42% 0); }
-    36%  { transform: translate(-3px, -1.5px) rotate(5deg);  clip-path: inset(0); }
-    52%  { transform: translate(-2px, 1.8px) rotate(-4deg);  clip-path: inset(0 0 28% 0); }
-    68%  { transform: translate(-1px, -.8px) rotate(2.2deg); clip-path: inset(0); }
-    84%  { transform: translate(-.3px, .6px) rotate(-.9deg); clip-path: inset(0 0 8% 0); }
-    100% { transform: none; clip-path: inset(0); opacity: 1; }
+/* spray off the bow each time it slaps down */
+@keyframes choki-spray {
+    0%, 14%   { opacity: 0; transform: translate(0, 2px) scale(.6); }
+    21%       { opacity: 1; transform: translate(1px, -1px) scale(1); }
+    30%       { opacity: 0; transform: translate(2.5px, -3px) scale(1.1); }
+    46%       { opacity: 0; transform: translate(0, 2px) scale(.5); }
+    53%       { opacity: .8; transform: translate(1px, -.5px) scale(.8); }
+    62%, 100% { opacity: 0; transform: translate(2px, -2px) scale(.9); }
 }
-address .choki.rock .boat { transform-origin: 50% 80%; animation: choki-wave 3.6s ease-in-out both !important; }
-@media (prefers-reduced-motion: reduce) { .sail address .choki:not(.rock) .boat, .sail address .choki:not(.rock)::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sail address .choki:not(.rock) > * { animation: none; } }
 
 .crumbs {
     margin: 0 0 26px;
