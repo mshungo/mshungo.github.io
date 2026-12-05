@@ -11,23 +11,23 @@
 <p>研究分野：{{ $p.interests }}</p>
 
 <h2 id="career">職歴</h2>
-<ul class="works">
-  {{ range $p.career }}<li>{{ .period }}　{{ .name }}</li>{{ end }}
+<ul class="works contents">
+  {{ range $p.career }}<li><span class="when">{{ .period }}</span><span class="what">{{ .name }}</span></li>{{ end }}
 </ul>
 
 <h2 id="education">学歴</h2>
-<ul class="works">
-  {{ range $p.education }}<li>{{ .period }}　{{ .name }}</li>{{ end }}
+<ul class="works contents">
+  {{ range $p.education }}<li><span class="when">{{ .period }}</span><span class="what">{{ .name }}</span></li>{{ end }}
 </ul>
 
 <h2 id="teaching">担当授業</h2>
-<ul class="works">
-  {{ range $p.teaching }}<li>{{ .period }}　{{ .name }}</li>{{ end }}
+<ul class="works contents">
+  {{ range $p.teaching }}<li><span class="when">{{ .period }}</span><span class="what">{{ .name }}</span></li>{{ end }}
 </ul>
 
 <h2 id="committees">委員歴</h2>
-<ul class="works">
-  {{ range $p.committees }}<li>{{ .period }}　{{ .name }}</li>{{ end }}
+<ul class="works contents">
+  {{ range $p.committees }}<li><span class="when">{{ .period }}</span><span class="what">{{ .name }}</span></li>{{ end }}
 </ul>
 
 <h2 id="links">リンク</h2>
