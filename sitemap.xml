@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mshungo.github.io/</loc></url>
-  <url><loc>https://mshungo.github.io/blog/</loc></url>
-  <url><loc>https://mshungo.github.io/about/</loc></url>
+  <url><loc>https://mshungo.github.io/en/</loc></url>
   <url><loc>https://mshungo.github.io/blog/guillevic/</loc></url>
 </urlset>

@@ -1,23 +1,65 @@
 {
   "base_url": "https://mshungo.github.io",
-  "title": "森田俊吾",
-  "title_latin": "MORITA Shungo",
-  "description": "森田俊吾（MORITA Shungo）の研究発表・資料",
-  "nav_external": [
+  "site_name": "choki",
+  "name": {"fr": "MORITA Shungo", "en": "MORITA Shungo", "ja": "森田俊吾"},
+  "profile": {"fr": "", "en": "", "ja": ""},
+  "links": [
     {"label": "researchmap", "url": "https://researchmap.jp/mshungo"},
     {"label": "GitHub", "url": "https://github.com/mshungo"}
   ],
-  "posts": [
+  "sections": [
     {
-      "slug": "guillevic",
+      "id": "positions",
+      "fr": "Postes", "en": "Positions", "ja": "職歴",
+      "items": []
+    },
+    {
+      "id": "education",
+      "fr": "Formation", "en": "Education", "ja": "学歴",
+      "items": []
+    },
+    {
+      "id": "books",
+      "fr": "Ouvrages", "en": "Books", "ja": "著書",
+      "items": []
+    },
+    {
+      "id": "articles",
+      "fr": "Articles", "en": "Articles", "ja": "論文",
+      "items": []
+    },
+    {
+      "id": "translations",
+      "fr": "Traductions", "en": "Translations", "ja": "翻訳",
+      "items": []
+    },
+    {
+      "id": "communications",
+      "fr": "Communications", "en": "Presentations", "ja": "口頭発表",
+      "items": [
+        {
+          "year": "2022",
+          "fr": "« フランス現代詩におけるソネと自由詩—ギュヴィックの短詩をめぐって » (en japonais), Congrès d'automne 2022 de la Société japonaise de langue et littérature françaises, Université d'Osaka (campus de Toyonaka), 22 octobre 2022.",
+          "en": "“フランス現代詩におけるソネと自由詩—ギュヴィックの短詩をめぐって” (in Japanese), 2022 Autumn Congress of the Japanese Society of French Language and Literature, Osaka University (Toyonaka Campus), 22 October 2022.",
+          "ja": "日本フランス語フランス文学会 2022年度秋季大会（大阪大学豊中キャンパス）",
+          "page": "/blog/guillevic/"
+        }
+      ]
+    },
+    {
+      "id": "grants",
+      "fr": "Financements", "en": "Grants", "ja": "研究費",
+      "items": []
+    }
+  ],
+  "pages": [
+    {
+      "path": "/blog/guillevic/",
       "title": "フランス現代詩におけるソネと自由詩—ギュヴィックの短詩をめぐって",
-      "date": "2022-10-22",
-      "kind": "口頭発表",
-      "event": "日本フランス語フランス文学会 2022年度秋季大会",
-      "venue": "大阪大学 豊中キャンパス 全学教育B棟",
+      "meta": "22/10/2022 · Société japonaise de langue et littérature françaises · 日本フランス語フランス文学会 2022年度秋季大会",
       "files": [
-        {"label": "発表レジュメ（引用集）", "path": "/pdf/guillevic.pdf"},
-        {"label": "発表スライド資料", "path": "/pdf/slide.pdf"}
+        {"fr": "Polycopié", "en": "Handout", "ja": "レジュメ", "href": "/pdf/guillevic.pdf"},
+        {"fr": "Diaporama", "en": "Slides", "ja": "スライド", "href": "/pdf/slide.pdf"}
       ]
     }
   ]
