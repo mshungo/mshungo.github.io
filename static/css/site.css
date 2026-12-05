@@ -1,0 +1,11 @@
+body{max-width:46rem;margin:0 auto;padding:2rem 1.2rem;font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.8;color:#222;background:#fff}
+a{color:#1d4e89}
+.site-header{border-bottom:1px solid #ddd;padding-bottom:1rem;margin-bottom:2rem}
+.site-title{font-size:1.4rem;font-weight:bold;text-decoration:none;color:#222}
+.site-header nav{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:1rem}
+h1{font-size:1.5rem}h2{font-size:1.2rem;margin-top:2.5rem;border-left:4px solid #1d4e89;padding-left:.6rem}
+.works li{margin-bottom:.6rem}
+.toc{display:flex;flex-wrap:wrap;gap:1rem;font-size:.95rem}
+.pdf{font-size:.85rem}
+.meta{color:#666}
+.site-footer{margin-top:4rem;border-top:1px solid #ddd;padding-top:1rem;font-size:.85rem;color:#666}
