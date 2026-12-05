@@ -241,6 +241,18 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
 }
 .detail p { margin: 0 0 12px; text-wrap: pretty; }
 .detail .meta { color: var(--mute); }
+.detail .meta a.edit { color: inherit; }
+
+/* photos next to a post (content/blog/<slug>/*.jpg) */
+.photos { display: grid; gap: 16px; margin-top: 18px; }
+.photos figure { margin: 0; text-align: center; }
+.photos img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+.photos figcaption { font-size: 12px; color: var(--mute); margin-top: 6px; }
 .detail .cite { color: #333; }
 .detail .body ul { padding-left: 1.4em; }
 
