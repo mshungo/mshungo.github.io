@@ -15,7 +15,7 @@
 <script src="{{ "js/index.js" | relURL }}" type="module"></script>
 </head>
 <body>
-<h1 class="site"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></h1>
+<h1 class="site"><a href="{{ "/" | relURL }}">{{ site.Title }}</a><img class="boat" src="{{ "img/choki.svg" | relURL }}" alt="" width="122" height="31"></h1>
 <p class="crumbs">Index of <a href="{{ "/" | relURL }}">/</a>
 {{- $segs := split (strings.Trim $path "/") "/" }}{{ $acc := "/" }}
 {{- range $i, $s := $segs }}{{ if $s }}{{ $acc = printf "%s%s/" $acc $s }}
