@@ -264,9 +264,12 @@ details.src ol.txt { margin-top: 6px; }
 .pv.pdf figcaption { font-size: 13px; margin-top: 4px; }
 
 /* first-page thumbnail of a PDF */
+.pv.thumb > a:hover img { box-shadow: 4px 4px 0 #bdbdbd; }
 .pv.thumb img {
     display: block;
     width: min(300px, 70cqi);
+    height: auto;
+    background: #fff;
     border: 1px solid #555;
     box-shadow: 3px 3px 0 #cfcfcf;
 }
