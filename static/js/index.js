@@ -282,6 +282,15 @@ document.addEventListener('keydown', (ev) => {
   ev.preventDefault();
 });
 
+// ---------- the boat in the footer rides the waves again when clicked ----------
+$('address .choki')?.addEventListener('click', (ev) => {
+  const b = ev.currentTarget;
+  root.classList.remove('sail');   // the first-visit ride is over; from now on only .rock moves it
+  b.classList.remove('rock');
+  void b.offsetWidth;              // restart the animation even if it is still running
+  b.classList.add('rock');
+});
+
 // ---------- initial state ----------
 const q = location.search.match(/C=([NMS]);O=([AD])/);
 if (q) sortBy(q[1], q[2], { save: false });
