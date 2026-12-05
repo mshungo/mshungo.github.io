@@ -167,12 +167,39 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
 
 .preview .ph { margin-bottom: 10px; }
 
-.detail { display: none; max-width: 46em; }
-.detail.default { display: block; }
+.detail { display: none; flex-direction: column; max-width: 46em; }
+.detail.default { display: flex; }
 .preview:has(.detail:target) .detail.default { display: none; }
-.detail:target { display: block; }
+.detail:target { display: flex; }
 .js .detail, .js .detail.default, .js .detail:target { display: none; }
-.js .detail.active { display: block; }
+.js .detail.active { display: flex; }
+
+/* wide screens: the window always fits on the screen, title bar and bottom edge included;
+   a long post or a big picture scrolls inside the window, like a Finder window */
+@media (min-width: 721px) {
+    /* 150px: the site title and "Index of" above the listing, so it fits before the page is scrolled too */
+    .preview { display: flex; flex-direction: column; overflow: visible; max-height: calc(100dvh - 150px); }
+    .preview .ph { flex: none; }
+    .detail { min-height: 0; }
+    .detail .bar, .detail .strip { flex: none; }
+    .detail .view {
+        flex: 0 1 auto;
+        min-height: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+    /* System 7 scroll bar: grey dotted track, white box */
+    .detail .view::-webkit-scrollbar { width: 15px; height: 15px; }
+    .detail .view::-webkit-scrollbar-track {
+        background: repeating-conic-gradient(#9a9a9a 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+        border-left: 1px solid var(--ink);
+    }
+    .detail .view::-webkit-scrollbar-thumb { background: #fff; border: 1px solid var(--ink); }
+    .detail .view::-webkit-scrollbar-corner { background: #fff; }
+}
+@supports not selector(::-webkit-scrollbar) {
+    .detail .view { scrollbar-color: var(--ink) #e6e6e6; }
+}
 
 /* classic Mac (System 7 / 漢字Talk 7) window */
 .detail {
@@ -249,7 +276,7 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
 figure.photo { margin: 16px 0 18px; }
 .photos img, figure.photo img {
     max-width: 100%;
-    max-height: min(560px, 70dvh);   /* portrait shots stay inside the window */
+    max-height: min(560px, max(240px, calc(100dvh - 210px)));   /* a photo and its caption fit in the window at once */
     width: auto;
     height: auto;
     border: 1px solid var(--ink);
@@ -389,8 +416,10 @@ details.src ol.txt { margin-top: 6px; }
 }
 /* pictures sit in the middle of the window */
 .pv.thumb, .pv.cover { text-align: center; }
-.pv.thumb img { width: min(300px, 70cqi); }
-.pv.cover img { width: min(200px, 55cqi); }
+/* on a short screen they shrink so that the whole page / cover is seen without scrolling
+   (300px is what the title, citation and links below take; pages and covers are about 1 : 1.41) */
+.pv.thumb img { width: min(300px, 70cqi, max(150px, calc((100dvh - 300px) * .707))); }
+.pv.cover img { width: min(200px, 55cqi, max(120px, calc((100dvh - 300px) * .707))); }
 
 /* no picture: 漢字Talk 7 の「情報を見る」 */
 .info { font-size: 13px; line-height: 1.6; }
