@@ -1,7 +1,12 @@
 # 学会発表・講演
-# 典拠：researchmap エクスポート（2026-07-27）と「研究業績書_森田俊吾.xlsx」。
+# 典拠：researchmap エクスポート（2026-07-27）と「研究業績書_森田俊吾.xlsx」、researchmap API（2026-12-05）。
 # invited: true は招待講演・招待発表。
 
+- title: "Henri Meschonnic face au nombre «tel qu'il empêche de compter»"
+  date: "2026-06-22"
+  event: "Henri Meschonnic : la poétique à l’épreuve du monde"
+  place: ""
+  invited: true
 - title: "アンリ・J.-M.・ルヴェを読む"
   date: "2026-01-05"
   event: "フランス現代詩研究会"
@@ -27,10 +32,25 @@
   event: "フランス現代詩研究会"
   place: "オンライン"
   invited: false
+- title: "詩と魚の不思議な関係─『ヨナ書』からフランス現代詩へ"
+  date: "2024-11-03"
+  event: "奈良女子大学仏文学会"
+  place: ""
+  invited: false
 - title: "ギヨーム・アポリネール「信号弾」／「映画の前に」を読む"
   date: "2024-08-10"
   event: "フランス現代詩研究会"
   place: "オンライン"
+  invited: false
+- title: "フランス現代詩とリズム──自分が聞いているとは知らないものを聞くこと"
+  date: "2024-07-24"
+  event: "奈良女子大学文学部研究交流集会"
+  place: ""
+  invited: false
+- title: "Table ronde, États généraux: la traduction du poème"
+  date: "2024-06-19"
+  event: "Marché de la poésie de Paris"
+  place: ""
   invited: false
 - title: "ルネ・ギ・カドゥを読む"
   date: "2023-12-30"
@@ -83,6 +103,9 @@
   place: ""
   invited: false
   link: "/blog/guillevic/"
+  links:
+    - label: "KAKEN"
+      url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-21K19977/"
 - title: "玩具の贈与論──シャルル・ボードレール「貧者の玩具」を読みながら"
   date: "2022-04-10"
   event: "ポエティック研究会"
@@ -93,6 +116,9 @@
   event: "フランス抒情詩研究会"
   place: "神戸大学"
   invited: true
+  links:
+    - label: "KAKEN"
+      url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-21K19977/"
 - title: "文学作品における「私」～国語の文章読解と文学鑑賞の違いはどこにある？～"
   date: "2022-03-08"
   event: "第18回 東大院生・教職員によるミニレクチャプログラム（公開講義）"
@@ -103,6 +129,11 @@
   event: "第55回フランス現代詩研究会"
   place: "オンライン"
   invited: false
+  links:
+    - label: "研究会ページ"
+      url: "https://poetique.github.io/2021-07-29-frenaud/"
+    - label: "KAKEN"
+      url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-21K19977/"
 - title: "英詩のリズムからフランス詩のリズムへ：メショニックのG・M・ホプキンズ解釈をめぐって"
   date: "2021-05-22"
   event: "日本フランス語フランス文学会"
@@ -113,31 +144,55 @@
   event: "Henri Meschonnics Rhythmuskonzept in Übersetzung und Übersetzungsforschung"
   place: "Universität Hildesheim（ドイツ）"
   invited: false
+  links:
+    - label: "KAKEN"
+      url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18J11093/"
 - title: "Ressouvenir en avant ou projeter les prophéties dans le passé : la répétition impérative dans la poésie au XXe siècle"
   date: "2019-06-07"
   event: "Journée d'étude « La voix : un impératif ? Enjeux et expériences en théorie et pratique des littératures »"
   place: "Université Sorbonne Nouvelle - Paris 3（フランス）"
   invited: false
+  links:
+    - label: "プログラム（Fabula）"
+      url: "https://www.fabula.org/actualites/90919/la-voix-un-imperatif-enjeux-et-experiences-en-theorie-et-pratique-des-litteratures.html"
+    - label: "KAKEN"
+      url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18J11093/"
 - title: "フランス現代詩における脚韻：アラゴン、カスタン、メショニックの場合"
   date: "2018-10-26"
   event: "フランス現代詩研究会"
   place: ""
   invited: false
+  links:
+    - label: "研究会ページ"
+      url: "https://poetique.github.io/2018-10-26-rime/"
+    - label: "KAKEN"
+      url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18J11093/"
 - title: "Commémorer, rythmer : Tarabuste trente ans"
   date: "2018-03-09"
   event: "Les éditions Tarabuste, 30 ans et plus : la fabrique d'une poésie libre"
   place: "パリ（フランス）"
   invited: true
+  links:
+    - label: "プログラム（Fabula）"
+      url: "https://www.fabula.org/actualites/83620/colloque-les-editions-tarabuste-30-ans-et-plus-la-fabrique-d-une-poesie-libre.html"
+    - label: "KAKEN"
+      url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18J11093/"
 - title: "Survivance ou le symptôme du sujet-poème : autour d'Atlas ou le gai savoir inquiet de Georges Didi-Huberman"
   date: "2016-06-10"
   event: "Séminaire « Écritures de la modernité »"
   place: "パリ（フランス）"
   invited: true
+  links:
+    - label: "プログラム"
+      url: "https://redila.hypotheses.org/908"
 - title: "Henri Meschonnic, lecteur de Ronsard et de Nerval : une réflexion sur la notion de « discours » dans la poésie"
   date: "2016-05-11"
   event: "Le rythme aujourd'hui : pratiques et théories avec Meschonnic"
   place: "Université Sorbonne Nouvelle - Paris 3（フランス）"
   invited: true
+  links:
+    - label: "プログラム（Fabula）"
+      url: "https://www.fabula.org/actualites/73606/le-rythme-aujourd-hui-pratiques-et-theories-avec-l-oeuvre-d-henri-meschonnic.html"
 - title: "不安のリズムと詩的機能──アンリ・メショニックのリズム論における精神分析の位置付け"
   date: "2014-10-25"
   event: "日本フランス語フランス文学会"
@@ -148,21 +203,33 @@
   event: "叙述態研究会"
   place: ""
   invited: true
+  links:
+    - label: "研究会ページ"
+      url: "http://kimspo2006.blogspot.com/2014/09/blog-post.html"
 - title: "アンリ・メショニックにおける演劇性の概念──新たなる声としての「オラリテ」を翻訳するために"
   date: "2014-07-06"
   event: "第9回表象文化論学会（パネル発表）"
   place: "東京大学"
   invited: false
+  links:
+    - label: "プログラム（REPRE）"
+      url: "https://repre.org/repre/vol22/conference09/panel05/"
 - title: "アンリ・メショニック、L'obscur travaille (2012)"
   date: "2014-05-30"
   event: "UTCP 第1回フランス現代詩研究会"
   place: "東京大学"
   invited: true
+  links:
+    - label: "研究会ページ（UTCP）"
+      url: "https://utcp.c.u-tokyo.ac.jp/events/2014/05/groupe_detudes_sur_la_poesie_1/"
 - title: "« Et » dans la poésie d'Henri Meschonnic : une lecture de Et la terre coule"
   date: "2014-03-20"
   event: "Et : Journée doctorale franco-japonaise"
   place: "パリ（フランス）"
   invited: false
+  links:
+    - label: "報告（UTCP）"
+      url: "https://utcp.c.u-tokyo.ac.jp/blog/2014/04/journe/"
 - title: "アンリ・メショニックにおける「翻訳の言語学」批判とその射程"
   date: "2014-01-11"
   event: "シンポジウム「遭遇する詩学─リズム・翻訳・文化」"

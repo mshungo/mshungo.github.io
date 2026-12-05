@@ -1,6 +1,6 @@
 # 業績データ
-# 典拠：researchmap エクスポート（2026-07-27）と「研究業績書_森田俊吾.xlsx」。
-# pdf はstatic/pdf/works/ に置いたファイルへのパス。
+# 典拠：researchmap エクスポート（2026-07-27）と「研究業績書_森田俊吾.xlsx」、researchmap API（2026-12-05）。
+# pdf はstatic/pdf/works/ に置いたファイルへのパス。links は外部リンク（DOI・リポジトリ・CiNii・KAKEN 等）。
 
 papers:
   - title: "1960年代フランスにおけるG・M・ホプキンズ受容——『レフェメール』誌を中心に"
@@ -10,7 +10,13 @@ papers:
     pages: "94-111"
     lang: ja
     refereed: true
-    pdf: "/pdf/works/2025_hopkins_ephemere.pdf"
+    links:
+      - label: "DOI"
+        url: "https://doi.org/10.15083/0002013513"
+      - label: "PDF（UTokyo Repository）"
+        url: "https://repository.dl.itc.u-tokyo.ac.jp/record/2013513/files/GENGOTAI_1907.pdf"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1390585492990879360"
   - title: "ギョーム・アポリネール「信号弾」（Fusée-signal）の詩的技法について"
     date: "2025-03"
     journal: "奈良女子大学文学部研究教育年報"
@@ -18,7 +24,13 @@ papers:
     pages: "31-41"
     lang: ja
     refereed: true
-    pdf: "/pdf/works/2025_apollinaire_fusee-signal.pdf"
+    links:
+      - label: "リポジトリ"
+        url: "https://nara-wu.repo.nii.ac.jp/records/2006236"
+      - label: "PDF（奈良女子大学リポジトリ）"
+        url: "https://nara-wu.repo.nii.ac.jp/record/2006236/files/AA12015204V21pp31-41.pdf"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1050866882754834560"
   - title: "昼の脚韻と夜の脚韻：20世紀フランス詩におけるアラゴン=ブスケの脚韻論争をめぐって"
     date: "2024-03"
     journal: "奈良女子大学文学部研究教育年報"
@@ -26,6 +38,13 @@ papers:
     pages: "39-48"
     lang: ja
     refereed: true
+    links:
+      - label: "リポジトリ"
+        url: "https://nara-wu.repo.nii.ac.jp/records/2005697"
+      - label: "PDF（奈良女子大学リポジトリ）"
+        url: "https://nara-wu.repo.nii.ac.jp/record/2005697/files/AA12015204V20pp39-48.pdf"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1050019534939613824"
   - title: "L'invention du sprung rhythm dans la poésie française"
     date: "2022-03"
     journal: "フランス語フランス文学研究"
@@ -33,6 +52,15 @@ papers:
     pages: "3-17"
     lang: fr
     refereed: true
+    links:
+      - label: "DOI"
+        url: "https://doi.org/10.20634/ellf.120.0_3"
+      - label: "PDF（J-STAGE）"
+        url: "https://www.jstage.jst.go.jp/article/ellf/120/0/120_3/_pdf"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1390573242773577344"
+      - label: "KAKEN"
+        url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-21K19977/"
   - title: "La voix et le recommencement : Paul Éluard et Serge Ritman"
     date: "2019-10"
     journal: "Résonance générale : Cahiers pour la poétique"
@@ -40,6 +68,11 @@ papers:
     pages: "55-62"
     lang: fr
     refereed: false
+    links:
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1011975830665792385"
+      - label: "KAKEN"
+        url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18J11093/"
   - title: "J. Dewey, lecteur des poètes. De « La poésie et la philosophie » à L'art comme expérience"
     date: "2017-06"
     journal: "Triages"
@@ -54,6 +87,13 @@ papers:
     pages: "193-209"
     lang: ja
     refereed: true
+    links:
+      - label: "DOI"
+        url: "https://doi.org/10.15083/00016501"
+      - label: "PDF（UTokyo Repository）"
+        url: "https://repository.dl.itc.u-tokyo.ac.jp/record/16510/files/lis1312.pdf"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1390853649553435648"
   - title: "アンリ・メショニックにおける演劇性の概念——翻訳行為と言語内身体の上演作用の関係について"
     date: "2015"
     journal: "言語態"
@@ -61,6 +101,11 @@ papers:
     pages: "167-185"
     lang: ja
     refereed: true
+    links:
+      - label: "DOI"
+        url: "https://doi.org/10.15083/0002004082"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1390855511124924672"
   - title: "翻訳の言語学に抗するために——アンリ・メショニック「翻訳の言語学から翻訳の詩学へ」における批判とその射程"
     date: "2014"
     journal: "言語態研究の現在"
@@ -73,6 +118,9 @@ theses:
   - title: "Henri Meschonnic, lecteur : la poétique de l'écoute dans ses critiques littéraires de 1957 à 2009"
     date: "2020-12"
     institution: "Université Sorbonne Nouvelle - Paris 3（博士論文）"
+    links:
+      - label: "本文（HAL）"
+        url: "https://tel.archives-ouvertes.fr/tel-03425450/document"
   - title: "アンリ・メショニックの「詩学」を解体する——翻訳論における三つの観点について"
     date: "2013"
     institution: "東京大学大学院総合文化研究科言語情報科学専攻（修士論文）"
@@ -92,6 +140,11 @@ books:
     publisher: "水声社"
     pages: ""
     lang: ja
+    links:
+      - label: "CiNii Books"
+        url: "https://ci.nii.ac.jp/ncid/BD13150544"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1971431580125321999"
   - title: "抒情の変容：フランス近現代詩の展望"
     chapter: "フランス現代詩における抒情詩と叙事詩の交叉点——ジャン・フォランの詩をめぐって"
     role: "分担執筆"
@@ -99,6 +152,13 @@ books:
     publisher: "幻戯書房"
     pages: ""
     lang: ja
+    links:
+      - label: "CiNii Books"
+        url: "https://ci.nii.ac.jp/ncid/BD07052201"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1971712334784403896"
+      - label: "KAKEN"
+        url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-21K19977/"
   - title: "戦後フランスの前衛たち"
     chapter: ""
     role: "共訳"
@@ -106,6 +166,9 @@ books:
     publisher: "水声社"
     pages: "253-280, 309-324"
     lang: ja
+    links:
+      - label: "CiNii Books"
+        url: "https://ci.nii.ac.jp/ncid/BD05158008"
   - title: "ロラン・バルト『バルザックの「サラジーヌ」について：セミナーのための未刊のノート』"
     chapter: ""
     role: "共訳"
@@ -113,6 +176,11 @@ books:
     publisher: "水声社"
     pages: "74-120, 354-367"
     lang: ja
+    links:
+      - label: "CiNii Books"
+        url: "https://ci.nii.ac.jp/ncid/BD00441056"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1970867909850832037"
   - title: "Henri Meschonnic et langues étrangères. La créativité et l'intempestivité dans la traduction"
     chapter: "Zum Rhythmuskonzept von Henri Meschonnic in Sprache und Translation"
     role: "分担執筆"
@@ -120,6 +188,11 @@ books:
     publisher: "Universitätsverlag Hildesheim（ドイツ）"
     pages: "233-245"
     lang: fr
+    links:
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1011975830665792384"
+      - label: "KAKEN"
+        url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18J11093/"
   - title: "Les Éditions Tarabuste, une fabrique de la poésie libre"
     chapter: "Commémorer, rythmer : pour une « petite » commémoration ou sur « d'étranges liens » avec Philippe Soupault"
     role: "分担執筆"
@@ -127,6 +200,11 @@ books:
     publisher: "Tarabuste（フランス）"
     pages: "81-91"
     lang: fr
+    links:
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1011975830665792256"
+      - label: "KAKEN"
+        url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18J11093/"
 
 others:
   - title: "Bernard Grasset « Douze haïkus »（訳詩）"
@@ -137,14 +215,28 @@ others:
     date: "2025"
     venue: "Mon Nara フランス・アラカルト"
     pages: "10月号"
+  - title: "異質な言語との出会いの場──1960年代フランスにおけるG.M.ホプキンズ受容…『レフェメール』報告"
+    date: "2024-03"
+    venue: "Cahier（日本フランス語フランス文学会会報）"
+    pages: "33号, pp. 4-5"
   - title: "言語態研究交流会に参加して（報告）"
     date: "2024-03"
     venue: "言語態研究会会報"
     pages: "2号, pp. 5-6"
+    links:
+      - label: "本文（UTokyo Repository）"
+        url: "https://repository.dl.itc.u-tokyo.ac.jp/records/2008436"
   - title: "『ムッシュー・アンチピリンの宣言―ダダ宣言集』を読む（コメンテーター）"
     date: "2023-11"
     venue: "第5回「終わらない読書会─22世紀の人文学に向けて」"
     pages: ""
+  - title: "書評「バルザックの『サラジーヌ』について セミナーのための未刊のノート」"
+    date: "2023-06"
+    venue: "REPRE"
+    pages: "48号"
+    links:
+      - label: "本文（REPRE）"
+        url: "https://www.repre.org/repre/vol48/books/translation/48-3-7/"
   - title: "日めくりカレンダーのように愉しむ詩（お気に入りのフランス語の本）"
     date: "2022-02"
     venue: "ふらんす"
@@ -161,18 +253,38 @@ others:
     date: "2020"
     venue: "Revue A"
     pages: "n° 9, pp. 90-93"
+    links:
+      - label: "Revue A"
+        url: "http://revue-a.fr/"
   - title: "L'Orient en double : Adonis vu par Henri Meschonnic"
     date: "2019-04"
     venue: "Henri Meschonnic : actualités et recherches, relations et résonances"
     pages: ""
+    links:
+      - label: "本文"
+        url: "https://mescho.hypotheses.org/625"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1011975830665792257"
+      - label: "KAKEN"
+        url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18J11093/"
   - title: "La pensée déductive et le sujet du poème : l'essai comme système"
     date: "2018-12"
     venue: "Henri Meschonnic : actualités et recherches, relations et résonances"
     pages: ""
+    links:
+      - label: "本文"
+        url: "https://mescho.hypotheses.org/504"
+      - label: "CiNii"
+        url: "https://cir.nii.ac.jp/crid/1010848250555753473"
+      - label: "KAKEN"
+        url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-18J11093/"
   - title: "La parabole comme « shifter » chez Meschonnic : essai de comparaison avec Barthes, Krauss et Agamben"
     date: "2017-10"
     venue: "Henri Meschonnic : actualités et recherches, relations et résonances"
     pages: ""
+    links:
+      - label: "本文"
+        url: "https://mescho.hypotheses.org/235"
   - title: "Écouter ce qui reste de la voix-poème : note sur Voix et relation de S. Martin (Marie Delarbre, 2017)"
     date: "2017-10"
     venue: "Henri Meschonnic : actualités et recherches, relations et résonances"
@@ -181,22 +293,37 @@ others:
     date: "2017-03"
     venue: "Henri Meschonnic : actualités et recherches, relations et résonances"
     pages: ""
+    links:
+      - label: "本文"
+        url: "https://mescho.hypotheses.org/280"
   - title: "Meschonnic, lecteur de Nerval"
     date: "2016-09"
     venue: "Henri Meschonnic : actualités et recherches, relations et résonances"
     pages: ""
+    links:
+      - label: "本文"
+        url: "https://mescho.hypotheses.org/233"
   - title: "もう一つの「シュルレアリスム」：イヴァン・ゴルのシュルレアリスム宣言について（研究ノート）"
     date: "2016-06"
     venue: "フランス現代詩研究会 研究ノート"
     pages: "1号"
+    links:
+      - label: "本文"
+        url: "https://poetique.github.io/2016-06-17-goll/"
   - title: "De l'expérience au « Dire » : Meschonnic et Dewey"
     date: "2016-03"
     venue: "Henri Meschonnic : actualités et recherches, relations et résonances"
     pages: ""
+    links:
+      - label: "本文"
+        url: "https://mescho.hypotheses.org/111"
   - title: "【報告】Journées doctorales franco-japonaises « Et »"
     date: "2014-04"
     venue: "UTCP"
     pages: ""
+    links:
+      - label: "本文（UTCP）"
+        url: "https://utcp.c.u-tokyo.ac.jp/blog/2014/04/journe/"
   - title: "遭遇する詩学"
     date: "2014"
     venue: "言語態研究の現在"
