@@ -58,6 +58,8 @@ function show(id, { animate = false } = {}) {
     d.classList.add('active');
     $(`tr[data-id="${CSS.escape(id)}"]`, tbody)?.classList.add('sel');
     pane.scrollTop = 0;
+    const view = $('.view', d);
+    if (view) view.scrollTop = 0;   // wide screens scroll inside the window
   };
   animate ? transition(apply) : apply();
 }
@@ -260,6 +262,17 @@ document.addEventListener('keydown', (ev) => {
   if (root.classList.contains('sheet')) {        // a full-screen window is open
     if (ev.key === 'Escape' || ev.key === 'ArrowLeft' || ev.key === 'Backspace') { closeSheet(); ev.preventDefault(); }
     return;
+  }
+
+  // Space / Shift+Space / PageDown / PageUp: read on in the open window (wide screens scroll inside it)
+  if ((ev.key === ' ' || ev.key === 'PageDown' || ev.key === 'PageUp') && !narrow.matches) {
+    const v = pane && $('.detail.active .view', pane);
+    if (v && v.scrollHeight > v.clientHeight + 1) {
+      const up = ev.key === 'PageUp' || (ev.key === ' ' && ev.shiftKey);
+      v.scrollBy({ top: (up ? -1 : 1) * v.clientHeight * 0.85, behavior: 'smooth' });
+      ev.preventDefault();
+      return;
+    }
   }
 
   const rows = rowsNow();
