@@ -173,6 +173,7 @@
   event: "Les éditions Tarabuste, 30 ans et plus : la fabrique d'une poésie libre"
   place: "パリ（フランス）"
   invited: true
+  cover: "/img/cover/tarabuste-colloque.webp"   # 本人提供のポスター（2018年3月9-10日、Sorbonne Nouvelle）
   links:
     - label: "プログラム（Fabula）"
       url: "https://www.fabula.org/actualites/83620/colloque-les-editions-tarabuste-30-ans-et-plus-la-fabrique-d-une-poesie-libre.html"
