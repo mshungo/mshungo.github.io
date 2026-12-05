@@ -274,6 +274,20 @@ ol.txt li a { overflow-wrap: anywhere; }
 .txt.prose .who span { font-weight: var(--w); color: var(--mute); margin-left: 1ch; }
 .txt.prose .t { color: var(--mute); }
 
+/* contact.txt: System 7 push buttons */
+.mail button {
+    font: var(--w) 13px/1 var(--font);
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 5px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+.mail button:active { background: var(--ink); color: #fff; }
+.mail button.copy { font-size: 12px; padding: 2px 8px; }
+.mail:has(a) + .ja { display: none; }   /* the "press the button" hint goes once the address is shown */
+
 /* bilingual: English first, the Japanese version right after it in grey */
 .ja { color: var(--mute); }
 .v .ja, h2 .ja { display: block; }
@@ -315,6 +329,8 @@ details.src ol.txt { margin-top: 6px; }
     border: 1px solid var(--ink);
     box-shadow: 2px 2px 0 var(--ink);
 }
+/* pictures sit in the middle of the window */
+.pv.thumb, .pv.cover { text-align: center; }
 .pv.thumb img { width: min(300px, 70cqi); }
 .pv.cover img { width: min(200px, 55cqi); }
 
@@ -380,6 +396,7 @@ details.src ol.txt { margin-top: 6px; }
 .pv.pdf .pdf-page { display: none; }
 @media (hover: none) and (pointer: coarse) {
     .pv.pdf:has(.pdf-page) iframe { display: none; }
+    .pv.pdf:has(.pdf-page) { text-align: center; }
     .pv.pdf .pdf-page { display: inline-block; }
     .pv.pdf .pdf-page img {
         display: block;
