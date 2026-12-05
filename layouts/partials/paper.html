@@ -1,1 +1,1 @@
-{{ .title }}，『{{ .journal }}』{{ with .issue }}{{ . }}{{ end }}{{ with .pages }}，pp. {{ . }}{{ end }}，{{ replace .date "-" "." }}{{ if .refereed }}（査読あり）{{ end }}{{ with .pdf }} <a class="pdf" href="{{ . | relURL }}">[PDF]</a>{{ end }}
+{{ .title }}，『{{ .journal }}』{{ with .issue }}{{ . }}{{ end }}{{ with .pages }}，pp. {{ . }}{{ end }}，{{ replace .date "-" "." }}{{ if .refereed }}（査読あり）{{ end }}{{ partial "links.html" . }}

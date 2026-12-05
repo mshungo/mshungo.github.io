@@ -1,0 +1,10 @@
+<ul class="list-unstyled">
+    {{ range . }}
+    <li>
+        <h2 class="meta-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <div class="meta-date">
+            <time>{{ .Date.Format "2006/01/02" }}</time>
+        </div>
+    </li>
+    {{ end }}
+</ul>
