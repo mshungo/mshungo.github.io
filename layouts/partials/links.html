@@ -1,0 +1,2 @@
+{{- with .pdf }} <a class="pdf" href="{{ . | relURL }}">[PDF]</a>{{ end -}}
+{{- range .links }} <a class="link" href="{{ .url | relURL }}">[{{ .label }}]</a>{{ end -}}
