@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- $rows := slice }}
+{{- range slice "papers" "books" "others" "talks" "grants" "theses" }}
+{{- $k := . }}
+{{- with site.GetPage (printf "/publications/%s" $k) }}
+{{- $items := partial "pubitems.html" $k }}
+{{- $latest := "" }}{{ with index $items 0 }}{{ $latest = .date | default "" }}{{ end }}
+{{- $rows = $rows | append (dict "kind" "dir" "name" .Title "href" .RelPermalink "update" (cond (ne $latest "") ($latest | partial "fmtdate.html") "") "date" $latest "size" "-") }}
+{{- end }}
+{{- end }}
+{{- $readme := `<ol class="txt">
+<li><span class="t"></span><span class="v">Publications, talks and grants.<span class="ja" lang="ja">業績の一覧です。</span></span></li>
+<li><span class="t"></span><span class="v">Open a folder: each item is a file.<span class="ja" lang="ja">フォルダを開くと、項目がファイルとして並びます。</span></span></li>
+<li><span class="t"></span><span class="v">Select a file to see its PDF, cover or record here.<span class="ja" lang="ja">項目を押すと、ここに PDF・書影・書誌が出ます。</span></span></li>
+<li><span class="t"></span></li>
+<li><span class="t">Size</span>number of pages (p)</li>
+<li><span class="t">see also</span><a href="https://researchmap.jp/mshungo">researchmap.jp/mshungo</a></li>
+</ol>` }}
+{{- $rows = $rows | append (dict "kind" "file" "name" "README.txt" "id" "readme" "update" (site.Data.profile.updated | partial "fmtdate.html") "date" site.Data.profile.updated "size" (partial "bytes.html" (len $readme)) "sizeval" (len $readme) "detail" ($readme | safeHTML)) }}
+{{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" "readme") }}
+{{ end }}

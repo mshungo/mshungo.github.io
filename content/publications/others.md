@@ -1,0 +1,4 @@
+---
+title: "others"
+pubkind: "others"
+---

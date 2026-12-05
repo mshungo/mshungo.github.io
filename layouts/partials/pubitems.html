@@ -1,0 +1,7 @@
+{{- /* returns slice of items for kind */ -}}
+{{- $k := . -}}
+{{- $items := slice -}}
+{{- if eq $k "talks" -}}{{ $items = site.Data.talks }}
+{{- else if eq $k "grants" -}}{{ $items = site.Data.grants }}
+{{- else -}}{{ $items = index site.Data.publications $k }}{{- end -}}
+{{- return $items -}}

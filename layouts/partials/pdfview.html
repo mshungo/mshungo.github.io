@@ -1,0 +1,12 @@
+{{- /* self-hosted PDF: dict "pdf" (path under static) "title"
+       desktop: read it in place (iframe). touch screens can't show PDFs inline,
+       so they get the first page (static/img/pdf/<name>.webp) that opens the PDF. */ -}}
+{{- $pdf := .pdf | relURL -}}
+{{- $img := printf "/img/pdf/%s.webp" (path.BaseName .pdf) -}}
+<figure class="pv pdf">
+<iframe src="{{ $pdf }}#view=FitH&amp;toolbar=0&amp;navpanes=0" loading="lazy" title="{{ .title }}"></iframe>
+{{- if fileExists (printf "static%s" $img) }}
+<a class="pdf-page" href="{{ $pdf }}" target="_blank" rel="noopener"><img src="{{ $img | relURL }}" alt="{{ .title }} (PDF, page 1)" loading="lazy" decoding="async"></a>
+{{- end }}
+<figcaption><a href="{{ $pdf }}" target="_blank" rel="noopener">Open PDF</a></figcaption>
+</figure>

@@ -1,0 +1,4 @@
+---
+title: "books"
+pubkind: "books"
+---

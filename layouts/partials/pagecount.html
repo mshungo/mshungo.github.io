@@ -1,0 +1,13 @@
+{{- /* "94-111" / "74-120, 354-367" -> number of pages; 0 if unknown */ -}}
+{{- $n := 0 -}}
+{{- $s := replace (replace (replace (. | default "") "–" "-") "—" "-") " " "" -}}
+{{- range split $s "," -}}
+  {{- $ab := split . "-" -}}
+  {{- if eq (len $ab) 2 -}}
+    {{- $a := index $ab 0 -}}{{- $b := index $ab 1 -}}
+    {{- if and (findRE `^[1-9][0-9]*$` $a) (findRE `^[1-9][0-9]*$` $b) -}}
+      {{- $n = add $n (add (sub (int $b) (int $a)) 1) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $n -}}

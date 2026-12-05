@@ -1,0 +1,9 @@
+{{- $k := .kind -}}{{- with .it -}}
+{{- if eq $k "papers" -}}{{ .title }}，『{{ .journal }}』{{ with .issue }}{{ . }}{{ end }}{{ with .pages }}，pp. {{ . }}{{ end }}，{{ replace .date "-" "." }}{{ if .refereed }}（査読あり）{{ end }}
+{{- else if eq $k "books" -}}{{ with .chapter }}{{ . }}，{{ end }}{{ if hasPrefix .title "ロラン・バルト" }}{{ .title }}{{ else }}『{{ .title }}』{{ end }}，{{ .publisher }}，{{ replace .date "-" "." }}{{ with .pages }}，pp. {{ . }}{{ end }}（{{ .role }}）
+{{- else if eq $k "others" -}}{{ .title }}，{{ .venue }}{{ with .pages }}，{{ . }}{{ end }}，{{ replace .date "-" "." }}
+{{- else if eq $k "talks" -}}{{ .title }}，{{ .event }}{{ with .place }}，{{ . }}{{ end }}，{{ replace .date "-" "." }}{{ if .invited }}（招待）{{ end }}
+{{- else if eq $k "grants" -}}{{ .program }}{{ with .title }}「{{ . }}」{{ end }}（{{ .role }}，{{ .period }}{{ with .number }}，課題番号 {{ . }}{{ end }}）
+{{- else if eq $k "theses" -}}{{ .title }}，{{ .institution }}，{{ replace .date "-" "." }}
+{{- end -}}
+{{- end -}}

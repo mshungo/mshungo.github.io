@@ -103,6 +103,7 @@
   place: ""
   invited: false
   link: "/blog/guillevic/"
+  pdf: "/pdf/guillevic.pdf"
   links:
     - label: "KAKEN"
       url: "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-21K19977/"

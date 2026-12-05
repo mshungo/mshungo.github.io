@@ -1,2 +1,10 @@
-{{- with .pdf }} <a class="pdf" href="{{ . | relURL }}">[PDF]</a>{{ end -}}
-{{- range .links }} <a class="link" href="{{ .url | relURL }}">[{{ .label }}]</a>{{ end -}}
+{{- $n := add (len (.links | default slice)) (cond (ne (.pdf | default "") "") 1 0) | add (cond (ne (.link | default "") "") 1 0) -}}
+{{- if gt $n 0 -}}
+<details class="src"><summary>sources ({{ $n }})</summary>
+<ol class="txt">
+{{- with .pdf }}<li><span class="t">PDF</span><a href="{{ . | relURL }}">{{ . }}</a></li>{{ end -}}
+{{- with .link }}<li><span class="t">file</span><a href="{{ . | relURL }}">{{ . }}</a></li>{{ end -}}
+{{- range .links }}<li><span class="t">{{ .label }}</span><a href="{{ .url | relURL }}">{{ replaceRE `^https?://` "" .url }}</a></li>{{ end -}}
+</ol>
+</details>
+{{- end -}}

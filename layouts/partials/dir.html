@@ -1,0 +1,39 @@
+{{- /*
+  dict:
+    parent  : href of the parent directory ("" for none)
+    rows    : slice of dict kind(dir|file) name href|id update date(ISO, for sorting)
+              size sizeval(number, for sorting) [file type detail]
+    default : id of the file shown first in the preview
+*/ -}}
+<div class="ftp"{{ if .open }} data-open{{ end }}>
+<table class="listing">
+<thead>
+<tr><th class="ic"><span class="i blank"></span></th><th data-sort="N"><a href="?C=N;O=A">Name</a></th><th data-sort="M"><a href="?C=M;O=A">Update</a></th><th class="size" data-sort="S"><a href="?C=S;O=D">Size</a></th></tr>
+<tr class="rule"><td colspan="4"><hr></td></tr>
+</thead>
+<tbody>
+{{- with .parent }}
+<tr class="parent"><td class="ic"><span class="i back"></span></td><td class="name"><a href="{{ . }}" rel="up">Parent Directory</a></td><td class="date"></td><td class="size">-</td></tr>
+{{- end }}
+{{- range .rows }}
+<tr class="{{ .kind }}" data-name="{{ .name }}" data-date="{{ .date }}" data-size="{{ .sizeval | default 0 }}"{{ if eq .kind "file" }} data-id="{{ .id }}"{{ end }}>
+<td class="ic"><span class="i {{ .kind }}"></span></td>
+<td class="name">{{ if eq .kind "dir" }}<a href="{{ .href }}">{{ .name }}/</a>{{ else }}<a href="#{{ .id }}" title="{{ .name }}">{{ .name }}</a>{{ end }}</td>
+<td class="date">{{ .update }}</td>
+<td class="size">{{ .size }}</td>
+</tr>
+{{- end }}
+</tbody>
+</table>
+<div class="preview" aria-live="polite">
+<div class="ph">Preview</div>
+{{- $def := .default }}
+{{- range .rows }}{{ if eq .kind "file" }}
+<section class="detail{{ if eq .id $def }} default{{ end }}" id="{{ .id }}">
+<header class="bar"><button class="close" type="button" aria-label="Close"></button><span class="fn">{{ .file | default .name }}</span></header>
+<div class="strip"><span class="ty">{{ .type | default "text/plain" }}</span><span class="sz">{{ with .size }}{{ if ne . "-" }}{{ . }}{{ end }}{{ end }}</span><button class="up" type="button">Back to index</button></div>
+<div class="view">{{ .detail }}</div>
+</section>
+{{- end }}{{ end }}
+</div>
+</div>
