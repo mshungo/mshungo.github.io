@@ -1,0 +1,36 @@
+{{ define "main" }}
+<section class="profile">
+  {{ .Content }}
+</section>
+
+<section>
+  <h2>最近の発表</h2>
+  <ul class="works">
+    {{ range first 5 site.Data.talks }}
+    <li>{{ partial "talk.html" . }}</li>
+    {{ end }}
+  </ul>
+  <p><a href="{{ "/publications/#talks" | relURL }}">発表一覧へ</a></p>
+</section>
+
+<section>
+  <h2>最近の論文・著作</h2>
+  <ul class="works">
+    {{ range first 3 site.Data.publications.papers }}
+    <li>{{ partial "paper.html" . }}</li>
+    {{ end }}
+  </ul>
+  <p><a href="{{ "/publications/" | relURL }}">業績一覧へ</a></p>
+</section>
+
+{{ with where site.RegularPages "Section" "blog" }}
+<section>
+  <h2>ブログ</h2>
+  <ul>
+    {{ range first 5 . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>（{{ .Date.Format "2006.01.02" }}）</li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+{{ end }}
