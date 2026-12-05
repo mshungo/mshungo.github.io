@@ -1,1 +1,1 @@
-{{ .title }}，{{ .event }}{{ with .place }}，{{ . }}{{ end }}，{{ replace .date "-" "." }}{{ if .invited }}（招待）{{ end }}{{ with .link }} <a href="{{ . | relURL }}">[資料]</a>{{ end }}
+{{ .title }}，{{ .event }}{{ with .place }}，{{ . }}{{ end }}，{{ replace .date "-" "." }}{{ if .invited }}（招待）{{ end }}{{ with .link }} <a href="{{ . | relURL }}">[資料]</a>{{ end }}{{ partial "links.html" . }}
