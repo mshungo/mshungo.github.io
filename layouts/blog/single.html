@@ -1,5 +1,5 @@
 {{ define "main" }}
 {{- $rows := slice }}
 {{- range .CurrentSection.Pages }}{{ $rows = $rows | append (partial "postrow.html" .) }}{{ end }}
-{{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" .File.ContentBaseName) }}
+{{ partial "dir.html" (dict "parent" ("/" | relURL) "rows" $rows "default" .File.ContentBaseName "open" true) }}
 {{ end }}

@@ -37,7 +37,7 @@ for (const d of pane ? $$('.detail', pane) : []) {
   d.removeAttribute('id');
 }
 
-function show(id, { scroll = false, animate = false } = {}) {
+function show(id, { animate = false } = {}) {
   if (!pane) return;
   let d = id ? details.get(id) : null;
   if (!d) {
@@ -53,31 +53,72 @@ function show(id, { scroll = false, animate = false } = {}) {
     pane.scrollTop = 0;
   };
   animate ? transition(apply) : apply();
-  if (scroll && narrow.matches) d?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
 }
 
-const setHash = (id) =>
-  history.replaceState(history.state, '', `${location.pathname}${location.search}${id ? '#' + id : ''}`);
+const urlFor = (id) => `${location.pathname}${location.search}${id ? '#' + id : ''}`;
+const setHash = (id) => history.replaceState(history.state, '', urlFor(id));
 
-function select(id, opts) {
-  setHash(id);
-  show(id, opts);
+// ---------- narrow screens: a tapped file opens as a full-screen window ----------
+// Opening pushes a history entry, so the phone's Back button closes the window.
+const root = document.documentElement;
+let pushed = false;
+
+function backToRow() {
+  const row = $('tr.sel', tbody);
+  row?.scrollIntoView({ block: 'nearest' });
+  $('td.name a', row)?.focus({ preventScroll: true });
 }
+
+function closeSheet() {
+  if (!root.classList.contains('sheet')) return;
+  root.classList.remove('sheet');
+  backToRow();
+  if (pushed) { pushed = false; history.back(); }
+  else setHash('');
+}
+
+function openFile(id, { animate = true } = {}) {
+  if (narrow.matches && pane) {
+    if (root.classList.contains('sheet')) history.replaceState({ sheet: true }, '', urlFor(id));
+    else { history.pushState({ sheet: true }, '', urlFor(id)); pushed = true; }
+    show(id);
+    root.classList.add('sheet');
+    $('.detail.active .close', pane)?.focus({ preventScroll: true });
+  } else {
+    setHash(id);
+    show(id, { animate });
+  }
+}
+
+addEventListener('popstate', (ev) => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (ev.state?.sheet && narrow.matches && details.has(id)) {
+    pushed = true;
+    show(id);
+    root.classList.add('sheet');
+  } else if (root.classList.contains('sheet')) {
+    pushed = false;
+    root.classList.remove('sheet');
+    if (id) show(id);            // back to the bare list: keep the row you opened highlighted
+    backToRow();
+  }
+});
+
+narrow.addEventListener('change', (e) => { if (!e.matches) root.classList.remove('sheet'); });
 
 tbody?.addEventListener('click', (ev) => {
   const row = ev.target.closest('tr[data-id]');
   if (!row || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
   ev.preventDefault();
   $('td.name a', row).focus({ preventScroll: true });
-  select(row.dataset.id, { scroll: true, animate: true });
+  openFile(row.dataset.id);
 });
 
-// "↑ Index" button on narrow screens: back to the selected row
+// close box / 「一覧へ戻る」
 pane?.addEventListener('click', (ev) => {
-  if (!ev.target.closest('button.up')) return;
-  const row = $('tr.sel', tbody) ?? $('tr', tbody);
-  row?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
-  $('td.name a', row)?.focus({ preventScroll: true });
+  if (!ev.target.closest('button.close, button.up')) return;
+  if (root.classList.contains('sheet')) closeSheet();
+  else { setHash(''); show('', { animate: true }); backToRow(); }
 });
 
 // ---------- Apache-style sorting: ?C=N|M|S;O=A|D ----------
@@ -126,7 +167,7 @@ function focusRow(row) {
   const a = $('td.name a', row);
   a.focus({ preventScroll: true });
   row.scrollIntoView({ block: 'nearest' });
-  if (row.dataset.id) select(row.dataset.id, { animate: false });
+  if (row.dataset.id && !narrow.matches) { setHash(row.dataset.id); show(row.dataset.id); }
 }
 
 function goParent() {
@@ -140,6 +181,10 @@ document.addEventListener('keydown', (ev) => {
   const help = $('#keys');
   if (ev.key === '?') { help?.togglePopover(); ev.preventDefault(); return; }
   if (help?.matches(':popover-open')) return;   // Esc closes it natively
+  if (root.classList.contains('sheet')) {        // a full-screen window is open
+    if (ev.key === 'Escape' || ev.key === 'ArrowLeft' || ev.key === 'Backspace') { closeSheet(); ev.preventDefault(); }
+    return;
+  }
 
   const rows = rowsNow();
   if (!rows.length) return;
@@ -157,7 +202,7 @@ document.addEventListener('keydown', (ev) => {
       focusRow(rows.at(-1)); break;
     case 'ArrowRight': case 'l':
       if (!cur) { focusRow(rows[0]); break; }
-      if (cur.dataset.id) show(cur.dataset.id, { scroll: true });
+      if (cur.dataset.id) openFile(cur.dataset.id);
       else location.href = $('td.name a', cur).href;
       break;
     case 'ArrowLeft': case 'h': case 'Backspace':
@@ -173,7 +218,11 @@ document.addEventListener('keydown', (ev) => {
 // ---------- initial state ----------
 const q = location.search.match(/C=([NMS]);O=([AD])/);
 if (q) sortBy(q[1], q[2], { save: false });
-show(decodeURIComponent(location.hash.slice(1)));
+const firstId = decodeURIComponent(location.hash.slice(1));
+show(firstId);
+// a shared link to one file opens it straight away on a phone (no history entry: Back leaves the page as usual)
+// (a post's own permalink page, marked data-open, does the same)
+if (narrow.matches && (details.has(firstId) || $('.ftp[data-open]'))) root.classList.add('sheet');
 // undo a jump to #id that happened before this script ran
 if (location.hash && details.size && !narrow.matches) {
   requestAnimationFrame(() => {
@@ -182,7 +231,10 @@ if (location.hash && details.size && !narrow.matches) {
     $('tr.sel', tbody)?.scrollIntoView({ block: 'nearest' });
   });
 }
-addEventListener('hashchange', () => show(decodeURIComponent(location.hash.slice(1)), { animate: true }));
+addEventListener('hashchange', () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id || !narrow.matches) show(id, { animate: true });
+});
 
 // coming back up from a sub-folder or a post: mark the row you came from
 whenVisible(() => {

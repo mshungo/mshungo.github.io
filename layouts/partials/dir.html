@@ -5,7 +5,7 @@
               size sizeval(number, for sorting) [file type detail]
     default : id of the file shown first in the preview
 */ -}}
-<div class="ftp">
+<div class="ftp"{{ if .open }} data-open{{ end }}>
 <table class="listing">
 <thead>
 <tr><th class="ic"><span class="i blank"></span></th><th data-sort="N"><a href="?C=N;O=A">Name</a></th><th data-sort="M"><a href="?C=M;O=A">Update</a></th><th class="size" data-sort="S"><a href="?C=S;O=D">Size</a></th></tr>
@@ -30,8 +30,8 @@
 {{- $def := .default }}
 {{- range .rows }}{{ if eq .kind "file" }}
 <section class="detail{{ if eq .id $def }} default{{ end }}" id="{{ .id }}">
-<header class="bar"><span class="close" aria-hidden="true"></span><span class="fn">{{ .file | default .name }}</span></header>
-<div class="strip"><span class="ty">{{ .type | default "text/plain" }}</span><span class="sz">{{ with .size }}{{ if ne . "-" }}{{ . }}{{ end }}{{ end }}</span><button class="up" type="button" aria-label="一覧へ戻る">↑ Index</button></div>
+<header class="bar"><button class="close" type="button" aria-label="閉じる"></button><span class="fn">{{ .file | default .name }}</span></header>
+<div class="strip"><span class="ty">{{ .type | default "text/plain" }}</span><span class="sz">{{ with .size }}{{ if ne . "-" }}{{ . }}{{ end }}{{ end }}</span><button class="up" type="button">一覧へ戻る</button></div>
 <div class="view">{{ .detail }}</div>
 </section>
 {{- end }}{{ end }}

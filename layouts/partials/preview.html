@@ -14,10 +14,7 @@
 {{- $cite := partial "cite.html" (dict "kind" $k "it" $it) -}}
 
 {{- if $it.pdf -}}
-<figure class="pv pdf">
-<iframe src="{{ $it.pdf | relURL }}#view=FitH&amp;toolbar=0&amp;navpanes=0" loading="lazy" title="{{ $title }}"></iframe>
-<figcaption><a href="{{ $it.pdf | relURL }}" target="_blank" rel="noopener">PDF を別窓で開く</a></figcaption>
-</figure>
+{{ partial "pdfview.html" (dict "pdf" $it.pdf "title" $title) }}
 <h2>{{ $title }}</h2>
 <p class="cite">{{ $cite }}</p>
 
