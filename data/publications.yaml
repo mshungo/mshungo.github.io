@@ -1,6 +1,6 @@
 # 業績データ
 # 典拠：researchmap エクスポート（2026-07-27）と「研究業績書_森田俊吾.xlsx」、researchmap API（2026-12-05）。
-# thumb は公式公開PDFの1ページ目の画像（static/img/pdf/）。pdf はstatic/pdf/works/ に置いたファイルへのパス。links は外部リンク（DOI・リポジトリ・CiNii・KAKEN 等）。
+# thumb は公式公開PDFの1ページ目の画像（static/img/pdf/）。pdf はstatic/pdf/works/ に置いたファイルへのパス。cover は版元などの書影URL、isbn は Google Books の書影（cover がないとき）。links は外部リンク（DOI・リポジトリ・CiNii・KAKEN 等）。
 
 papers:
   - title: "1960年代フランスにおけるG・M・ホプキンズ受容——『レフェメール』誌を中心に"
@@ -68,6 +68,7 @@ papers:
   - title: "La voix et le recommencement : Paul Éluard et Serge Ritman"
     date: "2019-10"
     journal: "Résonance générale : Cahiers pour la poétique"
+    cover: "https://www.latelierdugrandtetras.fr/couvs/56bb589baaf08b12033345f5ea767f33.jpg"   # 版元（L'Atelier du Grand Tétras）の書影
     issue: "n° 10"
     pages: "55-62"
     lang: fr
@@ -137,6 +138,7 @@ books:
     role: "分担執筆"
     date: "2025-11"
     publisher: "Mercado de Letras（ブラジル）"
+    cover: "https://mercado-de-letras.com.br/wp-content/uploads/2026/01/capa-ritmo-voz-discurso-enunciacao.jpg"   # 版元の書影
     pages: "57-74"
     lang: fr
   - title: "詩人の場所、星々の時間：関西マラルメ研究会二十周年記念論文集"
@@ -198,7 +200,12 @@ books:
     publisher: "Universitätsverlag Hildesheim（ドイツ）"
     pages: "233-245"
     lang: fr
+    thumb: "/img/pdf/hildesheim.webp"   # オープンアクセス版PDF（CC BY-SA）の1ページ目
     links:
+      - label: "PDF（hilpub, OA）"
+        url: "https://hilpub.uni-hildesheim.de/server/api/core/bitstreams/0ac9381f-1fde-4063-bede-b73339b1e324/content"
+      - label: "DOI"
+        url: "https://doi.org/10.18442/197"
       - label: "CiNii"
         url: "https://cir.nii.ac.jp/crid/1011975830665792384"
       - label: "KAKEN"
@@ -220,6 +227,7 @@ others:
   - title: "Bernard Grasset « Douze haïkus »（訳詩）"
     date: "2025"
     venue: "Poésie/première"
+    cover: "https://www.poesiepremiere.fr/wp-content/uploads/2025/11/Couv.93-1ere.jpg"   # 版元の書影（n° 93）
     pages: "vol. 93, pp. 81-84"
   - title: "講演会「第157回フランス・アラカルト「フランス詩に泳ぐ魚たち」」に参加して（報告）"
     date: "2025"
@@ -251,18 +259,22 @@ others:
   - title: "日めくりカレンダーのように愉しむ詩（お気に入りのフランス語の本）"
     date: "2022-02"
     venue: "ふらんす"
+    cover: "https://www.hakusuisha.co.jp/images/book/599817.jpg"   # 白水社の書影（2022年2月号）
     pages: "p. 71"
   - title: "Le langage sert à v'ivre : la démarche vacillante dans la poésie de Serge Ritman"
     date: "2020-10"
     venue: "Revue Nu(e)"
+    cover: "https://www.fabula.org/actualites/documents/98106.jpeg"   # Fabula 掲載の書影（n° 72）
     pages: "n° 72, pp. 285-291"
   - title: "ヒルデスハイムの薔薇を枯らさないよう"
     date: "2020-01"
     venue: "ユリイカ"
+    cover: "https://www.seidosha.co.jp/up/images/book-cover/9784791703807.jpg"   # 青土社の書影
     pages: ""
   - title: "Quand le papillon s'envole d'une carafe — l'enjeu de l'atelier de lecture de poésie française au Japon"
     date: "2020"
     venue: "Revue A"
+    cover: "https://revue-a.fr/revuea/numeros/vignettes/n9.jpg"   # 版元の書影（n° 9）
     pages: "n° 9, pp. 90-93"
     links:
       - label: "Revue A"
