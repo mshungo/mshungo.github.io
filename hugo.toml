@@ -8,7 +8,8 @@ enableRobotsTXT = true
 [params]
   repo = "mshungo/mshungo.github.io"   # "edit" / "new post" links open GitHub's editor
   branch = "master"
-  description = "Shungo MORITA — French literature and poetics / 森田俊吾（フランス文学・詩学）の研究サイト"
+  # the home page's description in search results (other pages: layouts/partials/seo.html)
+  description = "Shungo MORITA (森田俊吾), Junior Associate Professor at Nara Women's University. French literature and poetics: Henri Meschonnic, rhythm, translation, contemporary French poetry. 奈良女子大学 講師 森田俊吾の研究サイト（フランス文学・詩学）。論文・業績・ブログ。"
 
 [params.contact]
   # contact/mailform.cgi sends messages through Web3Forms (https://web3forms.com), which forwards them by mail.

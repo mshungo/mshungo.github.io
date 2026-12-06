@@ -3,12 +3,7 @@
 <head>
 {{- $path := .RelPermalink }}
 {{ partial "head.html" . }}
-<title>Index of {{ $path }}</title>
-<meta name="description" content="{{ site.Params.description }}">
-<meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="Index of {{ $path }}">
-<meta property="og:url" content="{{ .Permalink }}">
-<link rel="canonical" href="{{ .Permalink }}">
+{{ partial "seo.html" . }}
 <script type="speculationrules">
 {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"thead a, [download], [target=_blank]"}}]},"eagerness":"moderate"}]}
 </script>
