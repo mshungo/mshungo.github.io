@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 {{- $path := .RelPermalink }}
+{{- /* Apache names a folder without its trailing slash: "Index of /publications/papers" */}}
+{{- $shown := cond (eq $path "/") "/" (strings.TrimSuffix "/" $path) }}
 {{ partial "head.html" . }}
-<title>Index of {{ $path }}</title>
+<title>Index of {{ $shown }}</title>
 <meta name="description" content="{{ site.Params.description }}">
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="Index of {{ $path }}">
+<meta property="og:title" content="Index of {{ $shown }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <script type="speculationrules">
@@ -19,15 +21,15 @@
 {{- end }}
 </head>
 <body>
-<h1 class="site"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></h1>
-<p class="crumbs">Index of <a href="{{ "/" | relURL }}">/</a>
+<h1 class="index">Index of <a href="{{ "/" | relURL }}" title="{{ site.Title }}">/</a>
 {{- $segs := split (strings.Trim $path "/") "/" }}{{ $acc := "/" }}
 {{- range $i, $s := $segs }}{{ if $s }}{{ $acc = printf "%s%s/" $acc $s }}
-{{- if eq (add $i 1) (len $segs) }}<span aria-current="page">{{ $s }}/</span>{{ else }}<a href="{{ $acc | relURL }}">{{ $s }}/</a>{{ end }}
-{{- end }}{{ end }}</p>
+{{- if eq (add $i 1) (len $segs) }}<span aria-current="page">{{ $s }}</span>{{ else }}<a href="{{ $acc | relURL }}">{{ $s }}</a>/{{ end }}
+{{- end }}{{ end }}</h1>
 {{ block "main" . }}{{ end }}
 <hr>
-<address>GitHub Pages at mshungo.github.io Port 443 <button type="button" class="kbd" popovertarget="keys" title="Keyboard shortcuts">?</button><button type="button" class="choki" aria-label="Rock the boat"><span class="sea far"></span><img class="boat" src="{{ "img/choki.svg" | relURL }}" alt="" width="122" height="31"><span class="sea near"></span><span class="spray"></span></button></address>
+{{- /* Apache's server signature, "Apache/2.4.18 (Ubuntu) Server at localhost Port 80" */}}
+<address>{{ site.Title }} (GitHub Pages) Server at mshungo.github.io Port 443 <button type="button" class="kbd" popovertarget="keys" title="Keyboard shortcuts">?</button><button type="button" class="choki" aria-label="Rock the boat"><span class="sea far"></span><img class="boat" src="{{ "img/choki.svg" | relURL }}" alt="" width="122" height="31"><span class="sea near"></span><span class="spray"></span></button></address>
 <div id="keys" popover>
 <p class="txthead"># keyboard</p>
 <ol class="txt">
