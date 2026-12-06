@@ -1,12 +1,13 @@
 {{- /* self-hosted PDF: dict "pdf" (path under static) "title"
-       desktop: read it in place (iframe). touch screens can't show PDFs inline,
-       so they get the first page (static/img/pdf/<name>.webp) that opens the PDF. */ -}}
+       shown as its first page (static/img/pdf/<name>.webp), the same size as every other paper's;
+       a click opens the PDF. Without that image the PDF is read in place (iframe; index.js sets
+       its src when the window opens, so a PDF is never fetched just because it is on the page). */ -}}
 {{- $pdf := .pdf | relURL -}}
 {{- $img := printf "/img/pdf/%s.webp" (path.BaseName .pdf) -}}
 <figure class="pv pdf">
-<iframe src="{{ $pdf }}#view=FitH&amp;toolbar=0&amp;navpanes=0" loading="lazy" title="{{ .title }}"></iframe>
+<iframe data-src="{{ $pdf }}#view=FitH&amp;toolbar=0&amp;navpanes=0" title="{{ .title }}"></iframe>
 {{- if fileExists (printf "static%s" $img) }}
-<a class="pdf-page" href="{{ $pdf }}" target="_blank" rel="noopener"><img src="{{ $img | relURL }}" alt="{{ .title }} (PDF, page 1)" loading="lazy" decoding="async"></a>
+<a class="pdf-page" href="{{ $pdf }}" target="_blank" rel="noopener" title="Open PDF"><img src="{{ $img | relURL }}" alt="{{ .title }} (PDF, page 1)" loading="lazy" decoding="async"></a>
 {{- end }}
 <figcaption><a href="{{ $pdf }}" target="_blank" rel="noopener">Open PDF</a></figcaption>
 </figure>

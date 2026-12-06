@@ -4,3 +4,4 @@ resources/
 _inbox/
 __pycache__/
 _backup/
+tools/.fontcache/

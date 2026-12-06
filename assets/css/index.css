@@ -5,6 +5,14 @@
 
 @view-transition { navigation: auto; }
 
+/* self-hosted subsets, made by tools/fonts.py (it keeps only the characters the site uses).
+   Noto Sans JP comes as two static cuts of the variable font, at --w (360) and --wb (640). */
+@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("/fonts/courier-prime-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("/fonts/noto-sans-jp-360.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "Noto Sans JP"; src: url("/fonts/noto-sans-jp-640.woff2") format("woff2"); font-weight: 501 900; font-display: swap; }
+
 :root {
     --ink: #111;
     --mute: #6b6b6b;
@@ -60,6 +68,7 @@ h1.site a { color: var(--ink); text-decoration: none; }
 address .choki {
     flex: none; margin-left: auto; position: relative; display: inline-block; width: 56px; height: 16px; padding: 0;
     font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+    zoom: .8;   /* the whole scene drawn at 80%: the boat is 8px tall */
 }
 address .choki > * { position: absolute; pointer-events: none; }
 address .boat { left: 8px; bottom: 3px; height: 10px; width: auto; transform-origin: 55% 85%; }
@@ -69,7 +78,7 @@ address .sea {
     mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
 }
 address .sea.far  { bottom: 5px; height: 5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 5'%3E%3Cpath d='M0 3Q5 .8 10 3T20 3' fill='none' stroke='%23999' stroke-width='.6'/%3E%3C/svg%3E") repeat-x 0 0 / 20px 5px; }
-address .sea.near { bottom: -4px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 3C2 3 3 1.2 5.5 1.2S8 3 10 3s3-.8 5-.8 3-1.4 5.5-1.4S23 3 24 3V10H0z' fill='%23fff'/%3E%3Cpath d='M0 3C2 3 3 1.2 5.5 1.2S8 3 10 3s3-.8 5-.8 3-1.4 5.5-1.4S23 3 24 3' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M0 3C2 3 3 1.2 5.5 1.2S8 3 10 3s3-.8 5-.8 3-1.4 5.5-1.4S23 3 24 3' fill='none' stroke='%23111' stroke-width='.75'/%3E%3C/svg%3E") repeat-x 0 0 / 24px 10px; }
+address .sea.near { bottom: -5.6px; height: 10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 3.2C2 3.2 3 2.2 5.5 2.2S8 3.2 10 3.2s3-.5 5-.5 3-.9 5.5-.9S23 3.2 24 3.2V10H0z' fill='%23fff'/%3E%3Cpath d='M0 3.2C2 3.2 3 2.2 5.5 2.2S8 3.2 10 3.2s3-.5 5-.5 3-.9 5.5-.9S23 3.2 24 3.2' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath d='M0 3.2C2 3.2 3 2.2 5.5 2.2S8 3.2 10 3.2s3-.5 5-.5 3-.9 5.5-.9S23 3.2 24 3.2' fill='none' stroke='%23333' stroke-width='.6'/%3E%3C/svg%3E") repeat-x 0 0 / 24px 10px; }
 address .spray { left: 42px; bottom: 7px; width: 10px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cg fill='%23111'%3E%3Ccircle cx='2' cy='6' r='.7'/%3E%3Ccircle cx='4.6' cy='2.6' r='.8'/%3E%3Ccircle cx='7.6' cy='4.4' r='.6'/%3E%3Ccircle cx='9' cy='1.4' r='.45'/%3E%3C/g%3E%3C/svg%3E") no-repeat 0 0 / 10px 8px; opacity: 0; }
 
 .sail address .boat       { animation: choki-ride 3.6s ease-in-out .2s both; }
@@ -85,9 +94,9 @@ address .choki.rock .spray    { animation: choki-spray 3.6s ease-out both !impor
 @keyframes choki-ride {
     0%   { transform: translate(-7px, 1px) rotate(0); opacity: 0; }
     8%   { opacity: 1; }
-    20%  { transform: translate(-5px, 2.4px) rotate(-7deg); }
+    20%  { transform: translate(-5px, 1.6px) rotate(-7deg); }
     36%  { transform: translate(-3.5px, -1.6px) rotate(6deg); }
-    52%  { transform: translate(-2px, 1.8px) rotate(-4.5deg); }
+    52%  { transform: translate(-2px, 1.2px) rotate(-4.5deg); }
     68%  { transform: translate(-1px, -.8px) rotate(2.5deg); }
     84%  { transform: translate(-.3px, .8px) rotate(-1deg); }
     100% { transform: none; opacity: 1; }
@@ -96,9 +105,9 @@ address .choki.rock .spray    { animation: choki-spray 3.6s ease-out both !impor
 @keyframes choki-near {
     0%   { background-position-x: 0; transform: translateY(1px); opacity: 0; }
     10%  { opacity: 1; }
-    20%  { transform: translateY(-1.2px); }
+    20%  { transform: translateY(-.7px); }
     36%  { transform: translateY(1px); }
-    52%  { transform: translateY(-1.1px); }
+    52%  { transform: translateY(-.5px); }
     68%  { transform: translateY(.5px); }
     84%  { transform: translateY(-.3px); }
     100% { background-position-x: -72px; transform: none; opacity: 1; }
@@ -247,7 +256,7 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
 
 /* wide screens: the window always fits on the screen, title bar and bottom edge included;
    a long post or a big picture scrolls inside the window, like a Finder window */
-@media (min-width: 721px) {
+@media (min-width: 1024px) {
     /* 200px: what sits above the window (body padding, site title, "Index of": about 124px) plus what sits
        below it (rule and footer line: about 39px, body bottom padding: 32px), so the whole page fits the screen
        without scrolling */
@@ -348,8 +357,9 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
 .photos figure, figure.photo { margin: 0; text-align: center; }
 figure.photo { margin: 16px 0 18px; }
 .photos img, figure.photo img {
+    display: inline-block;
     max-width: 100%;
-    max-height: min(560px, max(240px, calc(100dvh - 210px)));   /* a photo and its caption fit in the window at once */
+    max-height: var(--pic);   /* the same picture height as pages and covers (see "previews" below) */
     width: auto;
     height: auto;
     border: 1px solid var(--ink);
@@ -465,20 +475,25 @@ details.src ol.txt { margin-top: 6px; }
 }
 .pv.pdf figcaption { font-size: 13px; margin-top: 4px; }
 
-/* PDF first page / book or journal cover: plain picture, hard 1-bit shadow */
-.pv.thumb img, .pv.cover img {
+/* One picture height for everything shown in the window: a paper's first page, a book or journal
+   cover, a PDF's first page, a photo in a post. Pictures are drawn at that height (the width follows
+   the picture), so pages, covers and photos line up the same from file to file; a wide picture
+   (slides, landscape photos) is held by the window width instead. --pic is set per screen so that
+   the title and citation under the picture are still in the window without scrolling. */
+.detail { --pic: clamp(160px, calc(100dvh - 510px), 320px); }   /* desktop: the window fits the screen */
+.pv.thumb img, .pv.cover img, .pv.pdf .pdf-page img {
     display: block;
-    height: auto;
+    height: var(--pic);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
     background: #fff;
     border: 1px solid var(--ink);
     box-shadow: 2px 2px 0 var(--ink);
 }
+.pv img.wide { height: auto; max-height: var(--pic); }   /* set by index.js for landscape pictures */
 /* pictures sit in the middle of the window */
-.pv.thumb, .pv.cover { text-align: center; }
-/* on a short screen they shrink so that the whole page / cover is seen without scrolling
-   (300px is what the title, citation and links below take; pages and covers are about 1 : 1.41) */
-.pv.thumb img { width: min(300px, 70cqi, max(150px, calc((100dvh - 300px) * .707))); }
-.pv.cover img { width: min(200px, 55cqi, max(120px, calc((100dvh - 300px) * .707))); }
+.pv.thumb, .pv.cover, .pv.pdf:has(.pdf-page) { text-align: center; }
 
 /* no picture: 漢字Talk 7 の「情報を見る」 */
 .info { font-size: 13px; line-height: 1.6; }
@@ -538,45 +553,27 @@ details.src ol.txt { margin-top: 6px; }
 
 /* ---------- narrow screens: the list fills the screen; a tapped file opens as a Mac window ---------- */
 
-/* PDFs can't be shown inline on phones/tablets: show the first page instead */
-.pv.pdf .pdf-page { display: none; }
+/* a self-hosted PDF shows its first page like every other paper (a click or tap opens the PDF);
+   the PDF itself is read in place only when there is no first-page image */
+.pv.pdf:has(.pdf-page) iframe, .pv.pdf:has(.pdf-page) figcaption { display: none; }
+.pv.pdf .pdf-page { display: inline-block; }
 @media (hover: none) and (pointer: coarse) {
-    .pv.pdf:has(.pdf-page) iframe { display: none; }
-    .pv.pdf:has(.pdf-page) { text-align: center; }
-    .pv.pdf .pdf-page { display: inline-block; }
-    .pv.pdf .pdf-page img {
-        display: block;
-        width: min(300px, 80cqi);
-        height: auto;
-        border: 1px solid var(--ink);
-        box-shadow: 2px 2px 0 var(--ink);
-    }
     address .kbd, #keys { display: none; }        /* keyboard help is for keyboards */
 }
 
-@media (max-width: 720px) {
-    body {
-        font-size: 14px;
-        padding:
-            max(16px, env(safe-area-inset-top))
-            max(12px, env(safe-area-inset-right))
-            max(24px, env(safe-area-inset-bottom))
-            max(12px, env(safe-area-inset-left));
-    }
-    h1.site { font-size: 26px; }
-    .crumbs { margin-bottom: 18px; overflow-wrap: anywhere; }
-    .ftp { grid-template-columns: 1fr; row-gap: 24px; }
+/* small laptops and tablets held sideways: the list gives up some room so the preview window stays wide */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .ftp { column-gap: 28px; }
+    table.listing th, table.listing td { padding-right: 18px; }
+    table.listing td.name a { max-width: 24ch; }
+}
 
-    /* listing: names wrap, Size column folds away, rows are comfortable to tap */
-    table.listing { width: 100%; table-layout: fixed; }
-    table.listing .ic { width: 30px; padding-right: 6px; }
-    table.listing th:nth-child(3), table.listing td.date { width: 11ch; }
-    table.listing th.size, table.listing td.size { width: 0; padding: 0; font-size: 0; overflow: hidden; }
-    table.listing th, table.listing td { padding-right: 10px; }
-    table.listing td { vertical-align: top; padding-top: 7px; padding-bottom: 7px; }
-    table.listing td.date { font-size: 12px; padding-top: 9px; color: #333; }
-    table.listing td.name { white-space: normal; }
-    table.listing td.name a { display: inline; max-width: none; }
+/* tablets (iPad mini: 744 / 1133 px) and phones: the list gets the whole width and a tapped file opens as a
+   full-screen window; a preview column beside the list would be too narrow to read */
+@media (max-width: 1023px) {
+    .ftp { grid-template-columns: 1fr; row-gap: 24px; }
+    table.listing { width: 100%; }
+    table.listing td.name a { max-width: 44ch; }
     table.listing tbody tr { -webkit-tap-highlight-color: transparent; }
     table.listing tbody tr:active td.name a { background: var(--sel); }
 
@@ -624,10 +621,37 @@ details.src ol.txt { margin-top: 6px; }
         box-shadow: 1px 1px 0 var(--ink);
         cursor: pointer;
     }
+    /* full-screen window: picture, title and citation fill the first screen */
+    .detail { --pic: clamp(220px, calc(100dvh - 360px), 420px); }
+    /* on a tablet the window keeps a readable measure, centred on the desktop pattern */
+    .js .preview .detail.active { max-width: 52em; margin: 0 auto; }
+}
+
+@media (max-width: 720px) {
+    body {
+        font-size: 14px;
+        padding:
+            max(16px, env(safe-area-inset-top))
+            max(12px, env(safe-area-inset-right))
+            max(24px, env(safe-area-inset-bottom))
+            max(12px, env(safe-area-inset-left));
+    }
+    h1.site { font-size: 26px; }
+    .crumbs { margin-bottom: 18px; overflow-wrap: anywhere; }
+
+    /* listing: names wrap, Size column folds away, rows are comfortable to tap */
+    table.listing { width: 100%; table-layout: fixed; }
+    table.listing .ic { width: 30px; padding-right: 6px; }
+    table.listing th:nth-child(3), table.listing td.date { width: 11ch; }
+    table.listing th.size, table.listing td.size { width: 0; padding: 0; font-size: 0; overflow: hidden; }
+    table.listing th, table.listing td { padding-right: 10px; }
+    table.listing td { vertical-align: top; padding-top: 7px; padding-bottom: 7px; }
+    table.listing td.date { font-size: 12px; padding-top: 9px; color: #333; }
+    table.listing td.name { white-space: normal; }
+    table.listing td.name a { display: inline; max-width: none; }
+
     .detail .view { padding: 14px 14px 18px; }
     .detail h2 { font-size: 16px; }
-    .pv.cover img { width: min(220px, 62cqi); }
-    .pv.thumb img { width: min(320px, 86cqi); }
     .info dl { grid-template-columns: max-content minmax(0, 1fr); }
 
     /* text files: the period/label goes above each line instead of in a column */

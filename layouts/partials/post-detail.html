@@ -19,7 +19,7 @@
 <div class="photos">
 {{- range . }}
 {{- $img := . | images.Filter images.AutoOrient }}
-{{- $s := $img.Process "fit 1000x1000 webp q78" }}
+{{- $s := $img.Process "fit 800x800 webp q50" }}
 <figure><a href="{{ $s.RelPermalink }}" target="_blank" rel="noopener"><img src="{{ $s.RelPermalink }}" width="{{ $s.Width }}" height="{{ $s.Height }}" alt="{{ .Title }}" loading="lazy" decoding="async"></a>{{ if ne .Title .Name }}<figcaption lang="ja">{{ .Title }}</figcaption>{{ end }}</figure>
 {{- end }}
 </div>
