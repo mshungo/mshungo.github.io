@@ -1,10 +1,6 @@
-/* choki — Apache-style directory index (2026), with the Japanese of a Mac OS 8 browser.
-   Latin: the index (title, listing, footer) in the browser's Times, as Apache pages were seen;
-   the open file (the window on the right) in Courier Prime, as a text file.
-   Japanese: Osaka, the old Mac system gothic. Osaka is Apple's and can't be served from a website:
-   a Mac that has it uses its own copy; everyone else gets BIZ UDPGothic (Morisawa, SIL OFL), a
-   plain gothic of the same build. Its bold is the regular thickened by the browser, as Mac OS 8
-   thickened Osaka, so it is one file. */
+/* choki — Apache-style directory index (2026)
+   Latin: Courier Prime (static 400/700). Japanese: BIZ UDPGothic (Morisawa, SIL OFL), regular only:
+   its bold is the regular thickened by the browser, so Japanese is one file. */
 
 @view-transition { navigation: auto; }
 
@@ -17,15 +13,13 @@
 :root {
     --ink: #111;
     --mute: #6b6b6b;
-    --link: #00e;                /* a browser's own link colours, as on a real Apache index */
-    --visited: #551a8b;
+    --link: #1a1aa6;
     --rule: #9a9a9a;
     --sel: #e4e4f4;
     --paper: #fff;
     --w: 400;
     --wb: 700;
-    --font: "Courier Prime", Osaka, "choki gothic", monospace;
-    --serif: "Times New Roman", Times, Osaka, "choki gothic", serif;
+    --font: "Courier Prime", "choki gothic", "Hiragino Sans", "Yu Gothic", "Meiryo", monospace;
 
     color-scheme: light;
     scrollbar-gutter: stable;
@@ -44,7 +38,7 @@ body {
     font-size: 15px;
     line-height: 1.55;
     font-weight: var(--w);
-    font-synthesis: weight;
+    font-synthesis: weight;      /* bold Japanese: the browser thickens the one gothic file */
     font-kerning: normal;
     text-autospace: ideograph-alpha ideograph-numeric;   /* 和欧間のアキ（対応ブラウザのみ） */
     -webkit-font-smoothing: antialiased;
@@ -52,19 +46,17 @@ body {
 
 b, strong, th { font-weight: var(--wb); }
 a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
-a:visited { color: var(--visited); }
+a:visited { color: var(--link); }
 a:focus-visible, button:focus-visible { outline: 1px dotted var(--ink); outline-offset: 2px; }
 
-/* "Index of /path", as Apache writes it: a plain bold Times heading. The path parts are links
-   (up to that folder) but look like the rest of the heading. */
-h1.index {
-    font: bold 30px/1.2 var(--serif);
-    margin: 0 0 22px;
-    overflow-wrap: anywhere;
+h1.site {
+    font-size: 30px;
+    font-weight: var(--wb);
+    letter-spacing: 0.02em;
+    margin: 0 0 4px;
     view-transition-name: site;
 }
-h1.index a, h1.index a:visited { color: inherit; text-decoration: none; }
-h1.index a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+h1.site a { color: var(--ink); text-decoration: none; }
 /* 猪牙舟 (chokibune): a small boat at the right end of the footer line (address), riding between two waves.
    The far wave (grey) runs behind the hull, the near wave (black line, white water below it) in front, so the
    hull sits in the water and sinks into it as the boat pitches. The scene moves on the first page of a visit
@@ -138,19 +130,22 @@ address .choki.rock .spray    { animation: choki-spray 3.6s ease-out both !impor
 }
 @media (prefers-reduced-motion: reduce) { .sail address .choki:not(.rock) > * { animation: none; } }
 
-/* a browser's default <hr>: a 2px groove, dark above, light below */
+.crumbs {
+    margin: 0 0 26px;
+    view-transition-name: crumbs;
+}
+.crumbs a { margin: 0 1px; }
+.crumbs span { margin-left: 1px; }
+
 hr {
-    height: 0;
     border: 0;
-    border-top: 1px solid #9a9a9a;
-    border-bottom: 1px solid #eee;
+    border-top: 1px solid var(--rule);
     margin: 6px 0 10px;
 }
 
 address {
-    font-family: var(--serif);
     font-style: italic;
-    font-size: 15px;
+    font-size: 14px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -179,37 +174,31 @@ button.kbd:active { translate: 1px 1px; box-shadow: none; }
     align-items: start;
 }
 
-/* the listing: Apache 2.4's HTML table (IndexOptions FancyIndexing HTMLTable) in a browser's
-   default style. Times, bold centred headings, tight rows set by the 20 x 22 icons. */
-table.listing {
-    border-collapse: collapse;
-    font: 400 15px/1.25 var(--serif);
-    view-transition-name: listing;
-    justify-self: start;   /* as wide as its contents, not the whole column (phones set width: 100%) */
-}
+table.listing { border-collapse: collapse; font-size: 13px; view-transition-name: listing; }
+
 table.listing th {
-    font-weight: bold;
-    text-align: center;
-    padding: 0 12px 2px 0;
+    font-weight: var(--w);
+    text-align: left;
+    padding: 0 28px 0 0;
     white-space: nowrap;
 }
 table.listing th[aria-sort] a::after { content: " ▴"; text-decoration: none; display: inline-block; }
 table.listing th[aria-sort="descending"] a::after { content: " ▾"; }
 
 table.listing td {
-    padding: 1px 12px 1px 0;
+    padding: 4px 28px 4px 0;
     vertical-align: middle;
     white-space: nowrap;
 }
 table.listing tr.rule td { padding: 0; }
-table.listing tr.rule hr { margin: 2px 0 8px; }
-table.listing .ic { width: 24px; padding-right: 4px; }
-table.listing td.date, table.listing td.size { text-align: right; font-variant-numeric: tabular-nums; }
-table.listing td.desc, table.listing th.desc { min-width: 7em; }
-@media (max-width: 1279px) { table.listing .desc { width: 0; min-width: 0; padding: 0; font-size: 0; } }   /* the empty Description column only where there is room (kept as a 0-wide column so the table's columns still line up) */
+table.listing .ic { width: 28px; padding-right: 8px; }
+table.listing td.date, table.listing td.size { font-variant-numeric: tabular-nums; }
+table.listing td.size { text-align: right; }
+table.listing th.size { text-align: right; }
+
 table.listing td.name a {
     display: inline-block;
-    max-width: 26em;
+    max-width: 34ch;
     overflow: hidden;
     text-overflow: ellipsis;
     vertical-align: bottom;
@@ -221,24 +210,24 @@ table.listing tr.sel td.name a { background: var(--sel); }
 table.listing tr.came td { animation: came 1.6s ease-out; }
 @keyframes came { from { background: #fff3a8; } to { background: transparent; } }
 
-/* ---------- icons: Apache httpd's own /icons/*.gif (public domain, Kevin Hughes / Andy Polyakov),
-   20 x 22 pixels, drawn pixel for pixel ---------- */
+/* ---------- icons (1990s Apache style, drawn as SVG) ---------- */
 
 .i {
     display: inline-block;
-    width: 20px;
+    width: 24px;
     height: 22px;
     vertical-align: middle;
-    background: no-repeat 0 0 / 20px 22px;
-    image-rendering: pixelated;
+    background: no-repeat center / contain;
 }
-.i.blank  { background-image: url("data:image/gif;base64,R0lGODlhFAAWAKEAAP///8z//wAAAAAAACH+TlRoaXMgYXJ0IGlzIGluIHRoZSBwdWJsaWMgZG9tYWluLiBLZXZpbiBIdWdoZXMsIGtldmluaEBlaXQuY29tLCBTZXB0ZW1iZXIgMTk5NQAh+QQBAAABACwAAAAAFAAWAAACE4yPqcvtD6OctNqLs968+w+GSQEAOw=="); }
-.i.dir    { background-image: url("data:image/gif;base64,R0lGODlhFAAWAMIAAP/////Mmcz//5lmMzMzMwAAAAAAAAAAACH+TlRoaXMgYXJ0IGlzIGluIHRoZSBwdWJsaWMgZG9tYWluLiBLZXZpbiBIdWdoZXMsIGtldmluaEBlaXQuY29tLCBTZXB0ZW1iZXIgMTk5NQAh+QQBAAACACwAAAAAFAAWAAADVCi63P4wyklZufjOErrvRcR9ZKYpxUB6aokGQyzHKxyO9RoTV54PPJyPBewNSUXhcWc8soJOIjTaSVJhVphWxd3CeILUbDwmgMPmtHrNIyxM8Iw7AQA7"); }
-.i.back   { background-image: url("data:image/gif;base64,R0lGODlhFAAWAMIAAP///8z//5mZmWZmZjMzMwAAAAAAAAAAACH+TlRoaXMgYXJ0IGlzIGluIHRoZSBwdWJsaWMgZG9tYWluLiBLZXZpbiBIdWdoZXMsIGtldmluaEBlaXQuY29tLCBTZXB0ZW1iZXIgMTk5NQAh+QQBAAABACwAAAAAFAAWAAADSxi63P4jEPJqEDNTu6LO3PVpnDdOFnaCkHQGBTcqRRxuWG0v+5LrNUZQ8QPqeMakkaZsFihOpyDajMCoOoJAGNVWkt7QVfzokc+LBAA7"); }
-.i.text   { background-image: url("data:image/gif;base64,R0lGODlhFAAWAMIAAP///8z//5mZmTMzMwAAAAAAAAAAAAAAACH+TlRoaXMgYXJ0IGlzIGluIHRoZSBwdWJsaWMgZG9tYWluLiBLZXZpbiBIdWdoZXMsIGtldmluaEBlaXQuY29tLCBTZXB0ZW1iZXIgMTk5NQAh+QQBAAABACwAAAAAFAAWAAADWDi6vPEwDECrnSO+aTvPEddVIriN1wVxROtSxBDPJwq7bo23luALhJqt8gtKbrsXBSgcEo2spBLAPDp7UKT02bxWRdrp94rtbpdZMrrr/A5+8LhPFpHajQkAOw=="); }
-.i.layout { background-image: url("data:image/gif;base64,R0lGODlhFAAWAOMAAP/////MM/8zM8z//5mZmZlmM2bM/zMzMwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH+TlRoaXMgYXJ0IGlzIGluIHRoZSBwdWJsaWMgZG9tYWluLiBLZXZpbiBIdWdoZXMsIGtldmluaEBlaXQuY29tLCBTZXB0ZW1iZXIgMTk5NQAh+QQBAAADACwAAAAAFAAWAAAEb/DISee4eBzAu99Hdm1eSYbZWXEkgI5sEBg0+2HnTBsccvhAmGtXAyCOSITwUGg2PYQoQalhOZ/QKLVV6gKmQm8XXDUmzx0yV5ze9s7JdpgtL3ME5jhHTS/xO3hwdWt0f317WwdSi4xRPxlwkUgXEQA7"); }
-.i.image  { background-image: url("data:image/gif;base64,R0lGODlhFAAWAOMAAP////8zM8z//8zMzJmZmWZmZmYAADMzMwCZzACZMwAzZgAAAAAAAAAAAAAAAAAAACH+TlRoaXMgYXJ0IGlzIGluIHRoZSBwdWJsaWMgZG9tYWluLiBLZXZpbiBIdWdoZXMsIGtldmluaEBlaXQuY29tLCBTZXB0ZW1iZXIgMTk5NQAh+QQBAAACACwAAAAAFAAWAAAEkPDISae4WBzAu99Hdm1eSYYZWXYqOgJBLAcDoNrYNssGsBy/4GsX6y2OyMWQ2OMQngSlBjZLWBM1AFSqkyU4A2tWywUMYt/wlTSIvgYGA/Zq3QwU7mmHvh4g8GUsfAUHCH95NwMHV4SGh4EdihOOjy8rZpSVeiV+mYCWHncKo6Sfm5cliAdQrK1PQBlJsrNSEQA7"); }
-.i.unknown { background-image: url("data:image/gif;base64,R0lGODlhFAAWAMIAAP///8z//5mZmTMzMwAAAAAAAAAAAAAAACH+TlRoaXMgYXJ0IGlzIGluIHRoZSBwdWJsaWMgZG9tYWluLiBLZXZpbiBIdWdoZXMsIGtldmluaEBlaXQuY29tLCBTZXB0ZW1iZXIgMTk5NQAh+QQBAAABACwAAAAAFAAWAAADaDi6vPEwDECrnSO+aTvPEQcIAmGaIrhR5XmKgMq1LkoMN7ECrjDWp52r0iPpJJ0KjUAq7SxLE+sI+9V8vycFiM0iLb2O80s8JcfVJJTaGYrZYPNby5Ov6WolPD+XDJqAgSQ4EUCGQQEJADs="); }
+.i.dir {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M1.5 4.5V17a1.5 1.5 0 0 0 1.5 1.5h18a1.5 1.5 0 0 0 1.5-1.5V6.5a1.5 1.5 0 0 0-1.5-1.5H11L9 2.5H3A1.5 1.5 0 0 0 1.5 4z' fill='%23f2c98a' stroke='%23333'/%3E%3Cpath d='M1.5 8h21' stroke='%23b08850'/%3E%3C/svg%3E");
+}
+.i.file {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M3.5 1.5h9l5 5v14h-14z' fill='%23fff' stroke='%23333'/%3E%3Cpath d='M12.5 1.5v5h5' fill='none' stroke='%23333'/%3E%3Cpath d='M6 10h9M6 12.5h9M6 15h9M6 17.5h6' stroke='%23666'/%3E%3C/svg%3E");
+}
+.i.back {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M10 3 2 9.5l8 6.5v-4c5 0 9 1 12 5-1-6-5-10-12-10.5z' fill='%23111'/%3E%3C/svg%3E");
+}
 
 /* ---------- preview pane ---------- */
 
@@ -253,8 +242,6 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
     view-transition-name: preview;
 }
 
-.preview .ph { margin-bottom: 10px; font: bold 15px/1.25 var(--serif); }
-
 .detail { display: none; flex-direction: column; max-width: 46em; }
 .detail.default { display: flex; }
 .preview:has(.detail:target) .detail.default { display: none; }
@@ -265,11 +252,10 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
 /* wide screens: the window always fits on the screen, title bar and bottom edge included;
    a long post or a big picture scrolls inside the window, like a Finder window */
 @media (min-width: 1024px) {
-    /* 158px: what sits above the window (body padding and the "Index of" heading: about 82px) plus what sits
+    /* 200px: what sits above the window (body padding, site title, "Index of": about 124px) plus what sits
        below it (rule and footer line: about 39px, body bottom padding: 32px), so the whole page fits the screen
        without scrolling */
-    .preview { display: flex; flex-direction: column; overflow: visible; max-height: calc(100dvh - 158px); }
-    .preview .ph { flex: none; }
+    .preview { display: flex; flex-direction: column; overflow: visible; max-height: calc(100dvh - 200px); }
     .detail { min-height: 0; }
     .detail .bar, .detail .strip { flex: none; }
     .detail .view {
@@ -375,6 +361,9 @@ figure.photo { margin: 16px 0 18px; }
 }
 .photos figcaption, figure.photo figcaption { font-size: 12px; color: var(--mute); margin-top: 6px; }
 .detail .cite { color: #333; }
+/* a blog post is running Japanese prose: give it room between lines */
+.detail .body { line-height: 1.95; }
+.detail .body p { margin-bottom: 1em; }
 .detail .body ul { padding-left: 1.4em; }
 
 /* text files: `cat -n` look */
@@ -488,7 +477,7 @@ details.src ol.txt { margin-top: 6px; }
    the picture), so pages, covers and photos line up the same from file to file; a wide picture
    (slides, landscape photos) is held by the window width instead. --pic is set per screen so that
    the title and citation under the picture are still in the window without scrolling. */
-.detail { --pic: clamp(160px, calc(100dvh - 470px), 320px); }   /* desktop: the window fits the screen */
+.detail { --pic: clamp(160px, calc(100dvh - 510px), 320px); }   /* desktop: the window fits the screen */
 .pv.thumb img, .pv.cover img, .pv.pdf .pdf-page img {
     display: block;
     height: var(--pic);
@@ -580,7 +569,8 @@ details.src ol.txt { margin-top: 6px; }
    full-screen window; a preview column beside the list would be too narrow to read */
 @media (max-width: 1023px) {
     .ftp { grid-template-columns: 1fr; row-gap: 24px; }
-    table.listing td.name a { max-width: 30em; }   /* the table keeps its own width, as Apache's does */
+    table.listing { width: 100%; }
+    table.listing td.name a { max-width: 44ch; }
     table.listing tbody tr { -webkit-tap-highlight-color: transparent; }
     table.listing tbody tr:active td.name a { background: var(--sel); }
 
@@ -606,7 +596,6 @@ details.src ol.txt { margin-top: 6px; }
     }
     .js.sheet .preview { display: block; }
     .js.sheet, .js.sheet body { overflow: hidden; }
-    .js .preview .ph { display: none; }
     .js .preview .detail.active {
         max-width: none;
         min-height: 100%;
@@ -643,16 +632,17 @@ details.src ol.txt { margin-top: 6px; }
             max(24px, env(safe-area-inset-bottom))
             max(12px, env(safe-area-inset-left));
     }
-    h1.index { font-size: 24px; margin-bottom: 16px; }
+    h1.site { font-size: 26px; }
+    .crumbs { margin-bottom: 18px; overflow-wrap: anywhere; }
 
     /* listing: names wrap, Size column folds away, rows are comfortable to tap */
-    table.listing { width: 100%; table-layout: fixed; }
+    table.listing { width: 100%; table-layout: fixed; font-size: 14px; }
     table.listing .ic { width: 30px; padding-right: 6px; }
-    table.listing th:nth-child(3), table.listing td.date { width: 106px; font-size: 12px; }   /* dates a size down, so "06-Dec-2026" fits */
+    table.listing th:nth-child(3), table.listing td.date { width: 11ch; }
     table.listing th.size, table.listing td.size { width: 0; padding: 0; font-size: 0; overflow: hidden; }
     table.listing th, table.listing td { padding-right: 10px; }
     table.listing td { vertical-align: top; padding-top: 7px; padding-bottom: 7px; }
-    table.listing td.date { padding-top: 10px; color: #333; }
+    table.listing td.date { font-size: 12px; padding-top: 9px; color: #333; }
     table.listing td.name { white-space: normal; }
     table.listing td.name a { display: inline; max-width: none; }
 

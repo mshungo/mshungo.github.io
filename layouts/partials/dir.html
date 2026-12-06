@@ -8,29 +8,24 @@
 <div class="ftp"{{ if .open }} data-open{{ end }}>
 <table class="listing">
 <thead>
-<tr><th class="ic"><span class="i blank"></span></th><th data-sort="N"><a href="?C=N;O=A">Name</a></th><th data-sort="M"><a href="?C=M;O=A">Last modified</a></th><th class="size" data-sort="S"><a href="?C=S;O=D">Size</a></th><th class="desc">Description</th></tr>
-<tr class="rule"><td colspan="5"><hr></td></tr>
+<tr><th class="ic"><span class="i blank"></span></th><th data-sort="N"><a href="?C=N;O=A">Name</a></th><th data-sort="M"><a href="?C=M;O=A">Update</a></th><th class="size" data-sort="S"><a href="?C=S;O=D">Size</a></th></tr>
+<tr class="rule"><td colspan="4"><hr></td></tr>
 </thead>
 <tbody>
 {{- with .parent }}
-<tr class="parent"><td class="ic"><span class="i back"></span></td><td class="name"><a href="{{ . }}" rel="up">Parent Directory</a></td><td class="date"></td><td class="size">-</td><td class="desc"></td></tr>
+<tr class="parent"><td class="ic"><span class="i back"></span></td><td class="name"><a href="{{ . }}" rel="up">Parent Directory</a></td><td class="date"></td><td class="size">-</td></tr>
 {{- end }}
 {{- range .rows }}
 <tr class="{{ .kind }}" data-name="{{ .name }}" data-date="{{ .date }}" data-size="{{ .sizeval | default 0 }}"{{ if eq .kind "file" }} data-id="{{ .id }}"{{ end }}>
-{{- /* icons as Apache's AddIcon picks them: folder, text (.txt / .html / Get Info), layout (.pdf), image2 (covers), unknown (.cgi) */}}
-{{- $ic := "dir" }}{{ if eq .kind "file" }}{{ $t := .type | default "text/plain" }}{{ $ic = "text" }}
-{{- if eq $t "application/pdf" }}{{ $ic = "layout" }}{{ else if hasPrefix $t "image/" }}{{ $ic = "image" }}{{ else if eq $t "application/x-httpd-cgi" }}{{ $ic = "unknown" }}{{ end }}{{ end }}
-<td class="ic"><span class="i {{ $ic }}"></span></td>
+<td class="ic"><span class="i {{ .kind }}"></span></td>
 <td class="name">{{ if eq .kind "dir" }}<a href="{{ .href }}">{{ .name }}/</a>{{ else }}<a href="#{{ .id }}" title="{{ .name }}">{{ .name }}</a>{{ end }}</td>
 <td class="date">{{ .update }}</td>
 <td class="size">{{ .size }}</td>
-<td class="desc"></td>
 </tr>
 {{- end }}
 </tbody>
 </table>
 <div class="preview" aria-live="polite">
-<div class="ph">Preview</div>
 {{- $def := .default }}
 {{- range .rows }}{{ if eq .kind "file" }}
 <section class="detail{{ if eq .id $def }} default{{ end }}" id="{{ .id }}">
