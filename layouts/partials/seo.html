@@ -1,0 +1,105 @@
+{{- /* what search engines and link previews read: a title and a description that carry the name,
+       Open Graph cards, and schema.org data (JSON-LD) describing the person and the posts.
+       The page itself still says "Index of /path"; only the <title> (the browser tab and the
+       search result) is written for people searching. A page can set its own "description" in
+       its front matter. */ -}}
+{{- $name := "森田俊吾 Shungo MORITA" }}
+{{- $key := "" }}{{ with .File }}{{ $key = .ContentBaseName }}{{ end }}
+{{- $post := and .IsPage (eq .Section "blog") }}
+{{- $labels := dict
+    "profile" "Profile プロフィール"
+    "publications" "Publications 業績"
+    "papers" "Papers 論文"
+    "books" "Books 著書"
+    "others" "Other writings その他の著作"
+    "talks" "Talks 口頭発表"
+    "grants" "Grants 研究費"
+    "theses" "Theses 学位論文"
+    "blog" "Blog ブログ"
+    "contact" "Contact お問い合わせ" }}
+{{- $descs := dict
+    "profile" "Profile of Shungo MORITA (森田俊吾), Junior Associate Professor at Nara Women's University: career, education, teaching. 森田俊吾（奈良女子大学 講師、フランス文学・詩学）の略歴・学歴・担当授業。"
+    "publications" "Publications of Shungo MORITA (森田俊吾): papers, books, talks, grants and theses on French poetry and poetics. 森田俊吾の業績一覧（論文・著書・口頭発表・研究費・学位論文）。"
+    "papers" "Papers by Shungo MORITA (森田俊吾) on Henri Meschonnic, rhythm, translation and modern French poetry. 森田俊吾の論文一覧（PDFあり）。"
+    "books" "Books by Shungo MORITA (森田俊吾). 森田俊吾の著書・共著の一覧。"
+    "others" "Other writings by Shungo MORITA (森田俊吾). 森田俊吾のその他の著作の一覧。"
+    "talks" "Talks and conference presentations by Shungo MORITA (森田俊吾). 森田俊吾の口頭発表の一覧。"
+    "grants" "Research grants (JSPS KAKENHI) of Shungo MORITA (森田俊吾). 森田俊吾の科研費などの研究費の一覧。"
+    "theses" "Theses of Shungo MORITA (森田俊吾), including the doctoral thesis Henri Meschonnic, lecteur (Université Sorbonne Nouvelle - Paris 3, 2020). 森田俊吾の学位論文。"
+    "blog" "Blog of Shungo MORITA (森田俊吾): talks, reading groups and research on French poetry. 森田俊吾のブログ（研究・発表・読書会のお知らせ）。"
+    "contact" "Contact Shungo MORITA (森田俊吾) through the mail form. 森田俊吾へのお問い合わせ。" }}
+
+{{- $title := printf "%s — フランス文学・詩学 French literature and poetics" $name }}
+{{- $desc := site.Params.description }}
+{{- if $post }}
+  {{- $title = printf "%s — %s" .Title $name }}
+  {{- $plain := .Plain | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{- $desc = cond (gt (strings.RuneCount $plain) 110) (printf "%s…" (substr $plain 0 110)) $plain }}
+  {{- if lt (strings.RuneCount $plain) 40 }}{{ $desc = printf "%s（森田俊吾のブログ）。%s" .Title $plain }}{{ end }}
+{{- else if not .IsHome }}
+  {{- with index $labels $key }}{{ $title = printf "%s — %s" . $name }}{{ else }}{{ $title = printf "%s — %s" $.Title $name }}{{ end }}
+  {{- with index $descs $key }}{{ $desc = . }}{{ end }}
+{{- end }}
+{{- with .Params.description }}{{ $desc = . }}{{ end }}
+{{- $img := "img/og.png" | absURL }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="Shungo MORITA (森田俊吾)">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="alternate" type="application/rss+xml" title="Blog — {{ $name }}" href="{{ "blog/index.xml" | absURL }}">
+<meta property="og:site_name" content="{{ site.Title }} — {{ $name }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $img }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+{{- if $post }}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- else if eq $key "profile" }}
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Shungo">
+<meta property="profile:last_name" content="Morita">
+{{- else }}
+<meta property="og:type" content="website">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+
+{{- /* schema.org */}}
+{{- $home := "/" | absURL }}
+{{- $person := dict
+    "@type" "Person"
+    "@id" (printf "%s#person" $home)
+    "name" "Shungo MORITA"
+    "givenName" "Shungo"
+    "familyName" "Morita"
+    "alternateName" (slice "森田俊吾" "森田 俊吾" "Morita Shungo" "もりた しゅんご")
+    "url" $home
+    "jobTitle" "Junior Associate Professor"
+    "worksFor" (dict "@type" "CollegeOrUniversity" "name" "Nara Women's University" "alternateName" "奈良女子大学" "url" "https://www.nara-wu.ac.jp/")
+    "affiliation" (dict "@type" "CollegeOrUniversity" "name" "Nara Women's University" "alternateName" "奈良女子大学" "url" "https://www.nara-wu.ac.jp/")
+    "alumniOf" (slice
+        (dict "@type" "CollegeOrUniversity" "name" "Université Sorbonne Nouvelle - Paris 3")
+        (dict "@type" "CollegeOrUniversity" "name" "The University of Tokyo" "alternateName" "東京大学")
+        (dict "@type" "CollegeOrUniversity" "name" "Sophia University" "alternateName" "上智大学"))
+    "knowsAbout" (slice "French literature" "Poetics" "Henri Meschonnic" "Rhythm" "Metrics" "Free verse" "Translation theory" "Contemporary French poetry" "フランス文学" "詩学" "アンリ・メショニック" "リズム論" "韻律" "翻訳論" "フランス現代詩")
+    "sameAs" (slice "https://researchmap.jp/mshungo" "https://github.com/mshungo") }}
+{{- $site := dict "@type" "WebSite" "@id" (printf "%s#website" $home) "url" $home "name" site.Title "alternateName" $name "inLanguage" (slice "en" "ja") "publisher" (dict "@id" (printf "%s#person" $home)) }}
+{{- $graph := slice }}
+{{- if .IsHome }}
+  {{- $graph = slice $site $person }}
+{{- else if eq $key "profile" }}
+  {{- $graph = slice $site $person (dict "@type" "ProfilePage" "@id" .Permalink "url" .Permalink "name" $title "mainEntity" (dict "@id" (printf "%s#person" $home)) "dateModified" (time.Format "2006-01-02" site.Data.profile.updated)) }}
+{{- else if $post }}
+  {{- $p := dict "@type" "BlogPosting" "@id" .Permalink "url" .Permalink "mainEntityOfPage" .Permalink "headline" .Title "description" $desc "inLanguage" "ja" "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" (dict "@id" (printf "%s#person" $home) "@type" "Person" "name" "Shungo MORITA" "url" $home) "isPartOf" (dict "@id" (printf "%s#website" $home)) }}
+  {{- with .Resources.ByType "image" }}{{ with index . 0 }}{{ $s := (. | images.Filter images.AutoOrient).Process "fit 800x800 webp q50" }}{{ $p = merge $p (dict "image" $s.Permalink) }}{{ end }}{{ end }}
+  {{- $graph = slice $site $p }}
+{{- else }}
+  {{- $graph = slice $site (dict "@type" (cond (eq $key "contact") "ContactPage" "CollectionPage") "@id" .Permalink "url" .Permalink "name" $title "description" $desc "about" (dict "@id" (printf "%s#person" $home)) "isPartOf" (dict "@id" (printf "%s#website" $home))) }}
+  {{- $graph = $graph | append $person }}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
