@@ -5,8 +5,9 @@
 SITE_DIR  a built site (default: public). Every character in its .html / .js files is kept.
 OUT_DIR   where the .woff2 files go (default: static/fonts).
 
-Courier Prime (Latin, 400 / 700 / italic) and Noto Sans JP (Japanese) at the two weights the CSS
-uses (--w 360, --wb 640, cut from the variable font). Noto only carries what Courier lacks.
+Courier Prime (Latin, 400 / 700 / italic) and BIZ UDPGothic (Japanese, regular only: the browser
+thickens it for bold). The gothic only carries what Courier lacks. It stands in for Osaka, which is
+Apple's and not ours to serve.
 Kana, CJK punctuation and full-width forms are always kept. Kanji are kept only if the site uses
 them: the deploy workflow runs this after every build, so a new post gets its kanji when it goes
 live (before that, in the local preview, a new kanji shows in the system font).
@@ -23,18 +24,16 @@ import urllib.request
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
-from fontTools.varLib import instancer
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = pathlib.Path(os.environ.get("FONT_CACHE", ROOT / "tools" / ".fontcache"))
 GF = "https://github.com/google/fonts/raw/main/ofl/"
 SOURCES = {
-    "NotoSansJP.ttf": GF + "notosansjp/NotoSansJP%5Bwght%5D.ttf",
+    "BIZUDPGothic-Regular.ttf": GF + "bizudpgothic/BIZUDPGothic-Regular.ttf",
     "CourierPrime-Regular.ttf": GF + "courierprime/CourierPrime-Regular.ttf",
     "CourierPrime-Bold.ttf": GF + "courierprime/CourierPrime-Bold.ttf",
     "CourierPrime-Italic.ttf": GF + "courierprime/CourierPrime-Italic.ttf",
 }
-WEIGHTS = (360, 640)   # keep in step with --w / --wb in static/css/index.css
 
 
 def source(name):
@@ -91,9 +90,7 @@ def main():
         cut(f, chars & cmap, out / f"courier-prime-{style.lower()}.woff2")
 
     ja = {c for c in chars if c not in latin}
-    for w in WEIGHTS:
-        f = instancer.instantiateVariableFont(TTFont(source("NotoSansJP.ttf")), {"wght": w})
-        cut(f, ja, out / f"noto-sans-jp-{w}.woff2")
+    cut(TTFont(source("BIZUDPGothic-Regular.ttf")), ja, out / "bizudpgothic-regular.woff2")
 
 
 if __name__ == "__main__":

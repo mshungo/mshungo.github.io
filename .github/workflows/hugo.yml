@@ -28,14 +28,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build
         run: hugo --gc --minify --baseURL "https://mshungo.github.io/"
-      # fonts: cut Courier Prime / Noto Sans JP down to the characters the built pages use
+      # fonts: cut Courier Prime and BIZ UDPGothic down to the characters the built pages use
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/fontcache
-          key: fontcache-v1
+          key: fontcache-bizudpgothic-v1
       - name: Subset fonts
         env:
           FONT_CACHE: ${{ runner.temp }}/fontcache

@@ -8,8 +8,7 @@
 {{- /* the boat beside the name glides in once, on the first page of a visit */}}
 <script>try{if(!sessionStorage.getItem("choki-sailed")){document.documentElement.classList.add("sail");sessionStorage.setItem("choki-sailed","1")}}catch(e){}</script>
 {{- /* speed: the stylesheet is inlined (no extra request before the first paint), the fonts are
-       self-hosted subsets (tools/fonts.py) and the three every page needs first are preloaded */}}
+       self-hosted subsets (tools/fonts.py), the two every page needs first preloaded */}}
 <link rel="preload" href="{{ "fonts/courier-prime-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/noto-sans-jp-360.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/courier-prime-bold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/bizudpgothic-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ with resources.Get "css/index.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}
