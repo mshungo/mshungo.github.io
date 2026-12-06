@@ -12,7 +12,11 @@
 <script type="speculationrules">
 {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"thead a, [download], [target=_blank]"}}]},"eagerness":"moderate"}]}
 </script>
-<script src="{{ "js/index.js" | relURL }}" type="module"></script>
+{{ with resources.Get "js/index.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" type="module"></script>{{ end }}
+{{- if hugo.IsProduction }}
+{{- /* sw.js keeps what this browser has already fetched, so a page seen once opens at once */}}
+<script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("{{ "sw.js" | relURL }}")</script>
+{{- end }}
 </head>
 <body>
 <h1 class="site"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></h1>

@@ -9,7 +9,7 @@ document.documentElement.classList.add('js');
 
 const pane = $('.preview');
 const tbody = $('table.listing tbody');
-const narrow = matchMedia('(max-width: 720px)');
+const narrow = matchMedia('(max-width: 1023px)');   // phones and tablets: a tapped file opens full screen
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 const transition = (fn) =>
@@ -23,15 +23,20 @@ const whenVisible = (fn) =>
 // ---------- a cover image that fails to load is dropped (title and citation stay) ----------
 for (const img of $$('img[data-fallback]')) {
   const drop = () => img.closest('figure')?.remove();
-  const check = () => {
-    if (img.naturalWidth < 20) drop();
-    else img.style.maxWidth = `${img.naturalWidth}px`;   // a small publisher thumbnail stays sharp, not blown up
-  };
+  const check = () => { if (img.naturalWidth < 20) drop(); };
   if (img.complete && img.src) check();                  // already loaded (or failed) before this ran
   else {
     img.addEventListener('error', drop, { once: true });
     img.addEventListener('load', check, { once: true });
   }
+}
+
+// ---------- wide pictures (slides, photos, square covers) may be held by the window width, not by --pic ----------
+for (const img of $$('.pv img, .photos img, figure.photo img')) {
+  // squarer than a page or a cover: let the window width hold it too
+  const mark = () => { if (img.naturalWidth > img.naturalHeight * .8) img.classList.add('wide'); };
+  if (img.complete && img.naturalWidth) mark();
+  else img.addEventListener('load', mark, { once: true });
 }
 
 // ---------- preview ----------
@@ -56,6 +61,11 @@ function show(id, { animate = false } = {}) {
     $$('tr.sel', tbody).forEach((e) => e.classList.remove('sel'));
     if (!d) return;
     d.classList.add('active');
+    // a PDF starts loading only when its window is opened (Chrome fetches a hidden lazy iframe at once)
+    for (const f of $$('iframe[data-src]', d)) {
+      if (getComputedStyle(f).display === 'none') continue;   // touch screens show the first page instead
+      f.src = f.dataset.src; delete f.dataset.src;
+    }
     $(`tr[data-id="${CSS.escape(id)}"]`, tbody)?.classList.add('sel');
     pane.scrollTop = 0;
     const view = $('.view', d);

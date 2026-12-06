@@ -7,10 +7,9 @@
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 {{- /* the boat beside the name glides in once, on the first page of a visit */}}
 <script>try{if(!sessionStorage.getItem("choki-sailed")){document.documentElement.classList.add("sail");sessionStorage.setItem("choki-sailed","1")}}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{- /* Courier Prime is static (400/700); Noto Sans JP is variable (100-900).
-       The CSS asks for in-between weights (360 / 640): Courier snaps to 400 / 700,
-       Noto renders exactly 360 / 640, so Japanese and Latin strokes have the same density. */}}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@100..900&display=swap">
-<link rel="stylesheet" href="{{ "css/index.css" | relURL }}">
+{{- /* speed: the stylesheet is inlined (no extra request before the first paint), the fonts are
+       self-hosted subsets (tools/fonts.py) and the three every page needs first are preloaded */}}
+<link rel="preload" href="{{ "fonts/courier-prime-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/noto-sans-jp-360.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/courier-prime-bold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ with resources.Get "css/index.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}
