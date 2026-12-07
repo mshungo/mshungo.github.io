@@ -93,9 +93,9 @@
 {{- if .IsHome }}
   {{- $graph = slice $site $person }}
 {{- else if eq $key "profile" }}
-  {{- $graph = slice $site $person (dict "@type" "ProfilePage" "@id" .Permalink "url" .Permalink "name" $title "mainEntity" (dict "@id" (printf "%s#person" $home)) "dateModified" (time.Format "2006-01-02" site.Data.profile.updated)) }}
+  {{- $graph = slice $site $person (dict "@type" "ProfilePage" "@id" .Permalink "url" .Permalink "name" $title "mainEntity" (dict "@id" (printf "%s#person" $home)) "dateModified" (time.Format "2006-01-02T15:04:05Z07:00" (time.AsTime site.Data.profile.updated "Asia/Tokyo"))) }}
 {{- else if $post }}
-  {{- $p := dict "@type" "BlogPosting" "@id" .Permalink "url" .Permalink "mainEntityOfPage" .Permalink "headline" .Title "description" $desc "inLanguage" "ja" "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" (dict "@id" (printf "%s#person" $home) "@type" "Person" "name" "Shungo MORITA" "url" $home) "isPartOf" (dict "@id" (printf "%s#website" $home)) }}
+  {{- $p := dict "@type" "BlogPosting" "@id" .Permalink "url" .Permalink "mainEntityOfPage" .Permalink "headline" .Title "description" $desc "inLanguage" "ja" "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" (dict "@id" (printf "%s#person" $home) "@type" "Person" "name" "Shungo MORITA" "url" $home) "isPartOf" (dict "@id" (printf "%s#website" $home)) }}
   {{- with .Resources.ByType "image" }}{{ with index . 0 }}{{ $s := (. | images.Filter images.AutoOrient).Process "fit 800x800 webp q50" }}{{ $p = merge $p (dict "image" $s.Permalink) }}{{ end }}{{ end }}
   {{- $graph = slice $site $p }}
 {{- else }}
