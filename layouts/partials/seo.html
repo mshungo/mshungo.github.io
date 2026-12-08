@@ -6,17 +6,18 @@
 {{- $name := "森田俊吾 Shungo MORITA" }}
 {{- $key := "" }}{{ with .File }}{{ $key = .ContentBaseName }}{{ end }}
 {{- $post := and .IsPage (eq .Section "blog") }}
+{{- $tname := "森田俊吾（Shungo MORITA）" }}
 {{- $labels := dict
-    "profile" "Profile プロフィール"
-    "publications" "Publications 業績"
-    "papers" "Papers 論文"
-    "books" "Books 著書"
-    "others" "Other writings その他の著作"
-    "talks" "Talks 口頭発表"
-    "grants" "Grants 研究費"
-    "theses" "Theses 学位論文"
-    "blog" "Blog ブログ"
-    "contact" "Contact お問い合わせ" }}
+    "profile" "プロフィール・経歴"
+    "publications" "業績一覧"
+    "papers" "論文一覧"
+    "books" "著書"
+    "others" "その他の著作"
+    "talks" "口頭発表"
+    "grants" "研究費"
+    "theses" "学位論文"
+    "blog" "ブログ"
+    "contact" "お問い合わせ" }}
 {{- $descs := dict
     "profile" "Profile of Shungo MORITA (森田俊吾), Junior Associate Professor at Nara Women's University: career, education, teaching. 森田俊吾（奈良女子大学 講師、フランス文学・詩学）の略歴・学歴・担当授業。"
     "publications" "Publications of Shungo MORITA (森田俊吾): papers, books, talks, grants and theses on French poetry and poetics. 森田俊吾の業績一覧（論文・著書・口頭発表・研究費・学位論文）。"
@@ -29,15 +30,15 @@
     "blog" "Blog of Shungo MORITA (森田俊吾): talks, reading groups and research on French poetry. 森田俊吾のブログ（研究・発表・読書会のお知らせ）。"
     "contact" "Contact Shungo MORITA (森田俊吾) through the mail form. 森田俊吾へのお問い合わせ。" }}
 
-{{- $title := printf "%s — フランス文学・詩学 French literature and poetics" $name }}
+{{- $title := printf "%s｜奈良女子大学 講師・フランス文学" $tname }}
 {{- $desc := site.Params.description }}
 {{- if $post }}
-  {{- $title = printf "%s — %s" .Title $name }}
+  {{- $title = printf "%s｜%s" .Title $tname }}
   {{- $plain := .Plain | replaceRE `\s+` " " | strings.TrimSpace }}
   {{- $desc = cond (gt (strings.RuneCount $plain) 110) (printf "%s…" (substr $plain 0 110)) $plain }}
   {{- if lt (strings.RuneCount $plain) 40 }}{{ $desc = printf "%s（森田俊吾のブログ）。%s" .Title $plain }}{{ end }}
 {{- else if not .IsHome }}
-  {{- with index $labels $key }}{{ $title = printf "%s — %s" . $name }}{{ else }}{{ $title = printf "%s — %s" $.Title $name }}{{ end }}
+  {{- with index $labels $key }}{{ $title = printf "%s｜%s" $tname . }}{{ else }}{{ $title = printf "%s｜%s" $tname $.Title }}{{ end }}
   {{- with index $descs $key }}{{ $desc = . }}{{ end }}
 {{- end }}
 {{- with .Params.description }}{{ $desc = . }}{{ end }}
