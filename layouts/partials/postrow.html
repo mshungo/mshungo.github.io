@@ -1,3 +1,4 @@
 {{- /* one blog post as a listing row */ -}}
 {{- $n := len .RawContent -}}
-{{- return (dict "kind" "file" "name" .Title "id" .File.ContentBaseName "update" (.Date.Format "02-Jan-2006") "date" (.Date.Format "2006-01-02") "size" (partial "bytes.html" $n) "sizeval" $n "file" (printf "%s.html" .File.ContentBaseName) "type" "text/html" "detail" (partial "post-detail.html" .)) -}}
+{{- $zoom := "" }}{{ with .OutputFormats.Get "card" }}{{ $zoom = .RelPermalink }}{{ end -}}
+{{- return (dict "kind" "file" "name" .Title "id" .File.ContentBaseName "update" (.Date.Format "02-Jan-2006") "date" (.Date.Format "2006-01-02") "size" (partial "bytes.html" $n) "sizeval" $n "file" (printf "%s.html" .File.ContentBaseName) "type" "text/html" "zoom" $zoom "detail" (partial "post-detail.html" .)) -}}

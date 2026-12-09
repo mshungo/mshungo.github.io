@@ -8,7 +8,7 @@
 {{ partial "pdfview.html" (dict "pdf" (index (index . 0) 1) "title" $.Title) }}
 {{- end }}
 <h2 lang="ja">{{ .Title }}</h2>
-<p class="meta">{{ .Date.Format "02-Jan-2006" }} · <a href="{{ .RelPermalink }}">permalink</a> · <a class="edit" href="{{ $edit }}" target="_blank" rel="noopener" title="edit {{ $src }} in {{ $where }}">edit</a></p>
+<p class="meta">{{ .Date.Format "02-Jan-2006" }} · <a href="{{ (.OutputFormats.Get "html").RelPermalink }}">permalink</a> · <a class="edit" href="{{ $edit }}" target="_blank" rel="noopener" title="edit {{ $src }} in {{ $where }}">edit</a></p>
 <div class="body" lang="ja">{{/* blog posts are written in Japanese only */}}{{ .Content }}</div>
 {{- /* photos: any image placed next to the post (content/blog/<slug>/*.jpg) and not already
        placed in the text with {{< photo >}} shows up here, turned upright, fitted into 1000px

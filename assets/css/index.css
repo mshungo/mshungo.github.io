@@ -310,6 +310,49 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
     appearance: none;
 }
 .detail .bar .close:active { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, #fff 1px 3px); }
+/* zoom box (right end of the title bar): a small square in the corner of a bigger one.
+   It opens the post alone, full screen (card.html), and on that page brings you back */
+.detail .bar .zoom {
+    position: absolute;
+    right: 9px;
+    top: 5px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--ink);
+    background: #fff;
+    box-shadow: 0 0 0 2px #fff;
+}
+.detail .bar .zoom::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--ink);
+}
+.detail .bar .zoom:active { background: repeating-linear-gradient(45deg, var(--ink) 0 1px, #fff 1px 3px); }
+.detail .bar a.close { display: block; }
+
+/* card.html: the post alone, zoomed to fill the screen over the System 7 desktop pattern,
+   like a HyperCard card; the text keeps a readable measure in the middle */
+.cardview body {
+    padding:
+        max(10px, env(safe-area-inset-top))
+        max(10px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left));
+    min-height: 100dvh;
+    background: repeating-conic-gradient(#8a8a8a 0 25%, #c8c8c8 0 50%) 0 0 / 2px 2px;
+}
+.cardview .detail.card { display: flex; max-width: none; min-height: calc(100dvh - 22px); }
+.cardview .detail.card .bar { position: sticky; top: 0; z-index: 1; }
+.cardview .detail.card .view { width: 100%; max-width: 44em; margin: 0 auto; padding: 28px 24px 56px; font-size: 16px; }
+.cardview .detail.card h2 { font-size: 22px; }
+@media (max-width: 720px) {
+    .cardview .detail.card .view { padding: 18px 14px 40px; font-size: 15px; }
+    .cardview .detail.card h2 { font-size: 19px; }
+}
 .detail .bar .fn {
     min-width: 0;
     max-width: 100%;
