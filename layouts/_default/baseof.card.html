@@ -11,5 +11,7 @@
 </head>
 <body>
 {{ block "main" . }}{{ end }}
+{{- /* the keyboard (Space, arrows, Page Down) scrolls the post at once, without a click first */}}
+<script>document.querySelector(".card .view")?.focus({preventScroll:true})</script>
 </body>
 </html>

@@ -336,18 +336,38 @@ table.listing tr.came td { animation: came 1.6s ease-out; }
 
 /* card.html: the post alone, zoomed to fill the screen over the System 7 desktop pattern,
    like a HyperCard card; the text keeps a readable measure in the middle */
+.cardview, .cardview body { height: 100%; overflow: hidden; }
 .cardview body {
+    height: 100dvh;
     padding:
         max(10px, env(safe-area-inset-top))
         max(10px, env(safe-area-inset-right))
         max(12px, env(safe-area-inset-bottom))
         max(10px, env(safe-area-inset-left));
-    min-height: 100dvh;
     background: repeating-conic-gradient(#8a8a8a 0 25%, #c8c8c8 0 50%) 0 0 / 2px 2px;
 }
-.cardview .detail.card { display: flex; max-width: none; min-height: calc(100dvh - 22px); }
-.cardview .detail.card .bar { position: sticky; top: 0; z-index: 1; }
-.cardview .detail.card .view { width: 100%; max-width: 44em; margin: 0 auto; padding: 28px 24px 56px; font-size: 16px; }
+/* the window is exactly the screen; the post scrolls inside it, with a System 7 scroll bar at the window's edge */
+.cardview .detail.card { display: flex; max-width: none; height: 100%; min-height: 0; }
+.cardview .detail.card .bar { flex: none; }
+.cardview .detail.card .view {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 28px max(24px, calc((100% - 44em) / 2)) 56px;
+    font-size: 16px;
+    outline: none;
+}
+.cardview .detail.card .view::-webkit-scrollbar { width: 15px; height: 15px; }
+.cardview .detail.card .view::-webkit-scrollbar-track {
+    background: repeating-conic-gradient(#9a9a9a 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+    border-left: 1px solid var(--ink);
+}
+.cardview .detail.card .view::-webkit-scrollbar-thumb { background: #fff; border: 1px solid var(--ink); }
+.cardview .detail.card .view::-webkit-scrollbar-corner { background: #fff; }
+@supports not selector(::-webkit-scrollbar) {
+    .cardview .detail.card .view { scrollbar-color: var(--ink) #e6e6e6; }
+}
 .cardview .detail.card h2 { font-size: 22px; }
 @media (max-width: 720px) {
     .cardview .detail.card .view { padding: 18px 14px 40px; font-size: 15px; }
