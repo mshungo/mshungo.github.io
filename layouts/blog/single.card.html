@@ -2,6 +2,6 @@
 {{- $page := (.OutputFormats.Get "html").RelPermalink }}
 <article class="detail default card" id="{{ .File.ContentBaseName }}">
 <header class="bar"><a class="close" href="{{ $page }}" aria-label="Close: back to the blog" title="Close"></a><span class="fn">{{ .Title }}</span><a class="zoom" href="{{ $page }}" aria-label="Zoom back: back to the blog" title="Zoom back"></a></header>
-<div class="view">{{ partial "post-detail.html" . }}</div>
+<div class="view" tabindex="-1">{{ partial "post-detail.html" . }}</div>
 </article>
 {{ end }}
