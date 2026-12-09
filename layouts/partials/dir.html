@@ -29,7 +29,7 @@
 {{- $def := .default }}
 {{- range .rows }}{{ if eq .kind "file" }}
 <section class="detail{{ if eq .id $def }} default{{ end }}" id="{{ .id }}">
-<header class="bar"><button class="close" type="button" aria-label="Close"></button><span class="fn">{{ .file | default .name }}</span></header>
+<header class="bar"><button class="close" type="button" aria-label="Close"></button><span class="fn">{{ .file | default .name }}</span>{{ with .zoom }}<a class="zoom" href="{{ . }}" aria-label="Zoom: this post alone, full screen" title="Zoom"></a>{{ end }}</header>
 <div class="strip"><span class="ty">{{ .type | default "text/plain" }}</span><span class="sz">{{ with .size }}{{ if ne . "-" }}{{ . }}{{ end }}{{ end }}</span><button class="up" type="button">Back to index</button></div>
 <div class="view">{{ .detail }}</div>
 </section>

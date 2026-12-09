@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" class="cardview">
+<head>
+{{- /* card.html: one post alone, zoomed to fill the screen like a HyperCard card.
+       Search engines are pointed at the post's own page (canonical); this is only another way to read it. */}}
+{{- $page := (.OutputFormats.Get "html").RelPermalink }}
+{{ partial "head.html" . }}
+<title>{{ .Title }}｜森田俊吾（Shungo MORITA）</title>
+<link rel="canonical" href="{{ (.OutputFormats.Get "html").Permalink }}">
+<script>addEventListener("keydown",function(e){if(e.key==="Escape"&&!e.target.closest("input,textarea,select,[contenteditable]")){location.href={{ $page }}}})</script>
+</head>
+<body>
+{{ block "main" . }}{{ end }}
+</body>
+</html>

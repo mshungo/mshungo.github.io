@@ -33,7 +33,7 @@ Shift をいっしょに押せば大文字（É、À、Ç など）になりま�
 
 スクリプトの一部を載せておきます。
 
-```
+```ahk {title="Script of key \"F14\""}
 ; フランス語アクセント：F14 を押してから1秒以内に次のキー
 global accentMode := false
 

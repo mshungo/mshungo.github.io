@@ -17,6 +17,15 @@ enableRobotsTXT = true
   # While this is empty the form is shown but switched off.
   web3forms = "f5b7552d-b58e-4322-9a00-d727c9eb9936"
 
+# a blog post also gets a full-screen page of its own, card.html (the zoom box opens it).
+# The canonical address stays the post's own page.
+[outputFormats.card]
+  mediaType = "text/html"
+  baseName = "card"
+  isHTML = true
+  permalinkable = true
+  notAlternative = true
+
 [markup.goldmark.parser.attribute]
   block = true   # {.ja lang="ja"} after a paragraph marks its Japanese version
 
