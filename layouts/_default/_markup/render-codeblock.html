@@ -1,0 +1,14 @@
+{{- /* ```code blocks``` as a HyperCard script window (System 7, black and white).
+       The language after the fence names the scripting language; {title="..."} after it names the window.
+         ```ahk {title="Script of key \"F14\""}  */ -}}
+{{- $langs := dict "ahk" "AutoHotkey" "autohotkey" "AutoHotkey" "js" "JavaScript" "javascript" "JavaScript" "py" "Python" "python" "Python" "sh" "Shell" "bash" "Shell" "html" "HTML" "css" "CSS" }}
+{{- $lang := index $langs (lower .Type) | default .Type }}
+{{- $title := .Attributes.title | default "Script" }}
+<figure class="script">
+<figcaption class="tb"><span>{{ $title }}</span></figcaption>
+<div class="info">
+{{- with $lang }}<span>Scripting language: <span class="pop">{{ . }}</span></span>{{ end -}}
+<span>Length: {{ strings.RuneCount (strings.TrimRight "\n" .Inner) }}</span>
+</div>
+<pre><code{{ with .Type }} class="language-{{ . }}"{{ end }}>{{ .Inner }}</code></pre>
+</figure>

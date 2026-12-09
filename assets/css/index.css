@@ -365,6 +365,58 @@ figure.photo { margin: 16px 0 18px; }
 .detail .body { line-height: 1.95; }
 .detail .body p { margin-bottom: 1em; }
 .detail .body ul { padding-left: 1.4em; }
+/* ```code blocks```: a HyperCard script window, black and white like System 7
+   (layouts/_default/_markup/render-codeblock.html writes the title bar and the info line) */
+figure.script {
+    margin: 4px 0 1.4em;
+    border: 1px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    background: #fff;
+    line-height: 1.5;
+}
+figure.script .tb {
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid var(--ink);
+    background:
+        repeating-linear-gradient(to bottom, var(--ink) 0 1px, #fff 1px 2px) 0 4px / 100% 11px no-repeat,
+        #fff;
+}
+figure.script .tb span { padding: 0 8px; background: #fff; font-size: 12px; font-weight: var(--wb); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+figure.script .info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 20px;
+    padding: 8px 10px 6px;
+    font-size: 12px;
+}
+figure.script .info .pop {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 10px 0 6px;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    box-shadow: 1px 1px 0 var(--ink);
+}
+figure.script pre {
+    margin: 0 10px 10px;
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: #fff;
+}
+figure.script pre code {
+    display: block;
+    padding: 8px 12px;
+    overflow-x: auto;
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.5;
+    tab-size: 4;
+}
+figure.script ::selection { background: var(--ink); color: #fff; }
 
 /* text files: `cat -n` look */
 .txthead { color: var(--mute); margin: 0 0 6px; }
